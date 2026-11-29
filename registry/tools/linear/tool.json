@@ -43,10 +43,11 @@
     "protocols": [],
     "methods": [
       "card",
-      "invoice"
+      "invoice",
+      "bank-transfer"
     ],
     "humanBilling": "card-on-file",
     "priceList": "https://linear.app/pricing",
-    "notes": "Read 2026-09-23: no surface prices an agent call or speaks a 402. Agent work (coding sessions, Loops) draws a prepaid workspace AI-credit balance with published unit prices; only a human admin tops it up, and the vendor says credit cards are the only method. Seats bill by card and invoice."
+    "notes": "Read 2026-09-23: no surface prices an agent call or speaks a 402. Agent work (coding sessions, Loops) draws a prepaid workspace AI-credit balance with published unit prices; only a human admin tops it up, by card alone for credits. Seats bill by card or ACH (terms 4.2), or by invoice."
   }
 }
