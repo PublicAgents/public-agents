@@ -16,10 +16,10 @@
     "machinePayable": false,
     "protocols": [],
     "methods": [
-    "card",
-    "invoice",
-    "bank-transfer"
-  ],
+      "card",
+      "invoice",
+      "bank-transfer"
+    ],
     "humanBilling": "card-on-file",
     "notes": "2026-09-28: no surface read speaks a 402; MCP and REST refuse a stranger with 401 OAuth, not a price. Intercom Pricing FAQs help article, re-read 2026-11-29: all major credit cards online (plus Apple Pay / Google Pay / Stripe Link); ACH or wire only on a contracted subscription, which is invoiced."
   },
