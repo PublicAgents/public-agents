@@ -52,7 +52,7 @@
   "jobs": [
     {
       "job": "cs.deflect-tier1",
-      "summary": "Fin, the vendor's words on fin.ai (re-read 2026-11-29): \"industry-leading resolution rates, averaging 76% across 12,000+ customers\"; \"Fin updates accounts, processes payments and refunds, troubleshoots technical issues\". On fin.ai/pricing: \"$0.99 per outcome\". Not measured.",
+      "summary": "Fin, the vendor's words on fin.ai (re-read 2026-11-29): \"industry leading resolution rates, averaging 76% across 12,000+ customers\"; \"Fin updates accounts, processes payments and refunds, troubleshoots technical issues\". On fin.ai/pricing: \"$0.99 per outcome\". Not measured.",
       "source": "https://fin.ai/",
       "sources": [
         "https://fin.ai/pricing"
