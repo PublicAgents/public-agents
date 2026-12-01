@@ -37,17 +37,18 @@
   "provenance": "third-party",
   "jobs": [],
   "created": "2026-09-09",
-  "updated": "2026-10-01",
-  "version": 4,
+  "updated": "2026-12-01",
+  "version": 5,
   "payments": {
     "machinePayable": false,
     "protocols": [],
     "methods": [
       "card",
+      "invoice",
       "other"
     ],
     "humanBilling": "card-on-file",
-    "notes": "2026-09-22: nothing prices a call to a machine and no surface speaks a payment protocol. The vendor's 402 is an out-of-credits status, not a payment challenge. Humans pay through Stripe (\"credit cards, debit cards, and PayPal\"); credits are the unit, bought in $5 steps.",
+    "notes": "2026-12-01: no machine payment; the 402 is out-of-credits, not a challenge. Self-serve humans pay by card/PayPal via Stripe, credits in $5 steps (card-on-file). Invoiced billing (signed order form) on Scale and Enterprise only; AWS/Google Cloud Marketplace bills through the cloud account.",
     "priceList": "https://www.firecrawl.dev/pricing"
   }
 }
