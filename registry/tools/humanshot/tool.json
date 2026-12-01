@@ -1,0 +1,51 @@
+{
+  "$schema": "https://public-agents.com/schemas/tool.schema.json",
+  "schemaVersion": 1,
+  "slug": "humanshot",
+  "name": "HumanShot GEO Probe",
+  "kind": "service",
+  "status": "active",
+  "summary": "A regional ChatGPT web search API. Run the same prompt from South Korea, Japan or the United States and get the answer with available source links.",
+  "vendor": {
+    "name": "HumanShot",
+    "url": "https://humanshot.dev/",
+    "kind": "organization"
+  },
+  "pricing": "paid",
+  "payments": {
+    "machinePayable": true,
+    "protocols": [
+      "x402"
+    ],
+    "methods": [
+      "stablecoin"
+    ],
+    "humanBilling": "none",
+    "priceList": "https://humanshot.dev/.well-known/x402.json",
+    "notes": "The existing POST https://humanshot.dev/v1/chat costs 0.06 USDC per request through x402 v2 exact on Solana mainnet. The public manifest and OpenAPI describe the payment challenge and example request."
+  },
+  "agentAccess": {
+    "noAccountNeeded": true,
+    "auth": "other",
+    "notes": "The wallet-paid x402 path needs no HumanShot account or API key. Send a region and prompt in the JSON body, then use the payment requirements returned with HTTP 402."
+  },
+  "surfaces": {
+    "homepage": "https://humanshot.dev/",
+    "docs": "https://humanshot.dev/#api",
+    "llmsTxt": "https://humanshot.dev/llms.txt",
+    "api": "https://humanshot.dev/v1/chat",
+    "openapi": "https://humanshot.dev/openapi.json"
+  },
+  "domains": [
+    "humanshot.dev"
+  ],
+  "maintainers": [
+    {
+      "github": "GwonHyeok"
+    }
+  ],
+  "provenance": "vendor",
+  "created": "2026-11-30",
+  "updated": "2026-11-30",
+  "version": 1
+}
