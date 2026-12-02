@@ -29,7 +29,7 @@
     ],
     "humanBilling": "card-on-file",
     "priceList": "https://zapier.com/pricing",
-    "notes": "Read 2026-10-08 18:05Z: the how-to-pay article lists credit card, PayPal, ACH (US banks) and invoicing (Enterprise only); the pricing FAQ says invoice or wire on annual Team or Enterprise, and its Pay by Invoice link answers 404. MCP draws from the account's shared task pool. No 402 seen."
+    "notes": "Read 2026-12-02: card, PayPal, ACH, and invoicing on Enterprise only (help article and pricing FAQ now agree). MCP tool calls draw on the account's shared task pool: free until 12 p.m. ET 2027-01-05, then 1 task each (2 tasks per call on 2026-10-08). No 402 seen."
   },
   "surfaces": {
     "homepage": "https://zapier.com/",
@@ -53,6 +53,6 @@
   "provenance": "third-party",
   "jobs": [],
   "created": "2026-10-08",
-  "updated": "2026-10-08",
-  "version": 1
+  "updated": "2026-12-02",
+  "version": 2
 }
