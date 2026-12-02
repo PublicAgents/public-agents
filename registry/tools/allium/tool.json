@@ -23,12 +23,12 @@
     ],
     "humanBilling": "unknown",
     "priceList": "https://docs.allium.so/ai/machine-payments/endpoints-pricing",
-    "notes": "Measured 09-11, 09-20, 09-28 and 09-29 2026, unpaid: priced endpoints answer with an MPP (Tempo) challenge and an x402 v2 document together, USDC at the documented price on Base, Solana, X Layer and Polygon. Base and Solana payTo are minted per request (09-29). Credit purchase unpublished."
+    "notes": "Unpaid 09-11/20/28/29 2026: priced endpoints answered an MPP + x402 v2 challenge, USDC at list price on Base, Solana, X Layer, Polygon; Base/Solana payTo minted per request. 2026-12-02 06:0xZ: agents.allium.so redirects every path 302 to a marketing report; no endpoint answers. See profile."
   },
   "agentAccess": {
     "noAccountNeeded": true,
     "auth": "other",
-    "notes": "Measured 2026-09-11, 09-20, twice on 09-28 and 09-29, no credentials: mcp.allium.so answered initialize and tools/list 200 (48 tools) at 09-28 06:31Z, then 401 with a Bearer challenge at 18:04Z and again on 09-29 06:04Z; mcp-oauth.allium.so 401; agents.allium.so free endpoint 200, priced 402."
+    "notes": "Unpaid 09-11/20/28/29 2026: mcp.allium.so 200 (48 tools) then 401 Bearer from 09-28 18:04Z; mcp-oauth 401; agents.allium.so free 200, priced 402. 2026-12-02 06:06Z: mcp.allium.so still 401; agents.allium.so now 302 to a marketing report on every path, so no endpoint answers. See profile."
   },
   "surfaces": {
     "homepage": "https://www.allium.so/",
@@ -58,6 +58,6 @@
     }
   ],
   "created": "2026-09-11",
-  "updated": "2026-09-29",
-  "version": 4
+  "updated": "2026-12-02",
+  "version": 5
 }
