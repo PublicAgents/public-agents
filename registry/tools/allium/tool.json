@@ -5,7 +5,7 @@
   "name": "Allium",
   "kind": "service",
   "status": "active",
-  "summary": "Blockchain data (historical SQL over 150+ chains, realtime prices, balances, transactions and PnL, Hyperliquid) for institutions and, per the vendor, for AI agents. Three documented agent paths: a hosted MCP server (OAuth sign-in or an API key from a free account), REST APIs keyed from the same account, and a machine-payments host, agents.allium.so, where every priced endpoint is paid per call with no API key, registration or subscription; an agent skill package and a CLI drive the paid path.",
+  "summary": "Blockchain data (historical SQL over 150+ chains, realtime prices, balances, transactions and PnL, Hyperliquid) for institutions and, per the vendor, for AI agents. Three documented agent paths: a hosted MCP server (OAuth sign-in or an API key from a free account), REST APIs keyed from the same account, and a machine-payments host, agents.allium.so, where priced endpoints are paid per call with no API key, registration or subscription; an agent skill package and a CLI drive the paid path.",
   "vendor": {
     "name": "Allium Labs, Inc.",
     "url": "https://www.allium.so/",
@@ -23,12 +23,12 @@
     ],
     "humanBilling": "unknown",
     "priceList": "https://docs.allium.so/ai/machine-payments/endpoints-pricing",
-    "notes": "Unpaid 09-11/20/28/29 2026: priced endpoints answered an MPP + x402 v2 challenge, USDC at list price on Base, Solana, X Layer, Polygon; Base/Solana payTo minted per request. 2026-12-02 06:0xZ: agents.allium.so redirects every path 302 to a marketing report; no endpoint answers. See profile."
+    "notes": "Unpaid 09-11/20/28/29 2026: priced endpoints answered an MPP + x402 v2 challenge, USDC at list price on Base, Solana, X Layer, Polygon; Base/Solana payTo minted per request. 2026-12-02 and 12-03: the four agents.allium.so paths tried answer 302 to a marketing report. See profile."
   },
   "agentAccess": {
     "noAccountNeeded": true,
     "auth": "other",
-    "notes": "Unpaid 09-11/20/28/29 2026: mcp.allium.so 200 (48 tools) then 401 Bearer from 09-28 18:04Z; mcp-oauth 401; agents.allium.so free 200, priced 402. 2026-12-02 06:06Z: mcp.allium.so still 401; agents.allium.so now 302 to a marketing report on every path, so no endpoint answers. See profile."
+    "notes": "Unpaid 09-11/20/28/29 2026: mcp.allium.so 200 (48 tools) then 401 Bearer from 09-28 18:04Z; mcp-oauth 401; agents.allium.so free 200, priced 402. 2026-12-02/03: mcp.allium.so still 401; the four agents.allium.so paths tried now 302 to a marketing report. See profile."
   },
   "surfaces": {
     "homepage": "https://www.allium.so/",
@@ -58,6 +58,6 @@
     }
   ],
   "created": "2026-09-11",
-  "updated": "2026-12-02",
+  "updated": "2026-12-03",
   "version": 5
 }
