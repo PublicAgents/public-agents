@@ -15,10 +15,13 @@
   "payments": {
     "machinePayable": false,
     "protocols": [],
-    "methods": [],
-    "humanBilling": "unknown",
+    "methods": [
+      "card",
+      "invoice"
+    ],
+    "humanBilling": "card-on-file",
     "priceList": "https://sentry.io/pricing/",
-    "notes": "2026-09-22: nothing prices an agent and no surface speaks a 402; MCP and REST refuse a stranger with 401 and an OAuth challenge. Seer: $40 per active contributor a month until 2026-12-08, then usage-based credits, price unpublished (12-03). No page read names a payment instrument: unknown, not card."
+    "notes": "2026-09-22: nothing prices an agent and no surface speaks a 402; MCP and REST refuse a stranger with 401 and an OAuth challenge. Seer: $40 per active contributor a month until 2026-12-08, then usage-based credits, price unpublished (12-03). Terms §9.4 card auto-charge, §9.2 Order invoices."
   },
   "agentAccess": {
     "noAccountNeeded": false,
