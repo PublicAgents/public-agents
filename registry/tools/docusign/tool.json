@@ -41,14 +41,16 @@
     }
   ],
   "created": "2026-09-13",
-  "updated": "2026-11-12",
-  "version": 4,
+  "updated": "2026-12-03",
+  "version": 5,
   "payments": {
     "machinePayable": false,
     "protocols": [],
-    "methods": [],
+    "methods": [
+      "invoice"
+    ],
     "humanBilling": "unknown",
     "priceList": "https://ecom.docusign.com/plans-and-pricing/esignature",
-    "notes": "Read 2026-09-18, re-read 2026-09-27, unchanged: plans are bought on the vendor's checkout (Personal $11/month, Standard $30/user/month, Business Pro $45/user/month, annual commitments); the page names no payment method for the subscription. The MCP server has no price and speaks no 402 protocol."
+    "notes": "Read 2026-09-18, re-read 09-27 and 12-03, unchanged: plans bought on the vendor's checkout (Personal $11/month, Standard $30/user/month, Business Pro $45/user/month, annual commitments). MSA 5.1: fees invoiced annually in advance. The MCP server has no price and speaks no 402 protocol."
   }
 }
