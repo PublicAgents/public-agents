@@ -61,10 +61,10 @@
     {
       "job": "it.triage-alerts",
       "summary": "Event Management, the vendor's words: \"Aggregate and deduplicate events and alerts\", \"group, filter, and analyze events\"; On-Call routing rules \"route alerts based on metadata\" to escalation policies (read 2026-11-12). Noise reduction, time to acknowledge and misrouting: unpublished.",
-      "source": "https://docs.datadoghq.com/service_management/on-call/routing_rules/",
+      "source": "https://docs.datadoghq.com/incident_response/on-call/routing_rules/",
       "sources": [
         "https://www.datadoghq.com/product/event-management/",
-        "https://docs.datadoghq.com/service_management/on-call/escalation_policies/"
+        "https://docs.datadoghq.com/incident_response/on-call/escalation_policies/"
       ]
     }
   ],
