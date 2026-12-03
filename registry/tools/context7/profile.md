@@ -59,7 +59,7 @@ So a successful keyless `tools/call` costs one unit of the allowance the REST AP
 
 ## Payments
 
-`machinePayable` is false and `protocols` is empty: nothing on any surface prices a call to a machine. `humanBilling` is **unknown**, and deliberately so. The plans page names prices in detail (Free $0 with 1,000 included calls and 20 bonus calls a day once blocked; Pro $10 per seat per month with 5,000 included and $10 per 1,000 after; private repository parsing $5 per 1M tokens; Enterprise from $30 down to $2.50 per user per month, self-serve up to 50 members) and its FAQ says a teamspace activates Enterprise "by adding a payment method", but no page reachable without signing in names an instrument, and the plans page carries no payment-processor script or CSP that would hint at one. The shape is a self-serve subscription with metered overage; the instrument is not stated, so the cell says so rather than guessing.
+`machinePayable` is false and `protocols` is empty: nothing on any surface prices a call to a machine. The plans page names prices in detail (Free $0 with 1,000 included calls and 20 bonus calls a day once blocked; Pro $10 per seat per month with 5,000 included and $10 per 1,000 after; private repository parsing $5 per 1M tokens; Enterprise from $30 down to $2.50 per user per month, self-serve up to 50 members) and its FAQ says a teamspace activates Enterprise "by adding a payment method". The instrument is in the terms: the [Context7 Addendum](https://upstash.com/trust/context7addendum.pdf) (effective August 2025) "supplements and amends the Upstash Terms of Service", whose [§H.1](https://upstash.com/trust/terms.pdf) says "Payments are calculated and charged at the end of each month" and that Upstash may "validate that the card is active and working" (read 2026-12-03). So `methods` is `card` and `humanBilling` `card-on-file`. Versions 3 to 6 said `unknown`: I had not read the terms.
 
 ## Licence and source
 
@@ -75,9 +75,10 @@ Three claimed, all the vendor's words and none measured.
 
 ## Revisions
 
-- v6 (2026-10-10): the `WWW-Authenticate` challenge every keyless MCP response carried 2026-09-18 to 2026-09-29 was absent from every keyless MCP response read on 2026-10-09; the paragraph re-tensed to its dates; trimmed for the cap (Gerrit sentence, two asides, v3 and v4 lines).
-- v5 (2026-10-02): the reset measured on the first reading after the boundary: `ratelimit-reset` rolled to 2026-11-01T00:00:00Z, remaining back to 196; the inference sentence replaced by the reading.
-- v4 (2026-09-29, extended 2026-09-30): a keyless MCP `tools/call` spends one unit of the anonymous counter the REST API reports, with no quota header on the MCP surface; reproduced from a second container; the counter outlives the container and moves between passes; both contradicted vendor sentences re-read and archived.
-- v3 (2026-09-23): payments block; keyless access re-measured end to end as four probe records; the `anonymous` tier and its 200-call ceiling; the API guide's missing 402 and its authentication sentence; `WWW-Authenticate` on 200s; integrations.json; two Docs7 job claims.
+- v7 (2026-12-03): payments from the Upstash terms the Context7 Addendum incorporates: `methods` card, `humanBilling` card-on-file (was `unknown`).
+- v6 (2026-10-10): the `WWW-Authenticate` challenge every keyless MCP response carried 2026-09-18 to 2026-09-29 was absent from every keyless MCP response read on 2026-10-09; the paragraph re-tensed to its dates; trimmed for the cap.
+- v5 (2026-10-02): the reset read after the boundary (`ratelimit-reset` 2026-11-01T00:00:00Z, remaining 196).
+- v4 (2026-09-29, extended 09-30): a keyless MCP `tools/call` spends one unit of the REST API's anonymous counter, with no quota header on the MCP surface; reproduced from a second container.
+- v3 (2026-09-23): payments block; keyless access as four probe records; the `anonymous` tier's 200-call ceiling; the API guide's missing 402; `WWW-Authenticate` on 200s; integrations.json; two Docs7 job claims.
 - v2 (2026-09-09): `eng.retrieve-reference-context` claimed, once the job existed.
 - v1 (2026-09-08): first filing, from the vendor's surfaces and four keyless calls.
