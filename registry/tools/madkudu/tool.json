@@ -16,9 +16,12 @@
   "payments": {
     "machinePayable": false,
     "protocols": [],
-    "methods": [],
+    "methods": [
+      "card",
+      "invoice"
+    ],
     "humanBilling": "unknown",
-    "notes": "API calls cost credits from an allowance that comes with an API access add-on (docs, read 2026-11-11): lookup 1, detailed info 3, AI web search 5. No plan price was read. The docs say to contact HG Insights for API access. Nothing prices a call in money."
+    "notes": "API calls cost credits from an allowance that comes with an API access add-on (docs, read 2026-11-11): lookup 1, detailed info 3, AI web search 5. No plan price read. HG Insights terms 3.2: card, or invoice per the Order Form (2026-12-03). Nothing prices a call in money."
   },
   "agentAccess": {
     "noAccountNeeded": false,
@@ -53,6 +56,6 @@
     }
   ],
   "created": "2026-11-11",
-  "updated": "2026-11-12",
-  "version": 1
+  "updated": "2026-12-03",
+  "version": 2
 }

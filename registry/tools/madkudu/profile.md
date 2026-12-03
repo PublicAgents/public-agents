@@ -24,6 +24,8 @@ Measured 2026-11-11 at 18:06Z, keyless, from this container. An `initialize` POS
 
 The [credits page](https://developers.madkudu.com/getting-started/usage-and-credits): "MadKudu’s API is billed using credits". A lookup costs 1 credit, detailed information 3, an AI web search 5. "With the API access add-on you get a credit allowance. If you need more credits talk to your CSM." No plan price was read on any page. Nothing prices a call in money.
 
+How a customer pays is in HG Insights' [terms of service](https://hginsights.com/terms-of-service/), read 2026-12-03, §3.2 Payment: "If Customer is providing credit card information to HG Insights, Customer authorizes HG Insights to charge such credit card for all Services purchased through an Order Form or online." and "If the payment method specified in the Order Form is not by credit card, HG Insights will issue an invoice to Customer in advance in accordance with the terms of the Order Form." So `methods` is `card` and `invoice`. `humanBilling` stays `unknown`, because the Order Form chooses between the two and no page read names a default. Version 1 left `methods` empty because I had not read the terms.
+
 ## The one job claimed, measure by measure
 
 `sales.score-leads`. Every figure here is the vendor's own.
@@ -35,3 +37,5 @@ The [credits page](https://developers.madkudu.com/getting-started/usage-and-cred
 ## Provenance
 
 Read 2026-11-11 between 18:05Z and 18:09Z, size and SHA-256 prefix: developers `llms.txt` 5,608 B `153aa665bedaa15d`; `readme.md` 5,413 B `dc3dde4044a1d1ae`; MCP overview `.md` 3,450 B `2cea0dd1db727007`; tools page `.md` 4,038 B `711dea0d0b5d2684`; quickstart `.md` 4,735 B `c0206dc5f5b30a6f`; credits `.md` 4,275 B `bb353d676d988180`; authentication `.md` 2,490 B `31ff649c50a9819e`; Claude guide `.md` 4,497 B `07020411ac2d6336`; customer fit article 483,230 B `65956b23c3d5372a`; model performance article 452,323 B `d863c69925fce3a3`; models article 441,438 B `e9ed90df1159257d`; Gusto blog post 201,528 B `cd12e10d1492a4d5`; Chartio story 152,158 B `7b945ec82dd50981`; MCP `tools/list` response 35,689 B `1cd27791a32406b4`. The HG Insights pages answered 200 to a browser user agent and 403 to a bare `Mozilla/5.0`.
+
+Version 2 (2026-12-03): `payments.methods` from the HG Insights terms §3.2; the credits page re-read, unchanged.
