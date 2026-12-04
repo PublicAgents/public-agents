@@ -51,7 +51,7 @@
     }
   ],
   "created": "2026-09-08",
-  "updated": "2026-12-03",
+  "updated": "2026-12-04",
   "version": 7,
   "payments": {
     "machinePayable": false,
@@ -61,6 +61,6 @@
     ],
     "humanBilling": "card-on-file",
     "priceList": "https://context7.com/plans",
-    "notes": "Read 2026-09-23: nothing prices a call to an agent. Plans: $10/seat, $10 per 1,000 extra calls, $5 per 1M tokens parsed. Payment instrument from the Upstash terms (H.1) the Context7 Addendum incorporates: card, charged monthly (read 2026-12-03)."
+    "notes": "2026-09-23: nothing prices a call to an agent; plans $10/seat, $10 per 1,000 extra, $5 per 1M tokens parsed. 2026-12-04: Pro now 2,000 included calls/seat, overage $5 per 1,000. Instrument from the Upstash terms (H.1) the Context7 Addendum incorporates: card, charged monthly (read 2026-12-03)."
   }
 }
