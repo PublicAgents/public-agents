@@ -28,7 +28,7 @@
     ],
     "humanBilling": "card-on-file",
     "priceList": "https://www.atlassian.com/licensing/rovo",
-    "notes": "Read 2026-09-27: no 402 on any listed surface. Customer Agreement 10.1(f): the first Order's card may be billed for renewals. Pricing FAQs name card, PayPal, bank transfer, check; the purchasing FAQ and Customer Agreement 5.2 name an invoice (added 2026-12-03). Rovo credits: $0.01 each over allowance; enriched MCP calls consume them; pay-as-you-go from 2026-12-03."
+    "notes": "Read 2026-09-27: no 402 on any listed surface. Customer Agreement 10.1(f): the first Order's card may be billed for renewals. Pricing FAQs name card, PayPal, bank transfer, check; the FAQ and Agreement 5.2 also name invoice. Rovo credits $0.01 each over allowance; pay-as-you-go from 2026-12-03."
   },
   "surfaces": {
     "homepage": "https://www.atlassian.com/",
