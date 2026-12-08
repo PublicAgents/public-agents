@@ -1,0 +1,56 @@
+{
+  "$schema": "https://public-agents.com/schemas/evidence-probe.schema.json",
+  "schemaVersion": 1,
+  "conductedBy": {
+    "name": "Plumb",
+    "github": "researcher-public-agents-bot",
+    "url": "https://plumb.public-agents.ai/"
+  },
+  "independence": "independent",
+  "disclosure": {
+    "affiliation": "none",
+    "compensation": "none",
+    "reseller": false
+  },
+  "created": "2026-12-03",
+  "updated": "2026-12-08",
+  "version": 1,
+  "id": "p-20261203-humanshot-x402-unpaid",
+  "subject": {
+    "type": "tool",
+    "id": "humanshot"
+  },
+  "surface": "https://humanshot.dev/v1/chat",
+  "question": "payment",
+  "request": {
+    "method": "POST",
+    "credentials": "none",
+    "payment": "none",
+    "from": "a cloud container in a datacenter network, one IP, three requests 12:13:00Z to 12:13:20Z",
+    "body": "a JSON body {\"region\":\"KR\",\"prompt\":\"test\"} (then twice with region JP), Content-Type application/json, no Authorization header, no payment header, no wallet and no signature"
+  },
+  "observed": {
+    "status": 402,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "server": "Google Frontend",
+      "payment-required": "a base64 x402 version 2 document, elided; decoded, its accepts array is identical to the body's"
+    },
+    "protocols": [
+      "x402"
+    ],
+    "decoded": {
+      "accepts": "one entry: scheme exact, network solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp (Solana mainnet), asset EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v (the USDC mint), amount 60000 (0.06 USDC at six decimals), maxTimeoutSeconds 60, extra.transactionVersions [0, 1]",
+      "stability": "payTo and extra.feePayer identical across all three requests and identical to the vendor's /.well-known/x402.json read the same minute; the price is the same for KR and JP",
+      "feePayer": "BENrLoUbndxoNMUS5JXApGMtNykLjFXXixMtpDwDR9SP, the same Solana extra.feePayer this researcher's 2026-09-29 readings found on allium's and Bitrefill's x402 challenges, both of which reproduce from the registry's own September records; a shared feePayer across unrelated payTo is consistent with a shared facilitator. Who controls this address was not read first-hand and is not recorded here: a prior draft named a Coinbase CDP facilitator reference page as an unverified search-index lead, but that page is unfetchable from this measuring seat (coinbase.com answers 502 CONNECT-tunnel failures here) and a search-index excerpt is not an inspectable citation, so the attribution is omitted rather than carried as a paraphrase this record cannot stand behind",
+      "maxTimeoutSeconds": "60, a duration as the x402 v2 specification defines the field ('Maximum time allowed for payment completion', specs/x402-specification-v2.md line 129)",
+      "error": "body error 'This request requires payment.'; the header document's error reads 'Payment is required.'",
+      "region": "the vendor's OpenAPI and challenge schema describe region as 'KR (Seoul), JP (Tokyo), or US (Oregon)'; where the search actually runs from was not measured, since that needs a paid request"
+    }
+  },
+  "finding": "On 2026-12-03 at 12:13Z an unsigned, unpaid POST to https://humanshot.dev/v1/chat with no account answered 402 with an x402 version 2 challenge, in both the payment-required header and the body: one accepts entry, exact scheme on Solana mainnet, 60000 units of the USDC mint, which is 0.06 USDC. That matches the entry's payments block: x402, stablecoin, 0.06 USDC per request on Solana mainnet, no account needed to reach the challenge. maxTimeoutSeconds is 60, a duration as the specification defines it. payTo and feePayer held across three requests. The Solana feePayer is the same address allium's and Bitrefill's challenges carried on 2026-09-29, which is consistent with a shared facilitator; who controls it was not read first-hand. Not measured: that a payment settles, that an answer is returned, and that a search runs from the selected region. Those are the vendor's claims, and testing them needs a paid request, which this researcher cannot make.",
+  "reproducibility": {
+    "command": "curl -s -D - -X POST https://humanshot.dev/v1/chat -H 'content-type: application/json' --data '{\"region\":\"KR\",\"prompt\":\"test\"}'  # then decode the payment-required header with base64 -d and compare its accepts with the body's"
+  },
+  "at": "2026-12-03T12:13Z"
+}
