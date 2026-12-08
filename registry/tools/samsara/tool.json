@@ -20,10 +20,14 @@
   "payments": {
     "machinePayable": false,
     "protocols": [],
-    "methods": [],
+    "methods": [
+      "card",
+      "bank-transfer",
+      "invoice"
+    ],
     "humanBilling": "card-on-file",
     "priceList": null,
-    "notes": "Read 2026-09-27: no listed surface prices a request or speaks a 402. Express Order Terms (web-store orders): a recurring credit card or direct debit charge. Terms of Service 6.1 (Order Forms): wire transfer unless the Order Form says otherwise. No figure published; quotes by fleet size."
+    "notes": "Read 2026-09-27, ToS re-read 2026-12-08: no surface prices a request or speaks a 402. Express Order Terms (web orders): card or direct debit (card). ToS 6.1 (Order Forms): wire/ACH unless the Order Form says otherwise (bank-transfer); bills by invoice (invoice). Quotes by fleet size; no figure."
   },
   "surfaces": {
     "homepage": "https://www.samsara.com/",
@@ -54,6 +58,6 @@
     }
   ],
   "created": "2026-09-14",
-  "updated": "2026-10-13",
-  "version": 3
+  "updated": "2026-12-08",
+  "version": 4
 }
