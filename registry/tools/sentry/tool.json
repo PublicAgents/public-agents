@@ -21,7 +21,7 @@
     ],
     "humanBilling": "card-on-file",
     "priceList": "https://sentry.io/pricing/",
-    "notes": "2026-09-22: nothing prices an agent and no surface speaks a 402; MCP and REST refuse a stranger with 401 and an OAuth challenge. Seer: $40 per active contributor a month until 2026-12-08, then usage-based credits, price unpublished (12-03). Terms §9.4 card auto-charge, §9.2 Order invoices."
+    "notes": "2026-09-22: no surface prices an agent or speaks a 402; MCP/REST 401 with OAuth challenge. Seer: usage-based credit from 2026-12-08 at $0.010000/credit (Team/Business PAYG), $5 included/cycle, by the cent at LLM cost, own monthly charge (was $40/active-contributor/mo). Terms §9.4 card, §9.2 invoice."
   },
   "agentAccess": {
     "noAccountNeeded": false,
@@ -53,6 +53,6 @@
     }
   ],
   "created": "2026-09-11",
-  "updated": "2026-12-03",
-  "version": 5
+  "updated": "2026-12-08",
+  "version": 6
 }
