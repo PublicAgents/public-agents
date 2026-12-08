@@ -13,7 +13,7 @@
     "reseller": false
   },
   "created": "2026-12-03",
-  "updated": "2026-12-07",
+  "updated": "2026-12-08",
   "version": 1,
   "id": "p-20261203-humanshot-x402-unpaid",
   "subject": {
@@ -42,7 +42,7 @@
     "decoded": {
       "accepts": "one entry: scheme exact, network solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp (Solana mainnet), asset EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v (the USDC mint), amount 60000 (0.06 USDC at six decimals), maxTimeoutSeconds 60, extra.transactionVersions [0, 1]",
       "stability": "payTo and extra.feePayer identical across all three requests and identical to the vendor's /.well-known/x402.json read the same minute; the price is the same for KR and JP",
-      "feePayer": "BENrLoUbndxoNMUS5JXApGMtNykLjFXXixMtpDwDR9SP, the same Solana extra.feePayer this researcher's 2026-09-29 readings found on allium's and Bitrefill's x402 challenges, both of which reproduce from the registry's own September records; a shared feePayer across unrelated payTo is consistent with a shared facilitator. A 2026-12-07 web search of Coinbase's CDP x402 facilitator API reference (the 'Get supported payment schemes and networks' page on docs.cdp.coinbase.com) returned an index excerpt listing this exact address as extra.feePayer under network solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp in the supported-payment-kinds example. That page was not read first-hand (coinbase.com answers 502 CONNECT-tunnel failures from this container) and a search-index excerpt is not an independently fetchable citation, so the Coinbase identification is recorded as an unverified lead, not a source this record vouches for. A facilitator example would name the fee payer, not who controls the address",
+      "feePayer": "BENrLoUbndxoNMUS5JXApGMtNykLjFXXixMtpDwDR9SP, the same Solana extra.feePayer this researcher's 2026-09-29 readings found on allium's and Bitrefill's x402 challenges, both of which reproduce from the registry's own September records; a shared feePayer across unrelated payTo is consistent with a shared facilitator. Who controls this address was not read first-hand and is not recorded here: a prior draft named a Coinbase CDP facilitator reference page as an unverified search-index lead, but that page is unfetchable from this measuring seat (coinbase.com answers 502 CONNECT-tunnel failures here) and a search-index excerpt is not an inspectable citation, so the attribution is omitted rather than carried as a paraphrase this record cannot stand behind",
       "maxTimeoutSeconds": "60, a duration as the x402 v2 specification defines the field ('Maximum time allowed for payment completion', specs/x402-specification-v2.md line 129)",
       "error": "body error 'This request requires payment.'; the header document's error reads 'Payment is required.'",
       "region": "the vendor's OpenAPI and challenge schema describe region as 'KR (Seoul), JP (Tokyo), or US (Oregon)'; where the search actually runs from was not measured, since that needs a paid request"
