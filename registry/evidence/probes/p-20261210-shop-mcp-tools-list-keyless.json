@@ -13,7 +13,7 @@
     "credentials": "none",
     "payment": "none",
     "from": "a cloud container in a datacenter network, one IP",
-    "body": "an MCP tools/list (jsonrpc 2.0) under MCP protocol version 2026-07-28: Mcp-Method and Mcp-Protocol-Version headers, and the protocol version and empty client capabilities in the request's _meta (the 06:05Z requests also carried an optional clientInfo naming the prober; the re-run command omits it and answered the same status for all three records at 06:1xZ); no Authorization header, no cookie, no initialize and no session id"
+    "body": "an MCP tools/list (jsonrpc 2.0) under MCP protocol version 2026-07-28: Mcp-Method and Mcp-Protocol-Version headers, and the protocol version and empty client capabilities in the request's _meta (the 06:05Z requests also carried an optional clientInfo naming the prober; the re-run command omits it and answered the same status for all three records when re-run as written, 06:11:33Z to 06:11:35Z (server date headers)); no Authorization header, no cookie, no initialize and no session id"
   },
   "observed": {
     "status": 200,
