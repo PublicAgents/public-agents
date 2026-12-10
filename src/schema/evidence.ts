@@ -103,7 +103,10 @@ const credentialHeaderName = /^(?!(?:authorization|proxy-authorization|cookie|se
 const credentialValue = new RegExp(
   "^(?![\\s\\S]*(?:" +
     [
-      `${anyCase("bearer")}\\s+[A-Za-z0-9._~+/=-]{8,}`,
+      // RFC 7235: after the scheme comes a token68 (the credential) or auth-params (name=value). A name
+      // followed by "=" and a quote or a value is a parameter, as in an RFC 9728 challenge that opens
+      // with resource_metadata= and no realm; a token68 carries "=" only as trailing padding.
+      `${anyCase("bearer")}\\s+(?![A-Za-z0-9._~+/-]+\\s*=\\s*["A-Za-z0-9])[A-Za-z0-9._~+/=-]{8,}`,
       `\\b${anyCase("eyj")}[A-Za-z0-9_-]{8,}\\.[A-Za-z0-9_-]{8,}\\.[A-Za-z0-9_-]{8,}`,
       `\\b[sprkSPRK][kpKP]?[-_](?:${anyCase("live")}|${anyCase("test")})?[-_]?[A-Za-z0-9]{16,}`,
       `\\b${anyCase("sk")}-[A-Za-z0-9_-]{20,}`,

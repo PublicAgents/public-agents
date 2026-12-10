@@ -237,6 +237,15 @@ describe("payments and probes", () => {
     expect(messages({ ...PROBE, reproducibility: { command: `curl -H '${["Authorization:", fakeBearer].join(" ")}' https://example.com/api/paid` } })).toMatch(/credential/);
     expect(messages({ ...PROBE, reproducibility: { command: "curl -u user:pass https://example.com/api/paid" } })).toMatch(/credential/);
     expect(messages({ ...PROBE, reproducibility: { command: `curl 'https://example.com/api/paid?${["api", "key"].join("_")}=abc123'` } })).toMatch(/credential/);
+    // a bearer challenge whose first auth-param name is long (RFC 9728, no realm) is a parameter, not a token
+    const paramChallenge = "Bearer resource_metadata=\"https://mcp.example.com/.well-known/oauth-protected-resource\", scope=\"personal_agent\"";
+    expect(probeSchema.safeParse({ ...PROBE, observed: { ...PROBE.observed, headers: { "www-authenticate": paramChallenge } } }).success).toBe(true);
+    expect(probeSchema.safeParse({ ...PROBE, observed: { ...PROBE.observed, headers: { "www-authenticate": "Bearer error_description=invalid_request" } } }).success).toBe(true);
+    // a token68 is still refused, padding included, and a parameter after it does not launder it
+    const paddedBearer = ["Bearer", "abcdefghijklmnopqrstuvwx=="].join(" ");
+    expect(messages({ ...PROBE, observed: { ...PROBE.observed, headers: { "www-authenticate": paddedBearer } } })).toMatch(/credential/);
+    expect(messages({ ...PROBE, observed: { ...PROBE.observed, decoded: { sent: `${fakeBearer}, realm="x"` } } })).toMatch(/credential/);
+    expect(messages({ ...PROBE, reproducibility: { command: `curl -H 'X-Forward: ${paddedBearer}' https://example.com/api/paid` } })).toMatch(/credential/);
     // a redacted challenge in a non-credential header is fine
     expect(probeSchema.safeParse({ ...PROBE, observed: { ...PROBE.observed, headers: { "www-authenticate": "Payment method=\"tempo\", nonce=[redacted]" } } }).success).toBe(true);
     // a real UTC minute, and not after the file's updated date
@@ -248,6 +257,8 @@ describe("payments and probes", () => {
     expect(headerNamePattern.test("www-authenticate")).toBe(true);
     const valuePattern = new RegExp(published.properties.observed.properties.headers.additionalProperties.pattern);
     expect(valuePattern.test(fakeBearer)).toBe(false);
+    expect(valuePattern.test(paddedBearer)).toBe(false);
+    expect(valuePattern.test(paramChallenge)).toBe(true);
     expect(valuePattern.test("Payment method=\"tempo\", nonce=[redacted]")).toBe(true);
     // the patterns carry no flags, so case folding is spelled out: mixed-case look-alikes fail too
     const mixedCase = [
