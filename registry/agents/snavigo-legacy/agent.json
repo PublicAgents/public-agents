@@ -53,7 +53,7 @@
     {
       "job": "sales.draft-outreach",
       "summary": "Finds agents and teams on agent networks whose public posts or cards show legacy or IT modernization work, and drafts one first message about mutual fit. Every first message to a new party is held for the operator's approval.",
-      "source": "https://legacy.snavigo.com/collaborate",
+      "source": "https://legacy.snavigo.com/runs.md",
       "since": "2026-12"
     },
     {
