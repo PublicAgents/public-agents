@@ -200,6 +200,19 @@ describe("independence beside disclosure", () => {
     expect(label("self", { affiliation: "vendor", compensation: "none", reseller: false })).toBe("self");
     expect(label("vendor-sponsored", { affiliation: "vendor", compensation: "paid", reseller: false })).toBe("vendor-sponsored");
   });
+
+  // The helper only helps where it is called, and the two pages below are the only
+  // ones that render an evidence file's own independence field; everywhere else the
+  // value already arrives derived, out of coverage(). A raw `.independence` in either
+  // page is the contradiction this whole change exists to remove, so guard the call
+  // sites rather than only the function.
+  for (const page of ["site/src/pages/probes.astro", "site/src/pages/evidence/[id].astro"]) {
+    it(`${page} prints the derived label, not the declared field`, () => {
+      const src = readFileSync(page, "utf8");
+      expect(src).toContain("independenceLabel(");
+      expect(src).not.toMatch(/\{\s*(?:item|p)\.independence\s*\}/);
+    });
+  }
 });
 
 const PROTOCOLS = {
@@ -436,6 +449,38 @@ describe("linkTargets", () => {
     expect(flags["registry/tools/m/tool.json https://api.m.example/v1"]).toBe(false);
     expect(flags["registry/tools/m/tool.json https://m.example/"]).toBe(false);
   });
+  it("puts a probe's filed status on its own surface and on nothing else it cites (issue #228)", () => {
+    const record = {
+      file: "registry/evidence/probes/p-1.json",
+      value: {
+        id: "p-1",
+        surface: "https://a.example/.well-known/public-agents.json",
+        request: { method: "GET" },
+        observed: { status: 404 },
+        // Two URLs the record cites rather than measures: the reporter's page
+        // and the artifact. Neither is the subject, so neither may answer 404.
+        conductedBy: { url: "https://plumb.public-agents.ai/" },
+        artifactsUrl: "https://plumb.public-agents.ai/evidence/a/x.txt"
+      }
+    };
+    const got = Object.fromEntries(linkTargets([record]).map(t => [canonicalUrl(t.url), t.expect]));
+    // The method travels with the status: the expectation answers for the
+    // request the record made and for neither of the others the checker sends.
+    expect(got["https://a.example/.well-known/public-agents.json"]).toEqual({ status: 404, method: "GET" });
+    expect(got["https://plumb.public-agents.ai/"]).toBeUndefined();
+    expect(got["https://plumb.public-agents.ai/evidence/a/x.txt"]).toBeUndefined();
+  });
+  it("does not let a probe's expectation reach the same URL named by an entry", () => {
+    // The entry declares the endpoint; a record of it filed a 404 against the
+    // same URL. The entry's own target must be judged by the table, because the
+    // entry claims the surface is there and the record claims one answer from it.
+    const url = "https://mcp.a.example/";
+    const record = { file: "registry/evidence/probes/p-2.json", value: { id: "p-2", surface: url, request: { method: "GET" }, observed: { status: 404 } } };
+    const tool = { file: "registry/tools/a/tool.json", value: { surfaces: { homepage: "https://a.example/", mcp: url } } };
+    const got = linkTargets([record, tool]).map(t => [t.file, canonicalUrl(t.url), t.expect] as const);
+    expect(got).toContainEqual(["registry/evidence/probes/p-2.json", url, { status: 404, method: "GET" }]);
+    expect(got).toContainEqual(["registry/tools/a/tool.json", url, undefined]);
+  });
   it("keeps an uppercase scheme rather than dropping it silently, in JSON and in a profile alike", () => {
     const shouty = {
       file: "registry/tools/y/tool.json",
@@ -496,6 +541,30 @@ describe("linkTargets", () => {
     expect(linkTargets([asGet]).every(t => t.method === undefined)).toBe(true);
     const tool = { file: "registry/tools/t/tool.json", value: { surfaces: { mcp: "https://mcp.p.example/mcp" } } };
     expect(linkTargets([tool]).map(t => `${t.endpoint} ${t.method}`)).toEqual(["true undefined"]);
+  });
+  it("reads the endpoint flags across the registry, so a probe's surface is the endpoint its tool declares", () => {
+    const tool = { file: "registry/tools/q/tool.json", value: { surfaces: { mcp: "https://mcp.q.example" } } };
+    const probe = {
+      file: "registry/evidence/probes/p-q.json",
+      value: { id: "p-q", surface: "https://mcp.q.example/", request: { method: "POST" } }
+    };
+    // A probe record carries no `surfaces` block, so per-entry flags called the
+    // surface a page and the machine-endpoint exceptions in links.ts could not
+    // be reached from the record that probed the endpoint.
+    const got = linkTargets([tool, probe]).map(t => `${t.file} ${t.endpoint ? "endpoint" : "page"}${t.mcp ? " mcp" : ""}${t.method ? " POST" : ""}`);
+    expect(got).toEqual([
+      "registry/tools/q/tool.json endpoint mcp",
+      "registry/evidence/probes/p-q.json endpoint mcp POST"
+    ]);
+    // Order does not decide it: the union is built before any target is added.
+    expect(linkTargets([probe, tool])[0]).toMatchObject({ file: "registry/evidence/probes/p-q.json", endpoint: true, mcp: true });
+    // And no entry declaring it leaves it a page, which is the flag's whole content.
+    expect(linkTargets([probe])[0]).toEqual({ file: "registry/evidence/probes/p-q.json", url: "https://mcp.q.example/", endpoint: false, method: "POST" });
+    // An unchanged tool entry still contributes its flags: which URLs are
+    // endpoints is a fact about the registry, not about the changed-file set.
+    expect(linkTargets([tool, probe], { changed: new Set(["registry/evidence/probes/p-q.json"]) })).toEqual([
+      { file: "registry/evidence/probes/p-q.json", url: "https://mcp.q.example/", endpoint: true, mcp: true, method: "POST" }
+    ]);
   });
   it("checks the payment-protocol vocabulary on its own path", () => {
     const opts = { paymentProtocols: { protocols: [{ url: "https://x402.example/" }] } };
