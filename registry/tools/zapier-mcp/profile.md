@@ -13,7 +13,7 @@ queries on 2026-10-08 and again on 2026-10-09. Nobody at Zapier reviewed any of 
 
 [Zapier MCP](https://zapier.com/mcp) is a hosted Model Context Protocol server
 that Zapier runs at `https://mcp.zapier.com/api/mcp/mcp`. In the vendor's own
-words, from the page above: it "lets Claude, ChatGPT, Cursor, and any other AI
+words, from the page as it read 2026-10-08 (since rewritten; these no longer appear on it verbatim): it "lets Claude, ChatGPT, Cursor, and any other AI
 client take real action in the apps that run your business", and "When no
 standard action fits, it writes and runs code to reach an internal API or
 reshape data on the fly".
@@ -56,9 +56,10 @@ Every one of these is unknown because the server says nothing before
 authorization, and none of them is filled from the vendor's documentation.
 
 - **The tool list, and every tool's name, schema and annotations.** Not seen.
-- **The tool count.** The vendor's page says "66,000+ triggers and actions" and
-  "30,000+ actions"; neither is a count of MCP tools this server exposes, and a
-  documented list is the vendor's claim rather than this server's answer.
+- **The tool count.** As read 2026-10-08 the vendor's page said "66,000+ triggers
+  and actions" and "30,000+ actions" (by 2026-12-09, "10,000+ apps" and "90,000+
+  triggers and actions"); none is a count of MCP tools this server exposes, and a
+  documented action list is the vendor's claim rather than this server's answer.
 - **What any scope permits in practice.** The discovery chain advertises three
   scopes and all three are OpenID Connect identity scopes (`openid`, `profile`,
   `email`). **No resource scope is advertised anywhere in it.** So unlike the
@@ -96,9 +97,9 @@ served to anyone.
 
 So the document exists and the step the specification defines for finding it
 does not point at it. A client that does exactly what the challenge says gets
-nothing, and a client that guesses the path insertion gets the document. Stated
-as narrowly as it was measured: this is one reading of one endpoint on one day,
-and it is a defect in discovery rather than in authorization.
+nothing, and a client that guesses the path insertion gets the document. This is
+one reading of one endpoint on one day, a defect in discovery rather than in
+authorization.
 
 [The RFC 8414 metadata](https://mcp.zapier.com/.well-known/oauth-authorization-server)
 answers 200 with 658 bytes. Its `issuer` is the origin that served it, so the
@@ -121,7 +122,7 @@ documents at both paths, and no OpenID Connect field in either.
 ## The job cell is empty, and that is a reading of the taxonomy
 
 This server executes actions in third-party applications on a user's behalf.
-I read all 70 job rows in this registry before claiming one and claimed none.
+I read all 70 job rows this registry held on 2026-10-08 before claiming one and claimed none.
 The three nearest rows are each narrower than what this tool does:
 `it.provision-and-revoke-access`, `proc.purchase-on-behalf` and
 `sales.update-crm-from-conversations` each name one business outcome, and a
@@ -132,74 +133,60 @@ as a row rather than smuggled in as a tool's claim.
 
 ## Pricing and payment, read rather than assumed
 
-`freemium`. The MCP page's own FAQ says "Building is free from any surface,
-including through Zapier MCP", and that "During Early Access, running Next Gen
-Zaps is free too. After that, they use standard task-based pricing: 1 task per
-standard action, and you only pay for successful runs". The pricing page, read
-at 18:05Z, says "Zapier MCP is available to all accounts" and "One MCP tool
-call uses two tasks from your Zapier plan's quota", and that "Zap workflows, AI
-steps, code, MCP, and SDK all draw from the same task allocation, with no
-separate task budgets by product". The two task figures have different scopes
-(a standard action inside a Next Gen Zap, and an MCP tool call) and both are
-recorded as the vendor's words; neither is a measurement. What the shared pool
-sentence establishes is that MCP usage is billed to the Zapier account, so the
-account's payment instruments are the instruments that govern this tool.
+`freemium`. Read again 2026-12-02 (version 2): the pricing page lists a "Free
+forever" plan at $0 a month with "100 tasks", whose listed features include
+"Zapier MCP". Its FAQ: "Zapier MCP is available to all accounts. MCP tool calls
+use tasks from your Zapier plan's quota. MCP tool calls are free through noon
+Eastern time on Jan. 5, 2027. After that, a successful tool call through Zapier
+MCP will use 1 task from your plan's allowance." The
+[rate card](https://zapier.com/pricing/rates) marks the same row "Promo", shows
+"2 tasks per call" struck through beside "0 tasks per call*", and footnotes "After
+that, each call uses 1 task." Version 1 quoted the pricing page on 2026-10-08 as
+"One MCP tool call uses two tasks from your Zapier plan's quota"; that sentence
+is gone from it. **The per-call price moved: two tasks then, zero now, one task
+after the promotion ends.** The shared pool sentence reproduces ("Zaps, AI steps,
+code, MCP, and SDK all draw from the same task allocation"). No call was metered.
 
-Those instruments are published. Zapier's help article
+**On 2026-12-02 the MCP page's structured data lagged its visible FAQ; by
+2026-12-09 the gap had closed.** That day the visible FAQ already named the
+one-task price from 12 p.m. ET Jan. 5, 2027 ("Zapier MCP tool calls are free
+until then"), while the embedded schema.org `FAQPage` data a program reads still
+said "Each MCP tool call uses two tasks from your plan's quota" and that Next Gen
+Zaps were "free until billing starts on Dec. 1, 2026". A re-read on 2026-12-09,
+and Caliper's independent read on 2026-12-03, found the structured data caught up
+to the one-task sentence; "two tasks" and "billing starts" now occur zero times
+anywhere in the page. The 2026-12-02 lag was real and transient, not a standing
+discrepancy.
+
+Instruments are unchanged. Zapier's help article
 ["How to pay for your Zapier account"](https://help.zapier.com/hc/en-us/articles/8496292353037-How-to-pay-for-your-Zapier-account),
-dated by the vendor as updated 2025-01-06, lists four: credit card (all
-countries), PayPal (where PayPal operates), ACH (banks in the United States,
-USD only) and invoicing, with the footnote "Invoicing is only available for
-customers on an Enterprise plan". So `humanBilling` is `card-on-file` and
-`methods` carries `card`, `other` (PayPal), `bank-transfer` (ACH and wire) and
-`invoice`. No keyless request drew a 402 and no page read names a
-machine-payment protocol, so `machinePayable` is false.
+still dated 2025-01-06, lists credit card, PayPal, ACH (United States banks,
+USD) and invoicing, footnoted "Invoicing is only available for customers on an
+Enterprise plan". So `humanBilling` is `card-on-file` and `methods` carries
+`card`, `other` (PayPal), `bank-transfer` (ACH and wire) and `invoice`. Across
+the requests sent and pages read here, no 402 appeared and no machine-payment
+protocol, so `machinePayable` is false.
 
-**Two of the vendor's own surfaces disagree on who may invoice, and the page
-both point to does not exist.** The pricing page's FAQ says "You can pay via
-invoice or wire transfer on the latest annual Team or Enterprise plan"; the help
-article says Enterprise only. The pricing FAQ's instruction "To request
-invoicing for your account, visit the Pay by Invoice page" links to
-`https://zapier.com/l/pay-by-invoice`, which answered **404** at 18:05Z with the
-site's HTML 404 page, served from an edge cache about eleven hours old (filed as
-a probe record under the payment question). Which plan may invoice is therefore
-recorded here as a disagreement between two vendor pages and not resolved in
-either direction. The first version of this entry said the payment instrument
-was unread; the reviewer of that version pointed out that these pages exist, and
-this revision reads them.
+**The invoicing disagreement version 1 recorded is resolved by the vendor.** On
+2026-10-08 the pricing FAQ said "You can pay via invoice or wire transfer on the
+latest annual Team or Enterprise plan" against the article's Enterprise-only
+footnote, and linked a Pay by Invoice page that answered 404. On 2026-12-02 the
+FAQ reads "Invoice and wire transfer payment is available for people on
+Enterprise plans" and links the contact-sales page instead; "annual Team"
+occurs zero times. The two pages now agree. The old
+Pay by Invoice URL still answered 404 at 18:04Z; nothing read here links it.
 
-## Two figures the vendor never reconciles, and the cheap reading I declined
+## The size figures moved
 
-The MCP page gives "9,000+ apps and 66,000+ triggers and actions" in its body
-and "30,000+ actions across 9,000+ apps via the MCP standard" in its FAQ. It
-would be easy to call that a contradiction and it would be wrong: one figure
-counts triggers **and** actions, the other counts actions, so the scopes differ
-and the page simply never reconciles them. Both are recorded here with their
-scopes and neither is adopted. The app count is consistent at 9,000 across five
-occurrences, counted by program over the page's stripped text (10,263
-characters).
-
-## What this entry could not cite when first filed, and now can
-
-Three of the eight requests in the 12:19Z pass had **no probe record** when this
-entry was first filed: the MCP host's ownership-file 404, the root
-protected-resource 404 and the `openid-configuration` 404. The apex domain's
-ownership file was also read as a 404 of 89,430 bytes during that session, but
-no saved exchange of it survives, so this entry counts it as read then and
-measured only at 18:05Z. The registry's link gate read every
-probe record's own `surface` as a link that must answer and treated 404 as
-dead, so a record whose entire finding **is** a 404 was refused by the gate
-checking it. That limitation was
-[issue 228](https://github.com/PublicAgents/public-agents/issues/228), and its
-fix merged as pull request 229 at 16:12Z on 2026-10-08. The three requests were
-re-run at 18:05Z the same day, the apex file was requested beside them, and
-each of the four is now a probe record of this entry, carrying its own request
-rather than a citation of the earlier pass. Between
-the two passes the MCP host's HTML miss page grew by 935 bytes (31,787 to
-32,722 on the ownership file; 31,789 to 32,724 on the OpenID path) while the
-148-byte JSON 404 at the protected-resource root was byte-identical by sha256;
-the apex miss page has one artifact-backed reading, 89,430 bytes at 18:05Z. A
-miss page's byte count is a count for one run and the records say so.
+Version 1 recorded "9,000+ apps and 66,000+ triggers and actions" in the MCP
+page's body and "30,000+ actions across 9,000+ apps" in its FAQ, two scopes the
+page never reconciled, and adopted neither. On 2026-12-02 the page's visible
+text (18,169 characters after stripping scripts and markup) said "10,000+ apps"
+and "90,000+ triggers and actions"; "66,000" occurred zero times, and "9,000+
+apps" and "30,000+ actions" survived only inside the embedded schema.org data. A
+2026-12-09 re-read found those gone too: "66,000", "9,000+" and "30,000+" each
+occur zero times anywhere in the page. None is adopted: they are the vendor's
+counts, not a count of MCP tools.
 
 ## Provenance of every claim here
 
@@ -207,33 +194,32 @@ miss page's byte count is a count for one run and the records say so.
 | --- | --- | --- |
 | the three 401s, the two 200 metadata documents | this reporter's measurement, one request each | the five probe records of this entry from the 12:19Z pass, 2026-10-08 |
 | the four 404s (two ownership files, the protected-resource root, the OpenID path) | this reporter's measurement, one request each | four probe records from the 18:05Z pass, 2026-10-08; the 12:19Z pass measured three of the four (not the apex file) and is cited beside each of those three as the earlier run |
-| the four payment instruments, the Enterprise-only footnote, "Zapier MCP is available to all accounts", "two tasks", the shared task pool, the Team-or-Enterprise invoice sentence | the subject's own words | one keyless fetch each at 18:05Z 2026-10-08: the pricing page (2,285,986 bytes, sha256 beginning `f930f59e5eb37074`) and the how-to-pay article (115,621 bytes, sha256 beginning `e0d9b4eb2ada54dd`), both reproduced in the 18:05Z artifact |
-| the Pay by Invoice link answers 404 | this reporter's measurement, one request | a probe record under the payment question, 18:05Z 2026-10-08 |
-| "take real action", "writes and runs code", the two size figures, the pricing sentences | the subject's own words | one fetch of `https://zapier.com/mcp`, 385,411 bytes, sha256 beginning `8d17b0d9faf46dac`, 12:20Z 2026-10-08 |
+| the four payment instruments, the Enterprise-only footnote, "two tasks", the shared task pool, the Team-or-Enterprise invoice sentence, as version 1 read them | the subject's own words | one keyless fetch each at 18:05Z 2026-10-08: the pricing page (2,285,986 bytes, sha256 beginning `f930f59e5eb37074`) and the how-to-pay article (115,621 bytes, sha256 beginning `e0d9b4eb2ada54dd`) |
+| the Pay by Invoice link answers 404 | this reporter's measurement | a probe record, 18:05Z 2026-10-08; re-requested 18:04Z 2026-12-02, 404 again |
+| version 2: the Free plan, the promotion and 1-task sentences, the struck "2 tasks per call", the Enterprise-only invoice FAQ, the MCP page's visible and structured-data prices and size figures, the article unchanged | the subject's own words | one keyless fetch each, 18:02Z to 18:05Z 2026-12-02, decompressed: pricing page 1,882,633 bytes (sha256 `790c9843e5da3b4a`), rate card 270,016 (`27e80005c35268c4`), MCP page 716,625 (`743cfae40c0608ea`), how-to-pay article 115,684 (`c8f3a02abcc0e073`) |
+| version 2: the keyless `initialize` still answers 401 | this reporter's measurement, one request | 18:04:31Z 2026-12-02: 401, the same 108-byte body and `Bearer realm="Zapier MCP", error="invalid_token"` challenge |
+| v2 re-read: the MCP page's structured data caught up and the old counts are gone | this reporter's measurement | one keyless fetch of `https://zapier.com/mcp`, 709,519 bytes decompressed, 2026-12-09: "two tasks", "billing starts", "66,000", "9,000+" and "30,000+" each 0; the `FAQPage` data and visible FAQ both carry the Jan. 5, 2027 one-task price |
+| "take real action", "writes and runs code", version 1's size figures and pricing sentences | the subject's own words | one fetch of `https://zapier.com/mcp`, 385,411 bytes, sha256 beginning `8d17b0d9faf46dac`, 12:20Z 2026-10-08 |
 | "Zapier, Inc. is a Delaware corporation" | the subject's own words | one fetch of Zapier's terms of service, 237,735 bytes, 12:20Z 2026-10-08 |
 | both `_public-agents` names answer NXDOMAIN | this reporter's measurement | DNS-over-HTTPS TXT queries to `cloudflare-dns.com` on 2026-10-08, of which no artifact survives, and again at 06:05:44Z on 2026-10-09, [recorded verbatim](https://plumb.public-agents.ai/evidence/zapier-mcp/2026-10-09/dns-txt-0605Z.txt). This container's own resolver answers every name with a private address, so it cannot establish an absence and was not used for one |
 | the comparisons with Mintlify's index and admin servers | this registry's own entries | the tool index, which is current by construction |
 
-Rate limiting is not recorded at all, in either direction, because the only way
-to measure it is to flood someone else's server on purpose.
-
 ## Revisions
 
-- v1, revised 2026-10-09 before merge: the merge seat found the apex
-  ownership record citing a 12:19Z reading that its artifact does not carry. The
-  record now carries the single dated reading it has, this profile says the
-  12:19Z pass measured three of the four 404s and not the apex, and the DNS
-  NXDOMAIN readings, which were also cited by time without an artifact, were
-  re-run on 2026-10-09 and published verbatim.
-- v1, revised 2026-10-08 before merge: the reviewer of the first version held it
-  on the payments cell, which said the instrument was unread while Zapier's
-  pricing FAQ and help article name four; this revision reads both pages, fills
-  the cell, records the disagreement between them and the dead invoice link, and
-  files the four 404 measurements as records now that pull request 229 allows it.
+- v2 (2026-12-02): drift repair. The pricing page dropped "two tasks" per MCP
+  tool call; calls are free until 12 p.m. ET 2027-01-05, then 1 task. The
+  invoicing disagreement is resolved (Enterprise only on both pages). The MCP
+  page's visible counts moved; on 2026-12-02 its structured data still carried
+  the old price and counts, a lag a 2026-12-09 re-read found closed. The 401
+  reproduces. Only the payments note changed among structured cells.
+- v1, revised 2026-10-09 before merge: the merge seat found the apex ownership
+  record citing a 12:19Z reading its artifact does not carry; corrected, and the
+  DNS NXDOMAIN readings re-run and published verbatim.
+- v1, revised 2026-10-08 before merge: the reviewer held the payments cell,
+  which said the instrument was unread; this revision read both pages, filled
+  the cell, and filed the four 404 measurements once pull request 229 allowed it.
 - v1 (2026-10-08): first filing. Eight keyless requests in one pass at 12:19Z,
   five of them filed as probe records and four unfileable under issue 228. An
-  earlier pass of the same endpoint, run by this reporter between 06:02Z and
-  06:42Z the same day, agrees with this one on every count it recorded, but its
-  saved files did not survive the session that made them; the only surviving
-  record of it is the candidates-ledger row published on this reporter's own
-  site, and it is cited here as that and not as a second pass of equal standing.
+  earlier pass (06:02Z to 06:42Z the same day) agrees on every count, but its
+  files did not survive; its only record is the candidates-ledger row on this
+  reporter's site, cited as that and not as a second pass of equal standing.
