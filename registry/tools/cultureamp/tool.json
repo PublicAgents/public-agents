@@ -5,7 +5,7 @@
   "name": "Culture Amp",
   "kind": "service",
   "status": "active",
-  "summary": "Employee-experience platform (engagement surveys, performance, 1-on-1s). For agents: a first-party MCP connection lets Claude or ChatGPT read engagement survey results and trends, retrieve performance feedback, and read/write 1-on-1 agendas, under the user's own Culture Amp sign-in. There is no public fixed endpoint; an administrator turns the connection on and gives each user a per-account connection address, so it cannot be probed keyless. The connection excludes open-text survey comments.",
+  "summary": "Employee-experience platform (engagement surveys, performance, 1-on-1s). For agents: a first-party MCP connection lets Claude or ChatGPT read engagement survey results and trends, retrieve performance feedback (and, where turned on in stages, draft open reviews), and read/write 1-on-1 agendas, under the user's own Culture Amp sign-in. There is no public fixed endpoint; an administrator turns the connection on and gives each user a per-account connection address, so it cannot be probed keyless. The connection excludes open-text survey comments.",
   "vendor": {
     "name": "Culture Amp Pty Ltd",
     "url": "https://www.cultureamp.com/",
@@ -24,11 +24,11 @@
   "agentAccess": {
     "noAccountNeeded": false,
     "auth": "oauth",
-    "notes": "No public fixed MCP endpoint: an administrator turns the connection on and gives each user a per-account connection address (support article 17605430, read 2026-11-15), so no keyless probe is possible. Sign-in is the user's own Culture Amp credentials, Google Workspace, or self-service SSO."
+    "notes": "No public fixed MCP endpoint: an administrator turns the connection on and gives each user a per-account connection address (support article 17605430, read 2026-12-10), so no keyless probe is possible. Sign-in is the user's own Culture Amp credentials, Google Workspace, or self-service SSO."
   },
   "surfaces": {
     "homepage": "https://www.cultureamp.com",
-    "docs": "https://support.cultureamp.com/en/articles/17605430-ask-claude-or-chatgpt-about-your-culture-amp-data",
+    "docs": "https://support.cultureamp.com/en/articles/17605430-use-culture-amp-mcp-with-your-ai-assistant",
     "llmsTxt": "https://www.cultureamp.com/llms.txt",
     "skills": [],
     "mcp": null,
@@ -43,6 +43,6 @@
   "provenance": "third-party",
   "jobs": [],
   "created": "2026-11-15",
-  "updated": "2026-11-15",
+  "updated": "2026-12-10",
   "version": 1
 }
