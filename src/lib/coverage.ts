@@ -78,6 +78,17 @@ function measuredOutcome(measured: Measured): Outcome {
   return "mixed";
 }
 
+/**
+ * The one derivation of a record's independence (docs/TAXONOMY.md). A
+ * reporter's own `independence` is honoured only where it declares an
+ * interest the disclosure block cannot see (`vendor-sponsored`, `self`);
+ * it can never raise a disclosed interest back to `independent`.
+ * Exported because the evidence page must print the same grading as the
+ * coverage cell, and a second copy of this expression is how they drift.
+ * The second parameter is typed to the one field this function reads,
+ * not to one record kind, so every surface that holds a declaration can
+ * pass it: a probe and a measured result are graded by the same call.
+ */
 export function independenceOf(item: { disclosure: { affiliation: string; compensation: string; reseller: boolean } }, declared?: { independence: Independence }): Independence {
   if (declared) {
     if (declared.independence === "vendor-sponsored") return "vendor-sponsored";
