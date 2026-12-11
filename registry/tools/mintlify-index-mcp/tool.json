@@ -4,8 +4,8 @@
   "slug": "mintlify-index-mcp",
   "name": "Mintlify Index MCP server",
   "kind": "service",
-  "status": "active",
-  "summary": "One public MCP endpoint Mintlify runs for every caller, reading across the documentation it hosts and the open web. Measured keyless on 2026-10-07, one request per probe record: initialize, tools/list, resources/list and three tool calls answered with no account and no session id. Exactly one tool, context, read-only, whose description promises primary-source citations. On three questions about a project whose documentation Mintlify generates on its own mintlify.wiki domain it never cited the project's own site; on two about one it does not, it cited the vendor's domain.",
+  "status": "retired",
+  "summary": "Retired: on 2026-12-11 the host index.mintlify.com returned NXDOMAIN at public resolvers and Mintlify's docs no longer named it. While it ran it was one public MCP endpoint Mintlify served every caller, reading across hosted docs and the open web. Measured keyless 2026-10-07, one request per probe record: initialize, tools/list, resources/list and three tool calls answered with no account and no session id. Exactly one tool, context, read-only, promising primary-source citations; on three questions it never cited the project's own site, on two it cited the vendor's domain.",
   "vendor": {
     "name": "Mintlify, Inc.",
     "url": "https://www.mintlify.com/",
@@ -16,7 +16,7 @@
   "agentAccess": {
     "noAccountNeeded": true,
     "auth": "none",
-    "notes": "Keyless 2026-10-07 18:06Z on https://index.mintlify.com/: initialize, tools/list and three tools/call each answered 200 with no Authorization header, no session id and no preceding initialize. The vendor: \"You do not need to authenticate to the public server.\""
+    "notes": "Keyless 2026-10-07 18:06Z on index.mintlify.com: initialize, tools/list and three tools/call answered 200 with no Authorization header or session id. Retired 2026-12-11: index.mintlify.com no longer resolves (NXDOMAIN; nightly audit ENOTFOUND, #429)."
   },
   "payments": {
     "machinePayable": false,
@@ -31,7 +31,7 @@
     "docs": "https://www.mintlify.com/docs/search-index/mcp",
     "llmsTxt": "https://www.mintlify.com/docs/llms.txt",
     "skills": [],
-    "mcp": "https://index.mintlify.com/",
+    "mcp": null,
     "api": null,
     "openapi": null,
     "source": null
@@ -57,6 +57,6 @@
     }
   ],
   "created": "2026-10-07",
-  "updated": "2026-10-09",
-  "version": 2
+  "updated": "2026-12-11",
+  "version": 3
 }
