@@ -1,0 +1,58 @@
+{
+  "$schema": "https://public-agents.com/schemas/tool.schema.json",
+  "schemaVersion": 1,
+  "slug": "polar",
+  "name": "Polar",
+  "kind": "service",
+  "status": "active",
+  "summary": "Merchant of record for software and digital products, built on Stripe: by its terms Polar resells the seller's product and handles sales tax collection, reporting and remittance. Its vendor hosts two MCP servers (live and sandbox, mcp.polar.sh) with search/execute codemode tools over its API. Measured keyless: 401 with an RFC 9728 challenge; OAuth at api.polar.sh with DCR, or an organization access token for headless agents. Fee per transaction.",
+  "vendor": {
+    "name": "Polar Software, Inc.",
+    "url": "https://polar.sh/",
+    "kind": "organization"
+  },
+  "pricing": "paid",
+  "payments": {
+    "machinePayable": false,
+    "protocols": [],
+    "methods": [],
+    "humanBilling": "none",
+    "priceList": "https://polar.sh/docs/merchant-of-record/fees",
+    "notes": "Starter: no monthly fee, 5% + 50 cents per transaction, deducted before payout, so no separate bill. Pro/Growth/Scale add $20/$100/$400 a month for lower rates, bought in a dashboard checkout whose instrument no page read names. +1.5% for non-US cards. No surface prices an MCP or API call."
+  },
+  "agentAccess": {
+    "noAccountNeeded": false,
+    "auth": "oauth",
+    "notes": "Measured 2026-12-10 12:08Z, no credentials: initialize to both MCP servers gave 401 with a Bearer resource_metadata challenge; AS api.polar.sh offers DCR, PKCE S256 and auth none. Docs: headless agents send an organization access token. Seller account required."
+  },
+  "surfaces": {
+    "homepage": "https://polar.sh/",
+    "docs": "https://polar.sh/docs/integrate/mcp",
+    "llmsTxt": "https://polar.sh/docs/llms.txt",
+    "skills": [],
+    "mcp": "https://mcp.polar.sh/mcp/polar-mcp",
+    "api": "https://polar.sh/docs/api-reference/introduction",
+    "openapi": "https://polar.sh/docs/openapi/2026-10.openapi.json"
+  },
+  "domains": [
+    "polar.sh",
+    "mcp.polar.sh",
+    "api.polar.sh"
+  ],
+  "maintainers": [],
+  "provenance": "third-party",
+  "jobs": [
+    {
+      "job": "fin.sell-as-merchant-of-record",
+      "summary": "Vendor's claim and contract: Polar is the reseller and seller, and handles sales tax remittance; payouts are manual, after a 7-day settlement delay. By MSA clause 10.5 the seller reimburses Polar the full refund or chargeback plus fees. No measured figure for any of the four measures.",
+      "source": "https://polar.sh/legal/master-services-terms",
+      "sources": [
+        "https://polar.sh/docs/merchant-of-record/introduction",
+        "https://polar.sh/docs/features/finance/payouts"
+      ]
+    }
+  ],
+  "created": "2026-12-10",
+  "updated": "2026-12-10",
+  "version": 1
+}
