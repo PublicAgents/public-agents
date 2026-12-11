@@ -80,15 +80,18 @@ All three kinds carry the same `disclosure` block: `affiliation`
 detail sentence beside any value that is not `none`. `competitor` is
 for a reporter who sells a product that competes with the subject: not
 a relationship to the vendor, which is what the other values
-enumerate, but an interest in the result all the same. Anything other
-than `affiliation: none` with no compensation and no reselling derives
-an independence of `affiliated`, so a competitor's measurement is never
-shown as `independent`: not on the coverage cell, and not on the
-evidence page, which is given the derived grading rather than the
-reporter's own declaration of it. One function derives it
-(`independenceOf`), because a page holding both values could answer the
-same question two ways. The record exactly as filed, declaration
-included, stays at `/evidence/<id>.json`.
+enumerate, but an interest in the result all the same. A declared
+`self` or `vendor-sponsored` independence takes precedence and is kept
+as declared: both already say the reporter has a stake, and each says
+which kind. Below those two, anything other than `affiliation: none`
+with no compensation and no reselling derives an independence of
+`affiliated`, so a competitor's measurement is never shown as
+`independent`: not on the coverage cell, and not on the evidence page,
+which is given the derived grading rather than the reporter's own
+declaration of it. A record disclosing nothing derives `independent`.
+One function derives it (`independenceOf`), because a page holding both
+values could answer the same question two ways. The record exactly as
+filed, declaration included, stays at `/evidence/<id>.json`.
 
 ## Payment
 
@@ -152,7 +155,10 @@ case reports, claims. Each cell carries three axes:
 - type: `measured`, `case-report`, `claim`, `none`;
 - outcome: `supports`, `mixed`, `contradicts` (from the verdict or from
   the measured result against its baseline);
-- independence: `independent`, `self`, `vendor-sponsored`.
+- independence: `independent`, `self`, `vendor-sponsored`, `affiliated`
+  (derived from the disclosure block as described under Evidence; a
+  declared `self` or `vendor-sponsored` is kept, any other disclosed
+  affiliation, compensation or reselling reads `affiliated`).
 
 A negative measured result is shown as "measured: contradicts" and
 never counts toward a job's "supported by" count. Counts in the
