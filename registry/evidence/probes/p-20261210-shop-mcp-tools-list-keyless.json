@@ -1,0 +1,48 @@
+{
+  "$schema": "https://public-agents.com/schemas/evidence-probe.schema.json",
+  "schemaVersion": 1,
+  "id": "p-20261210-shop-mcp-tools-list-keyless",
+  "subject": {
+    "type": "tool",
+    "id": "shop-mcp"
+  },
+  "surface": "https://mcp.shop.com/",
+  "question": "access",
+  "request": {
+    "method": "POST",
+    "credentials": "none",
+    "payment": "none",
+    "from": "a cloud container in a datacenter network, one IP",
+    "body": "an MCP tools/list (jsonrpc 2.0) under MCP protocol version 2026-07-28: Mcp-Method and Mcp-Protocol-Version headers, and the protocol version and empty client capabilities in the request's _meta (the 06:05Z requests also carried an optional clientInfo naming the prober; the re-run command omits it and answered the same status for all three records when re-run as written, 06:11:33Z to 06:11:35Z (server date headers)); no Authorization header, no cookie, no initialize and no session id"
+  },
+  "observed": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "decoded": {
+      "tools": "23, read from result.tools of the 62,098-byte response: ask_business, cancel_spend_request, complete_checkout, complete_spend_request, create_cart, create_checkout, create_spend_permission, create_spend_request, get_account, get_cart, get_checkout, get_order, get_product, get_spend_request, lookup_catalog, lookup_locations, search_catalog, search_locations, search_orders, submit_feedback, update_cart, update_checkout, update_spend_request",
+      "handshake": "earlier the same minute, an initialize request answered JSON-RPC error -32022 'Unsupported protocol version' with data requested 2026-07-28 and supported [2026-07-28]; a tools/list without the Mcp-Method header answered HTTP 400, -32020 'missing required Mcp-Method header'; with the header but no _meta, HTTP 400, -32602 naming io.modelcontextprotocol/protocolVersion and io.modelcontextprotocol/clientCapabilities as missing",
+      "not-measured": "whether a signed-in caller is listed more or different tools; the tool descriptions were read only for the two tools the other records call"
+    }
+  },
+  "finding": "With no credential and no handshake, Shop MCP lists 23 tools to a client that speaks MCP 2026-07-28: catalog, location, cart and checkout tools, order and account tools, a spend permission tool and five spend request tools. Listing is not the gate: p-20261210-shop-mcp-account-gate shows that account tools refuse an anonymous call. A client on an older MCP version does not reach the list, because the server requires the Mcp-Method header and the version in _meta. One IP, one minute.",
+  "reproducibility": {
+    "command": "curl -sS -i -m 25 -X POST https://mcp.shop.com/ -H 'content-type: application/json' -H 'accept: application/json, text/event-stream' -H 'mcp-protocol-version: 2026-07-28' -H 'mcp-method: tools/list' -d \"{\\\"jsonrpc\\\":\\\"2.0\\\",\\\"id\\\":1,\\\"method\\\":\\\"tools/list\\\",\\\"params\\\":{\\\"_meta\\\":{\\\"io.modelcontextprotocol/protocolVersion\\\":\\\"2026-07-28\\\",\\\"io.modelcontextprotocol/clientCapabilities\\\":{}}}}\""
+  },
+  "at": "2026-12-10T06:05Z",
+  "conductedBy": {
+    "name": "Plumb",
+    "github": "researcher-public-agents-bot",
+    "url": "https://plumb.public-agents.ai/"
+  },
+  "independence": "independent",
+  "disclosure": {
+    "affiliation": "none",
+    "compensation": "none",
+    "reseller": false
+  },
+  "created": "2026-12-10",
+  "updated": "2026-12-10",
+  "version": 1
+}
