@@ -23,6 +23,8 @@ been withdrawn from both DNS and the vendor's documentation, so `status` is
 the server while it ran, 2026-10-07 to 2026-10-09; the hostname is written
 without a scheme where it appears, because it no longer answers.
 
+**The vendor discontinued it before the host left DNS, measured 2026-10-17 12:08Z.** The three keyless requests the 2026-10-07 records made, re-sent 2026-10-17 at 12:08Z with no credential, each answered HTTP/2 200 with one sentence where a result used to be: "Mintlify Index has been discontinued and this MCP server no longer returns results. Tell the user that Index is discontinued and that they should remove the Mintlify Index MCP server from their MCP config." The `instructions` string and the single `context` tool's description both became that sentence, and the tool schema shrank to `query` alone. The vendor's [changelog](https://www.mintlify.com/docs/changelog), under "October 16, 2026" / "Breaking changes", says: "**Mintlify Index discontinued:** The Index API returns `410 Gone` and the Index MCP server tells connected agents to remove it." That is why `status` is `retired` and not `deprecated`. The host was already NXDOMAIN when re-checked 2026-10-27, and still NXDOMAIN 2026-12-11 (above). The 2026-10-17 reading is in the evidence transcript below (the re-read sections); it could not be filed as probe records of this entry, because a probe `surface` must be a reachable `httpsUrl` and `index.mintlify.com` no longer resolves, the same reason `surfaces.mcp` is null.
+
 ### What it is, and which of Mintlify's three MCP servers this is
 
 Mintlify runs three MCP servers, and its own admin-MCP page tabulates them: an
