@@ -36,7 +36,7 @@
     "api": "https://posthog.com/docs/api",
     "source": "https://github.com/PostHog/posthog",
     "skills": [
-      "https://oauth.posthog.com/auth.md"
+      "https://posthog.com/auth.md"
     ]
   },
   "social": {
@@ -55,6 +55,6 @@
     }
   ],
   "created": "2026-09-09",
-  "updated": "2026-11-26",
-  "version": 6
+  "updated": "2026-12-12",
+  "version": 7
 }
