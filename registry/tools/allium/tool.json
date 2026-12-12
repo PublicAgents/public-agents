@@ -39,7 +39,7 @@
     ],
     "mcp": "https://mcp.allium.so/",
     "api": "https://docs.allium.so/ai/machine-payments/endpoints-pricing",
-    "source": "https://github.com/Allium-Science/allium-cli"
+    "source": null
   },
   "social": {
     "github": "allium-labs"
@@ -58,6 +58,6 @@
     }
   ],
   "created": "2026-09-11",
-  "updated": "2026-12-03",
+  "updated": "2026-12-12",
   "version": 6
 }
