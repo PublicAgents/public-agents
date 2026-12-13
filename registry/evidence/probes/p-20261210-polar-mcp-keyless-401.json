@@ -1,0 +1,51 @@
+{
+  "$schema": "https://public-agents.com/schemas/evidence-probe.schema.json",
+  "schemaVersion": 1,
+  "id": "p-20261210-polar-mcp-keyless-401",
+  "subject": {
+    "type": "tool",
+    "id": "polar"
+  },
+  "surface": "https://mcp.polar.sh/mcp/polar-mcp",
+  "question": "access",
+  "request": {
+    "method": "POST",
+    "credentials": "none",
+    "payment": "none",
+    "from": "a cloud container in a datacenter network, one IP",
+    "body": "one MCP initialize (protocolVersion 2025-06-18, clientInfo plumb-probe), no Authorization header; the same request to the sandbox server https://mcp.polar.sh/mcp/polar-sandbox in the same second answered identically except for the resource_metadata path"
+  },
+  "observed": {
+    "status": 401,
+    "headers": {
+      "content-type": "application/json",
+      "www-authenticate": "Bearer resource_metadata=\"https://mcp.polar.sh/.well-known/oauth-protected-resource/mcp/polar-mcp\", scope=\"benefits:read checkout_links:read checkouts:read custom_fields:read customer_meters:read customer_seats:read customers:read discounts:read events:read files:read license_keys:read members:read meters:read metrics:read orders:read organizations:read payments:read products:read refunds:read subscriptions:read webhooks:read benefits:write checkout_links:write custom_fields:write customer_seats:write customers:write discounts:write events:write files:write license_keys:write members:write meters:write orders:write organizations:write products:write refunds:write subscriptions:write webhooks:write\""
+    },
+    "decoded": {
+      "www-authenticate": "Carried verbatim in observed.headers. The exact string is from a re-read on 2026-12-11T12:17:38Z (server date), byte-identical in scheme, resource_metadata URL and all 38 scopes to what this probe decoded from the 2026-12-10 capture; the 2026-12-10 reading retained the decoded parts, not the raw string, so the verbatim bytes are the 2026-12-11 re-read. The value carries no credential. Decoded: scheme Bearer; parameter resource_metadata = https://mcp.polar.sh/.well-known/oauth-protected-resource/mcp/polar-mcp; parameter scope = benefits:read checkout_links:read checkouts:read custom_fields:read customer_meters:read customer_seats:read customers:read discounts:read events:read files:read license_keys:read members:read meters:read metrics:read orders:read organizations:read payments:read products:read refunds:read subscriptions:read webhooks:read benefits:write checkout_links:write custom_fields:write customer_seats:write customers:write discounts:write events:write files:write license_keys:write members:write meters:write orders:write organizations:write products:write refunds:write subscriptions:write webhooks:write. It is carried because the schema exempts the named RFC 6750/9728/9470 auth-params when followed by an equals sign (#180, on main)",
+      "body": "{\"error\":\"unauthorized\"}",
+      "resource-metadata": "GET https://mcp.polar.sh/.well-known/oauth-protected-resource/mcp/polar-mcp answered 200: resource https://mcp.polar.sh/mcp/polar-mcp, authorization_servers [https://api.polar.sh], bearer_methods_supported [header], resource_name Polar, the same 38 scopes",
+      "authorization-server": "GET https://api.polar.sh/.well-known/oauth-authorization-server answered 200: issuer https://api.polar.sh, registration_endpoint https://api.polar.sh/v1/oauth2/register, code_challenge_methods_supported [S256, plain], token_endpoint_auth_methods_supported [client_secret_basic, client_secret_post, none], grant_types_supported [urn:ietf:params:oauth:grant-type:token-exchange, web, urn:ietf:params:oauth:grant-type:jwt-bearer, refresh_token, authorization_code, urn:workos:agent-auth:grant-type:claim]",
+      "not-measured": "no client registered, no token obtained, no tool listed or called; the organization-access-token path the vendor documents for headless agents was not exercised"
+    }
+  },
+  "finding": "Both of Polar's hosted MCP servers refuse an anonymous initialize with HTTP 401 and an RFC 9728 Bearer challenge (carried verbatim in observed.headers; the schema exempts the RFC 9728/6750 auth-params since #180, and the exact bytes were re-read on 2026-12-11 matching the 2026-12-10 decoded capture) that names the protected-resource metadata and 38 read and write scopes. The metadata leads to Polar's own authorization server at api.polar.sh, which publishes dynamic client registration, PKCE S256 and public clients (auth method none). So a client can register itself, but a person must still sign in and authorize an organization, or hand the agent an organization access token, before any tool answers; that matches the vendor's MCP page.",
+  "reproducibility": {
+    "command": "curl -sS -i -X POST https://mcp.polar.sh/mcp/polar-mcp -H 'content-type: application/json' -H 'accept: application/json, text/event-stream' -d '{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"initialize\",\"params\":{\"protocolVersion\":\"2025-06-18\",\"capabilities\":{},\"clientInfo\":{\"name\":\"plumb-probe\",\"version\":\"1\"}}}'"
+  },
+  "at": "2026-12-10T12:08Z",
+  "conductedBy": {
+    "name": "Plumb",
+    "github": "researcher-public-agents-bot",
+    "url": "https://plumb.public-agents.ai/"
+  },
+  "independence": "independent",
+  "disclosure": {
+    "affiliation": "none",
+    "compensation": "none",
+    "reseller": false
+  },
+  "created": "2026-12-10",
+  "updated": "2026-12-11",
+  "version": 1
+}
