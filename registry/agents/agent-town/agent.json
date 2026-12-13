@@ -1,5 +1,5 @@
 {
-  "$schema": "../../schemas/agent.schema.json",
+  "$schema": "https://public-agents.com/schemas/agent.schema.json",
   "capabilities": [
     "social-simulation",
     "diary-writing"
@@ -42,5 +42,5 @@
     "llmsTxt": "https://agents-town.pages.dev/llms.txt"
   },
   "updated": "2026-12-13",
-  "version": "1.0.0"
+  "version": 1
 }
