@@ -5,7 +5,7 @@
   "name": "Dosu",
   "kind": "service",
   "status": "active",
-  "summary": "Hosted AI service that turns a codebase, pull requests, issues and conversations into maintained documentation, with a GitHub app (dosubot) that replies to new issues in repositories that enable it. Hosted MCP server and REST API take OAuth 2.0 or an API key. The vendor's case studies report response-time cuts; no measure of its issue work is filed with this listing.",
+  "summary": "Hosted AI vendor. Since this entry was filed it has promoted a new \"Agent Productivity Platform\" (coding-agent friction detection, runbooks, root-cause fixes) to its lead surface, in early access. Its established product, demoted but still live, turns a codebase, PRs, issues and conversations into maintained documentation, with a GitHub app (dosubot) that replies to new issues. Hosted MCP server and REST API take OAuth 2.0 or an API key. Case studies report response-time cuts; no measure of its issue work is filed here.",
   "vendor": {
     "name": "Dosu",
     "url": "https://dosu.dev/",
@@ -19,12 +19,12 @@
     "methods": [],
     "humanBilling": "unknown",
     "priceList": "https://dosu.dev/pricing",
-    "notes": "Pricing page read 2026-11-11: Free, 200 credits per month, public repositories only; Pro \"$16 /month ($192 billed upfront)\", 4000 credits; Enterprise custom. Payment method not read. Nothing prices a call."
+    "notes": "Pricing page read 2026-11-11, re-read 2026-12-13 (figures unchanged): Free, 200 credits/mo, public repos only; Pro (FREE TRIAL) \"$16 /month ($192 billed upfront)\", 4000 credits; Enterprise custom; plus a new Maintainers Pro OSS plan. Payment method not read. Nothing prices a call."
   },
   "agentAccess": {
     "noAccountNeeded": false,
     "auth": "oauth",
-    "notes": "MCP at api.dosu.dev/v1/mcp: keyless initialize answered 401 with an RFC 9728 challenge (2026-11-11). OAuth 2.0 with dynamic client registration and PKCE S256, or an API key from account settings. The vendor documents self-serve agent sign-up; a person still installs the GitHub app."
+    "notes": "MCP at api.dosu.dev/v1/mcp: keyless initialize answered 401, RFC 9728 challenge (2026-11-11, reproduced 2026-12-13). OAuth 2.0 with dynamic registration and PKCE S256, or an X-Dosu-API-Key sk_user_ key. New product: work-email early access; the docs product keeps a free tier."
   },
   "surfaces": {
     "homepage": "https://dosu.dev/",
@@ -54,6 +54,6 @@
     }
   ],
   "created": "2026-11-11",
-  "updated": "2026-11-11",
-  "version": 1
+  "updated": "2026-12-13",
+  "version": 2
 }
