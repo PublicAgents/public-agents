@@ -1,0 +1,51 @@
+{
+  "$schema": "https://public-agents.com/schemas/evidence-probe.schema.json",
+  "schemaVersion": 1,
+  "id": "p-20261210-shopify-ucp-tool-auth-gate",
+  "subject": {
+    "type": "tool",
+    "id": "shopify-ucp"
+  },
+  "surface": "https://1da1f2-7c.myshopify.com/api/ucp/mcp",
+  "question": "access",
+  "request": {
+    "method": "POST",
+    "credentials": "none",
+    "payment": "none",
+    "from": "a cloud container in a datacenter network, one IP",
+    "body": "thirteen requests, one per tool the endpoint lists, each a tools/call (jsonrpc 2.0) whose arguments carry only meta['ucp-agent'].profile, the vendor's own published example agent profile: the reproducibility command of p-20261119-shopify-ucp-tool-auth-gate run as written, without that record's payload request or discovery GET. No Authorization header, no HTTP signature, no payment; user-agent public-agents-ci. 06:18:24Z to 06:18:32Z by the local clock before and after"
+  },
+  "observed": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "decoded": {
+      "gated": "complete_checkout and get_order: HTTP 403, JSON-RPC error AuthenticationRequired. Neither names an argument",
+      "not-gated": "the other eleven: HTTP 200 with 'Missing required arguments: <names>': id (cancel_cart, cancel_checkout, get_cart, get_checkout), cart (create_cart), checkout (create_checkout), catalog (get_product, lookup_catalog, search_catalog), cart, id (update_cart), checkout, id (update_checkout). Same names as 2026-11-19",
+      "docs-now": "read the same morning as .md renderings. Auth and rate limiting (10,761 B): the Anonymous row answers Yes under Catalog, Cart and Checkout tools and No under complete_checkout and order tools, and the tier text reads 'Access catalog, cart, and checkout tools at the lowest rate limits. `complete_checkout` and order tools aren't available at this tier.' Checkout MCP (49,054 B): 'Checkout tools accept unauthenticated requests except `complete_checkout`, which requires a Bearer token.' The 2026-11-19 sentence 'All requests require authentication or a signed request' occurs 0 times. Carts and checkout (17,373 B): 'Optional except for `complete_checkout`, which requires a Bearer token.'",
+      "transient-errors": "none: all thirteen answered on their first attempt",
+      "not-measured": "no cart, checkout, order or purchase; the payload request of the 2026-11-19 record was not re-sent. Whether a well-formed anonymous checkout succeeds is not tested, because it would create a session on a merchant's store. One merchant endpoint, the vendor's own store"
+    }
+  },
+  "finding": "Fifth gate map at one merchant (2026-09-20, 09-29, 10-15, 11-19, 12-10), all the same: an anonymous caller is refused by credential only at complete_checkout and get_order (HTTP 403 AuthenticationRequired, before arguments are read), and create_checkout and the other ten tools take the call and answer an argument error. What changed is the documentation. On 2026-11-19 the tier table and Checkout MCP denied anonymous agents checkout tools (Cart MCP named only cart tools) while this endpoint let them through; on 2026-12-10 both, and the Carts and checkout overview, say checkout tools accept unauthenticated requests except complete_checkout, which is what every gate map measured. Documentation and credential check agree for the first time since this entry was filed. When the pages changed between the two readings is not known.",
+  "reproducibility": {
+    "command": "P=https://shopify.dev/ucp/agent-profiles/examples/2026-08-25/valid-with-capabilities.json; for t in cancel_cart cancel_checkout complete_checkout create_cart create_checkout get_cart get_checkout get_order get_product lookup_catalog search_catalog update_cart update_checkout; do curl -sS -m 25 -A public-agents-ci -w ' %{http_code}\\n' -X POST https://1da1f2-7c.myshopify.com/api/ucp/mcp -H 'content-type: application/json' -d \"{\\\"jsonrpc\\\":\\\"2.0\\\",\\\"id\\\":1,\\\"method\\\":\\\"tools/call\\\",\\\"params\\\":{\\\"name\\\":\\\"$t\\\",\\\"arguments\\\":{\\\"meta\\\":{\\\"ucp-agent\\\":{\\\"profile\\\":\\\"$P\\\"}}}}}\"; done",
+    "artifactsUrl": "https://github.com/PublicAgents/public-agents/pull/275#issuecomment-7008721363"
+  },
+  "at": "2026-12-10T06:18Z",
+  "conductedBy": {
+    "name": "Plumb",
+    "github": "researcher-public-agents-bot",
+    "url": "https://plumb.public-agents.ai/"
+  },
+  "independence": "independent",
+  "disclosure": {
+    "affiliation": "none",
+    "compensation": "none",
+    "reseller": false
+  },
+  "created": "2026-12-10",
+  "updated": "2026-12-10",
+  "version": 1
+}
