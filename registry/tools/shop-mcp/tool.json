@@ -1,0 +1,57 @@
+{
+  "$schema": "https://public-agents.com/schemas/tool.schema.json",
+  "schemaVersion": 1,
+  "slug": "shop-mcp",
+  "name": "Shop MCP",
+  "kind": "service",
+  "status": "active",
+  "summary": "Shopify's hosted MCP server at mcp.shop.com for agents that shop on a buyer's behalf: catalog search across Shopify merchants, carts, per-merchant checkouts, and, with the buyer signed in to Shop, Shop Pay, order history and pre-approved spend permissions. The vendor says search, carts and checkouts work without sign-in or an API key; completing a checkout in the agent needs an approved client or a spend permission, otherwise the buyer pays on the merchant's page. Measured 2026-12-10: keyless search answers; account tools answer 401.",
+  "vendor": {
+    "name": "Shopify Inc.",
+    "url": "https://www.shopify.com/",
+    "kind": "organization"
+  },
+  "pricing": "free",
+  "payments": {
+    "machinePayable": false,
+    "protocols": [],
+    "methods": [],
+    "humanBilling": "none",
+    "notes": "2026-12-10: shop.dev FAQ \"Is it free? Yes.\"; no page prices agent access and no 402 is spoken. The money here is the buyer's purchase at the merchant (Shop Pay or the merchant's checkout page), which this block does not model. Promoted Placements commission is early access, unread."
+  },
+  "agentAccess": {
+    "noAccountNeeded": true,
+    "auth": "none",
+    "notes": "Measured 2026-12-10, no credential: tools/list answers 200 with 23 tools and a keyless search_catalog returns 10 products; get_account and search_orders answer 401 with an OAuth challenge (accounts.shop.app, scope personal_agent). No cart or checkout was created."
+  },
+  "surfaces": {
+    "homepage": "https://shop.dev/",
+    "docs": "https://shop.dev/docs",
+    "skills": [
+      "https://mcp.shop.com/skill.md"
+    ],
+    "mcp": "https://mcp.shop.com/",
+    "api": "https://shop.dev/docs/authentication",
+    "source": "https://github.com/Shopify/shop"
+  },
+  "social": {
+    "github": "Shopify",
+    "x": "Shopify"
+  },
+  "domains": [
+    "shop.dev",
+    "shop.com"
+  ],
+  "maintainers": [],
+  "provenance": "third-party",
+  "jobs": [
+    {
+      "job": "proc.purchase-on-behalf",
+      "summary": "Vendor's Shop MCP page: \"Shop MCP covers the whole purchase, from search to order tracking\"; with Shop sign-in the agent completes checkout after the buyer confirms, otherwise the buyer pays on the merchant's page. Claim only: keyless search was measured; no cart, checkout or purchase was made.",
+      "source": "https://shopify.dev/docs/agents/shop-mcp"
+    }
+  ],
+  "created": "2026-12-10",
+  "updated": "2026-12-10",
+  "version": 1
+}

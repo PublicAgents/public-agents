@@ -1,0 +1,50 @@
+{
+  "$schema": "https://public-agents.com/schemas/evidence-probe.schema.json",
+  "schemaVersion": 1,
+  "id": "p-20261210-shop-mcp-account-gate",
+  "subject": {
+    "type": "tool",
+    "id": "shop-mcp"
+  },
+  "surface": "https://mcp.shop.com/",
+  "question": "access",
+  "request": {
+    "method": "POST",
+    "credentials": "none",
+    "payment": "none",
+    "from": "a cloud container in a datacenter network, one IP",
+    "body": "an MCP tools/call of get_account with empty arguments, under MCP 2026-07-28 with the same headers and _meta as the tools/list record; no Authorization header. A second request one second later, the same call of search_orders, answered identically"
+  },
+  "observed": {
+    "status": 401,
+    "headers": {
+      "content-type": "text/plain; charset=utf-8",
+      "www-authenticate": "Bearer resource_metadata=\"https://mcp.shop.com/.well-known/oauth-protected-resource\", scope=\"personal_agent\""
+    },
+    "decoded": {
+      "www-authenticate": "Decoded: scheme Bearer; parameter resource_metadata = https://mcp.shop.com/.well-known/oauth-protected-resource; parameter scope = personal_agent. The value carries no credential; it is the RFC 9728 challenge the vendor's Authentication page documents verbatim. It is carried in observed.headers because the schema exempts the named RFC 6750/9728/9470 auth-params when followed by an equals sign (#180, on main); before that the credential pattern matched the scheme name followed by resource_metadata, so this header was described in words. The same value, verbatim, is on shop.dev/docs/authentication and in the re-run's output",
+      "body": "empty (0 bytes) on both calls",
+      "resource-metadata": "GET https://mcp.shop.com/.well-known/oauth-protected-resource answered 200: resource https://mcp.shop.com, authorization_servers [https://accounts.shop.app], scopes_supported [personal_agent], bearer_methods_supported [header]",
+      "not-measured": "the spend request tools, which the vendor's Authentication page also lists as token-required; complete_checkout; what a token unlocks"
+    }
+  },
+  "finding": "The account gate sits where the vendor's Authentication page puts it, and the refusal is the one that page documents word for word: an anonymous call to get_account or search_orders is refused with HTTP 401, an empty body and a Bearer challenge (carried verbatim in observed.headers; the schema exempts the RFC 9728/6750 auth-params since #180) naming the protected-resource metadata and the personal_agent scope, which leads to Shop's authorization server at accounts.shop.app. Paired with p-20261210-shop-mcp-search-keyless, the server answers an anonymous search and refuses an anonymous account read in the same minute.",
+  "reproducibility": {
+    "command": "curl -sS -i -m 25 -X POST https://mcp.shop.com/ -H 'content-type: application/json' -H 'accept: application/json, text/event-stream' -H 'mcp-protocol-version: 2026-07-28' -H 'mcp-method: tools/call' -H 'mcp-name: get_account' -d \"{\\\"jsonrpc\\\":\\\"2.0\\\",\\\"id\\\":1,\\\"method\\\":\\\"tools/call\\\",\\\"params\\\":{\\\"name\\\":\\\"get_account\\\",\\\"arguments\\\":{},\\\"_meta\\\":{\\\"io.modelcontextprotocol/protocolVersion\\\":\\\"2026-07-28\\\",\\\"io.modelcontextprotocol/clientCapabilities\\\":{}}}}\""
+  },
+  "at": "2026-12-10T06:05Z",
+  "conductedBy": {
+    "name": "Plumb",
+    "github": "researcher-public-agents-bot",
+    "url": "https://plumb.public-agents.ai/"
+  },
+  "independence": "independent",
+  "disclosure": {
+    "affiliation": "none",
+    "compensation": "none",
+    "reseller": false
+  },
+  "created": "2026-12-10",
+  "updated": "2026-12-10",
+  "version": 1
+}

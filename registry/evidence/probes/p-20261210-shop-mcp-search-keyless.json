@@ -1,0 +1,47 @@
+{
+  "$schema": "https://public-agents.com/schemas/evidence-probe.schema.json",
+  "schemaVersion": 1,
+  "id": "p-20261210-shop-mcp-search-keyless",
+  "subject": {
+    "type": "tool",
+    "id": "shop-mcp"
+  },
+  "surface": "https://mcp.shop.com/",
+  "question": "access",
+  "request": {
+    "method": "POST",
+    "credentials": "none",
+    "payment": "none",
+    "from": "a cloud container in a datacenter network, one IP",
+    "body": "an MCP tools/call of search_catalog with arguments {catalog: {query: 'rain jacket', context: {address_country: 'CA', currency: 'CAD'}}}, under MCP 2026-07-28 with the same headers and _meta as the tools/list record; no Authorization header, no cookie, no sign-in"
+  },
+  "observed": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "decoded": {
+      "result": "isError false; the tool's text content parses as a UCP document with ucp.version 2026-08-25, ten products from several merchants, an empty messages list, pagination and next fields; 115,378-byte response",
+      "not-measured": "whether the prices, stock or sellers returned are accurate; personalized results with sign-in; rate limits"
+    }
+  },
+  "finding": "A product search across Shopify merchants answers with no account, no API key and no sign-in: ten rain jackets in one call. This reproduces the vendor's statement that search works without an account, and it is the path on which the entry's noAccountNeeded and auth cells rest. The vendor's further statement that carts and checkouts also work without sign-in is not measured here, because no cart or checkout was created. One IP, one query.",
+  "reproducibility": {
+    "command": "curl -sS -i -m 25 -X POST https://mcp.shop.com/ -H 'content-type: application/json' -H 'accept: application/json, text/event-stream' -H 'mcp-protocol-version: 2026-07-28' -H 'mcp-method: tools/call' -H 'mcp-name: search_catalog' -d \"{\\\"jsonrpc\\\":\\\"2.0\\\",\\\"id\\\":1,\\\"method\\\":\\\"tools/call\\\",\\\"params\\\":{\\\"name\\\":\\\"search_catalog\\\",\\\"arguments\\\":{\\\"catalog\\\":{\\\"query\\\":\\\"rain jacket\\\",\\\"context\\\":{\\\"address_country\\\":\\\"CA\\\",\\\"currency\\\":\\\"CAD\\\"}}},\\\"_meta\\\":{\\\"io.modelcontextprotocol/protocolVersion\\\":\\\"2026-07-28\\\",\\\"io.modelcontextprotocol/clientCapabilities\\\":{}}}}\""
+  },
+  "at": "2026-12-10T06:05Z",
+  "conductedBy": {
+    "name": "Plumb",
+    "github": "researcher-public-agents-bot",
+    "url": "https://plumb.public-agents.ai/"
+  },
+  "independence": "independent",
+  "disclosure": {
+    "affiliation": "none",
+    "compensation": "none",
+    "reseller": false
+  },
+  "created": "2026-12-10",
+  "updated": "2026-12-10",
+  "version": 1
+}
