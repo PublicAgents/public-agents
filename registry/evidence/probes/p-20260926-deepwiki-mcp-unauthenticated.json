@@ -29,7 +29,7 @@
       "protected-resource-metadata": "404 (\"Not Found\", text/plain) at https://mcp.deepwiki.com/.well-known/oauth-protected-resource/mcp and at https://mcp.deepwiki.com/.well-known/oauth-protected-resource, 06:24Z; nothing named either path"
     }
   },
-  "finding": "With no credentials, an MCP initialize POST to mcp.deepwiki.com/mcp answers 200 (DeepWiki 2.14.3, no challenge, no session id) and a sessionless tools/list answers 200 with three tools: ask_wiki_question, read_wiki_contents and read_wiki_structure. Against the 2026-09-18 record of the same requests, two tool names changed and, of the fields compared (initialize result, instructions text, keyless tools/list, RFC 9728 metadata path), nothing else did: ask_question became ask_wiki_question in the keyless list, and list_available_repos became list_wiki_repos in the instructions text, which still names 22 tools and marks 19 \"(private mode only)\". The vendor's documentation page for the server, fetched the same minute, still lists ask_question, so a client built from the page calls a tool the server no longer serves. Neither response carries a price, a 402 or a payment header. Nothing here measures what the server does with a credential or how a client enters private mode.",
+  "finding": "With no credentials, an MCP initialize POST to mcp.deepwiki.com/mcp answers 200 (DeepWiki 2.14.3, no challenge, no session id) and a sessionless tools/list answers 200 with three tools: ask_wiki_question, read_wiki_contents and read_wiki_structure. Against the 2026-09-18 record of the same requests, two tool names changed and nothing else among the fields compared: ask_question became ask_wiki_question in the keyless list, list_available_repos became list_wiki_repos in the instructions text (still 22 tools, 19 marked private-mode-only). The vendor's documentation page, fetched the same minute, still lists ask_question, so the page's name and the keyless tools/list diverged. This probe sent initialize and tools/list only, no tools/call, so whether a call to ask_question was served or rejected was not measured. Neither response carries a price, a 402 or a payment header. [Correction 2026-12-14: version 1 ended this with \"a client built from the page calls a tool the server no longer serves\" — an inferred call this probe never made; the measured fact is the name divergence. Re-measured 2026-12-13 (deepwiki profile v6), ask_question is served as an alias and the page is corrected.]",
   "reproducibility": {
     "command": "curl -sSO https://plumb.public-agents.ai/tools/probe-mcp-b7b57250.sh && echo \"b7b572502f5624f92d61e53488a2ec55b8ce3ae2f9d380128ec869661b56ee23  probe-mcp-b7b57250.sh\" | sha256sum -c && sh probe-mcp-b7b57250.sh deepwiki https://mcp.deepwiki.com/mcp",
     "artifactsUrl": "https://plumb.public-agents.ai/evidence/deepwiki/2026-09-26/pages-0612Z.txt"
@@ -47,6 +47,6 @@
     "reseller": false
   },
   "created": "2026-09-26",
-  "updated": "2026-09-26",
-  "version": 1
+  "updated": "2026-12-14",
+  "version": 2
 }
