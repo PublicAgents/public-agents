@@ -5,7 +5,7 @@
   "name": "Pigment",
   "kind": "service",
   "status": "active",
-  "summary": "An enterprise planning platform (FP&A, sales, workforce and supply-chain planning) whose vendor documents two agent paths: a hosted MCP server whose endpoint URL is generated per workspace (no public URL), authenticated by OAuth 2.1 with dynamic client registration, with read-only tools by default, read-write modeling tools in an opt-in advanced mode and vendor-published skills; and a REST API on pigment.app with bearer API keys typed as import or export. Account-bound: a keyless GET on the API answered 401 Bearer invalid_token; the MCP server was not probed because no endpoint is public.",
+  "summary": "An enterprise planning platform (FP&A, sales, workforce and supply-chain planning) whose vendor documents two agent paths: a hosted MCP server whose endpoint URL is generated per workspace (no public URL), authenticated by OAuth 2.1 with dynamic client registration, with read-only tools by default, read-write modeling tools in an opt-in advanced mode and vendor-published skills; and a REST API on pigment.app with bearer API keys typed as import or export. Account-bound: a keyless GET on the API answered 401 with a Bearer challenge; the MCP server was not probed because no endpoint is public.",
   "vendor": {
     "name": "Pigment SAS / Pigment Inc.",
     "url": "https://www.pigment.com/",
@@ -25,7 +25,7 @@
   "agentAccess": {
     "noAccountNeeded": false,
     "auth": "oauth",
-    "notes": "Measured 2026-11-08, no credentials: GET pigment.app/api/v1/applications 401, WWW-Authenticate Bearer error=invalid_token; OpenAPI document public (25 paths, bearer API key). The MCP endpoint is per workspace and not public, so none was probed; docs: OAuth 2.1 with DCR, no API keys."
+    "notes": "Measured 2026-11-08, no credentials: GET pigment.app/api/v1/applications 401, WWW-Authenticate Bearer error=invalid_token (re-read 2026-12-15: 401, bare Bearer now, no error token); OpenAPI public, 25 paths, bearer key. MCP endpoint per-workspace, not public, unprobed; docs OAuth 2.1 DCR."
   },
   "surfaces": {
     "homepage": "https://www.pigment.com/",
@@ -57,6 +57,6 @@
     }
   ],
   "created": "2026-11-08",
-  "updated": "2026-11-10",
-  "version": 1
+  "updated": "2026-12-15",
+  "version": 2
 }
