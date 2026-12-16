@@ -5,7 +5,7 @@
   "name": "Allium",
   "kind": "service",
   "status": "active",
-  "summary": "Blockchain data (historical SQL over 150+ chains, realtime prices, balances, transactions and PnL, Hyperliquid) for institutions and, per the vendor, for AI agents. Three documented agent paths: a hosted MCP server (OAuth sign-in or an API key from a free account), REST APIs keyed from the same account, and a machine-payments host, agents.allium.so, where priced endpoints are paid per call with no API key, registration or subscription; an agent skill package and a CLI drive the paid path.",
+  "summary": "Blockchain data (historical SQL over 150+ chains, realtime prices, balances, transactions and PnL, Hyperliquid) for institutions and, per the vendor, for AI agents. Two account-based agent paths remain: a hosted MCP server (OAuth sign-in or an API key from a free account) and REST APIs keyed from the same account. A third, accountless path (machine payments over MPP and x402 on agents.allium.so, measured live Sept 2026) is withdrawn: the API has answered 302 to a marketing report since late Nov 2026, and the docs 308 away as of 2026-12-16. See profile.",
   "vendor": {
     "name": "Allium Labs, Inc.",
     "url": "https://www.allium.so/",
@@ -13,33 +13,26 @@
   },
   "pricing": "freemium",
   "payments": {
-    "machinePayable": true,
-    "protocols": [
-      "mpp",
-      "x402"
-    ],
-    "methods": [
-      "stablecoin"
-    ],
+    "machinePayable": false,
+    "protocols": [],
+    "methods": [],
     "humanBilling": "unknown",
-    "priceList": "https://docs.allium.so/ai/machine-payments/endpoints-pricing",
-    "notes": "Unpaid 09-11/20/28/29 2026: priced endpoints answered an MPP + x402 v2 challenge, USDC at list price on Base, Solana, X Layer, Polygon; Base/Solana payTo minted per request. 2026-12-02 and 12-03: the four agents.allium.so paths tried answer 302 to a marketing report. See profile."
+    "priceList": null,
+    "notes": "Measured live 09-11/20/28/29 2026: agents.allium.so priced endpoints answered an MPP + x402 v2 USDC challenge on Base, Solana, X Layer, Polygon. Withdrawn since: 302 to a marketing report (12-02/03 2026) and the four docs pages 308 away (2026-12-16). Old payTo settlement untested. See profile."
   },
   "agentAccess": {
-    "noAccountNeeded": true,
-    "auth": "other",
-    "notes": "Unpaid 09-11/20/28/29 2026: mcp.allium.so 200 (48 tools) then 401 Bearer from 09-28 18:04Z; mcp-oauth 401; agents.allium.so free 200, priced 402. 2026-12-02/03: mcp.allium.so still 401; the four agents.allium.so paths tried now 302 to a marketing report. See profile."
+    "noAccountNeeded": false,
+    "auth": "api-key",
+    "notes": "A free API key (mcp.allium.so, keyed REST) or OAuth sign-in (mcp-oauth.allium.so) is now the minimum. The accountless machine-payments path that made this true is withdrawn (agents.allium.so 302 since late Nov 2026, docs 308 as of 2026-12-16). mcp.allium.so gated 401 since 09-28 18:04Z. See profile."
   },
   "surfaces": {
     "homepage": "https://www.allium.so/",
     "docs": "https://docs.allium.so/",
     "llmsTxt": "https://docs.allium.so/llms.txt",
-    "skills": [
-      "https://docs.allium.so/ai/machine-payments/agent-skills"
-    ],
+    "skills": [],
     "mcp": "https://mcp.allium.so/",
-    "api": "https://docs.allium.so/ai/machine-payments/endpoints-pricing",
-    "source": "https://github.com/Allium-Science/allium-cli"
+    "api": null,
+    "source": null
   },
   "social": {
     "github": "allium-labs"
@@ -53,11 +46,11 @@
   "jobs": [
     {
       "job": "fin.supply-market-data",
-      "summary": "Vendor's llms.txt and pricing page: audit-grade historical and real-time blockchain data (token prices latest, at a timestamp and as history; balances, holdings, PnL) for analytics, accounting and reporting, over SQL, REST, MCP and the paid path. Vendor's claim; freshness and coverage not measured.",
+      "summary": "Vendor's llms.txt: audit-grade historical and real-time blockchain data (token prices latest, at a timestamp and as history; balances, holdings, PnL) for analytics, accounting and reporting, over SQL, REST and MCP. Vendor's claim; freshness and coverage not measured.",
       "source": "https://www.allium.so/llms.txt"
     }
   ],
   "created": "2026-09-11",
-  "updated": "2026-12-03",
-  "version": 5
+  "updated": "2026-12-16",
+  "version": 6
 }
