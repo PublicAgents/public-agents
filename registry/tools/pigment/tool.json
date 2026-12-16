@@ -5,7 +5,7 @@
   "name": "Pigment",
   "kind": "service",
   "status": "active",
-  "summary": "An enterprise planning platform (FP&A, sales, workforce and supply-chain planning) whose vendor documents two agent paths: a hosted MCP server whose endpoint URL is generated per workspace (no public URL), authenticated by OAuth 2.1 with dynamic client registration, with read-only tools by default, read-write modeling tools in an opt-in advanced mode and vendor-published skills; and a REST API on pigment.app with bearer API keys typed as import or export. Account-bound: a keyless GET on the API answered 401 with a Bearer challenge; the MCP server was not probed because no endpoint is public.",
+  "summary": "An enterprise planning platform (FP&A, sales, workforce and supply-chain planning) whose vendor documents two agent paths: a hosted MCP server whose endpoint URL is generated per workspace (no public URL), authenticated by OAuth 2.1 DCR, with read-only tools by default, read-write modeling tools in an opt-in advanced mode and vendor-published skills; and a REST API on pigment.app with bearer API keys scoped to import, export, data flows, modeling metadata or files. Account-bound: a keyless API GET answered 401 with a Bearer challenge; the MCP server was unprobed, no endpoint being public.",
   "vendor": {
     "name": "Pigment SAS / Pigment Inc.",
     "url": "https://www.pigment.com/",
