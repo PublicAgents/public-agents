@@ -15,7 +15,9 @@
   "payments": {
     "machinePayable": false,
     "protocols": [],
-    "methods": [],
+    "methods": [
+      "invoice"
+    ],
     "humanBilling": "card-on-file",
     "priceList": "https://fireflies.ai/pricing",
     "notes": "2026-11-06: no surface prices an API or MCP call; keyless initialize draws 401 Bearer, not 402. Pricing page: Free $0 with API access; Pro $10, Business $19, Enterprise $39 per seat per month billed annually. AskFred over the API spends AI credits. Terms: the vendor charges a stored payment method."
@@ -65,6 +67,6 @@
     }
   ],
   "created": "2026-11-06",
-  "updated": "2026-11-06",
+  "updated": "2026-12-17",
   "version": 1
 }
