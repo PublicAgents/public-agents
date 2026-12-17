@@ -15,10 +15,14 @@
   "payments": {
     "machinePayable": false,
     "protocols": [],
-    "methods": [],
-    "humanBilling": "unknown",
+    "methods": [
+      "card",
+      "bank-transfer",
+      "other"
+    ],
+    "humanBilling": "card-on-file",
     "priceList": null,
-    "notes": "2026-10-20: no 402 and no payment challenge on any surface read, and x402, mpp and 402 are absent from developer.box.com/llms.txt (30,405 bytes). www.box.com/pricing and the terms page answer 403 to this prober, so the human method is unread rather than absent."
+    "notes": "2026-10-20: no 402 or payment challenge on any surface read; x402, mpp and 402 absent from developer.box.com/llms.txt. Support article (12-17): credit card, wire transfer, ACH, check (contracted Business accounts, $1000 minimum; check by approval); Direct Debit in Germany only; no PayPal."
   },
   "agentAccess": {
     "noAccountNeeded": false,
@@ -47,6 +51,6 @@
   "maintainers": [],
   "provenance": "third-party",
   "created": "2026-10-20",
-  "updated": "2026-10-20",
+  "updated": "2026-12-17",
   "version": 1
 }
