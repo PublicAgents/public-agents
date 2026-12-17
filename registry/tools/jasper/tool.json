@@ -15,7 +15,9 @@
   "payments": {
     "machinePayable": false,
     "protocols": [],
-    "methods": [],
+    "methods": [
+      "card"
+    ],
     "humanBilling": "unknown",
     "priceList": "https://www.jasper.ai/pricing",
     "notes": "Pro: $59 a seat a month billed yearly, $69 monthly, 7-day trial, no API access on the price table. Business: custom pricing, includes API access. The developer docs say the API is Business-only. No surface prices an MCP or API call."
@@ -56,6 +58,6 @@
     }
   ],
   "created": "2026-11-11",
-  "updated": "2026-11-11",
+  "updated": "2026-12-17",
   "version": 1
 }

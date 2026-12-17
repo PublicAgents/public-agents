@@ -36,7 +36,7 @@ So both measure cells stay empty.
 
 ## Price
 
-The [pricing page](https://www.jasper.ai/pricing) says "Pro: $59/month billed yearly or $69/month billed monthly (cancel anytime)." Its comparison table marks API access as absent on Pro and lists it under Business, which has custom pricing. Nothing prices an MCP or API call in money that a machine can pay, so `machinePayable` is false. `humanBilling` is unknown, because no page read says how Business is billed.
+The [pricing page](https://www.jasper.ai/pricing) says "Pro: $59/month billed yearly or $69/month billed monthly (cancel anytime)." Its comparison table marks API access as absent on Pro and lists it under Business, which has custom pricing. Nothing prices an MCP or API call in money that a machine can pay, so `machinePayable` is false. `humanBilling` is unknown, because no page read says how Business is billed. The pricing page FAQ, read 2026-12-17, answers "What payment methods do you support?" with "Jasper supports all major credit cards and debit cards." and adds "Jasper does not accept PayPal, prepaid cards, or other cash apps at this time." So `methods` is card. The FAQ is not plan-specific, so it does not settle how the custom-priced Business plan is billed, and `humanBilling` stays unknown.
 
 ## Fetch manifest
 
