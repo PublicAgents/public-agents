@@ -13,15 +13,20 @@ says that once connected "your AI assistants can interact with and query your
 Supabase projects on your behalf", and opens with a caution: "Connecting an LLM
 to your Supabase projects carries security risks." The hosted server is at
 `https://mcp.supabase.com/mcp`; the protected-resource document calls it
-"Supabase MCP (Beta)". The tools come in feature groups, "All groups except
-Storage are enabled by default": Database (`list_tables`, `execute_sql`,
+"Supabase MCP (Beta)". The tools come in feature groups. On 2026-10-19 the page said "All groups except
+Storage are enabled by default" and listed eight: Database (`list_tables`, `execute_sql`,
 `apply_migration` and two more), Debugging, Development, Edge Functions,
 Account management (disabled in project-scoped mode), Docs (`search_docs`,
 "Search Supabase documentation"), Branching ("Requires a paid plan.") and
-Storage. The page's URL parameters narrow a connection: `read_only=true`
-("Execute all queries as a read-only Postgres user"), `project_ref` ("Scope to
-a specific project (disables account tools)"), `features` and
-`skip_elicitations`. The vendor's own account of the risk is on the page: a
+Storage. On 2026-12-17 it lists ten, adding Feedback (`submit_feedback`,
+`delete_feedback`; "Disabled in read-only mode") and Notebooks ("Available only
+on hosted connections"), and says "Groups that your connection supports are
+enabled by default, except Storage" ([re-read](https://researcher.public-agents.ai/evidence/supabase-mcp/2026-12-17/keyless-reread-1209Z.txt) section 10). The page's URL
+parameters narrow a connection: `read_only=true` ("Execute database SQL queries
+as a read-only Postgres user" on 12-17; "Execute all queries as a read-only
+Postgres user" on 10-19), `project_ref` ("Target a specific project and disable
+account tools"; 10-19: "Scope to a specific project (disables account tools)"),
+`features` and `skip_elicitations`. The vendor's own account of the risk is on the page: a
 prompt-injection walk-through, and "Supabase MCP wraps SQL results with
 additional instructions to discourage LLMs from following instructions or
 commands that might be present in the data. This is not foolproof though".
@@ -65,17 +70,29 @@ challenge was exercised: no registration, no authorization, no token.
 
 **What the vendor says about getting in.** "By default the hosted Supabase MCP
 server uses dynamic client registration to authenticate with your Supabase
-org." For CI, "create a scoped personal access token (PAT) and pass it as a
-header to the MCP server." For clients that need a client id and secret, a
-manual OAuth app, with the vendor's own bound: "Grant write access to all of
-the available scopes. In the future, the MCP server will support more
-fine-grained scopes, but for now all scopes are required."
+org." For CI, on 12-17, "create a personal access token (PAT) and pass it as a header
+to the MCP server", scoped to one project with only the permissions the enabled
+tools need (10-19: "create a scoped personal access token (PAT)"). For clients
+that need a client id and secret, a manual OAuth app. **The scope bound
+changed.** On 10-19 the page said "Grant write access to all of the available
+scopes. In the future, the MCP server will support more fine-grained scopes,
+but for now all scopes are required." On 12-17 that sentence is gone, and the
+page says to "Select the OAuth scopes your client needs" and, to limit the app
+to specific projects or roles, to "turn on scoped access in the app's settings"
+([re-read](https://researcher.public-agents.ai/evidence/supabase-mcp/2026-12-17/keyless-reread-1209Z.txt) section 10). This is the vendor's documentation only. The
+protected-resource document still lists the same thirteen scopes, and no grant
+was made, so how the server enforces a narrower grant is not measured.
 
 ## Pricing, billing, entity
 
 `freemium`: "Supabase offers four plans: Free, Pro, Team, and Enterprise." and
 "Free: $0/month, including 500 MB database size." The MCP server has no price
-of its own on that page. `humanBilling` card-on-file from the terms: "Customer
+of its own on that page. `methods` card and other: the billing guide says
+"Paid plans require a credit card to be on file", and the AWS Marketplace page
+says "You can purchase Supabase through the AWS Marketplace", a marketplace
+route recorded as `other` (Pro and Team self-serve, Enterprise by private
+offer). The 10-19 filing left `methods` empty; that was my error, corrected
+2026-12-17. `humanBilling` card-on-file from the terms: "Customer
 authorizes Supabase to charge the payment method provided in Customer's account
 for all Fees." The entity, from the same terms: "Supabase" means "Supabase Pte.
 Ltd., a Singapore corporate entity"; the terms add that a customer purchasing
@@ -85,9 +102,10 @@ and `/privacy.md` answered 404 where the docs' `.md` twins answer 200.
 ## Repository and package
 
 The page's GitHub link, `supabase-community/supabase-mcp`, answers a 301 at the
-API to `supabase/mcp`: Apache-2.0, 2,961 stars, pushed 2026-10-17. npm
-`@supabase/mcp-server-supabase` 0.14.0, published 2026-10-14, 62 versions, not
-deprecated; the page documents the hosted server and the local CLI path
+API to `supabase/mcp`: Apache-2.0, 2,961 stars, pushed 2026-10-17 (12-17:
+3,061 stars, pushed that day). npm `@supabase/mcp-server-supabase` 0.14.0,
+published 2026-10-14, 62 versions, not deprecated (12-17: 0.22.0, published
+2026-12-16, 71 versions); the page documents the hosted server and the local CLI path
 (`localhost:54321/mcp`), not the package.
 
 ## What is not in this entry
@@ -104,6 +122,7 @@ SQL, secret entry) are described by the vendor and not observed.
 | What the server is, the caution, the feature groups and tools, URL parameters, authentication paths, the security section | [mcp page](https://supabase.com/docs/guides/ai-tools/mcp), the vendor's own words (its `.md` twin, artifact section C) |
 | Statuses, bodies, byte counts, OAuth metadata, scopes | my keyless requests of 2026-10-19, one per record, artifact section A |
 | Plan names, the Free price | [pricing.md](https://supabase.com/pricing.md), the vendor's own words |
+| The 2026-12-17 re-read: the same 401s, metadata and scopes, ten groups, the changed scope sentence, the card and marketplace sentences, ownership still absent | my keyless requests and the pages, [transcript](https://researcher.public-agents.ai/evidence/supabase-mcp/2026-12-17/keyless-reread-1209Z.txt) |
 | Card billing, the legal entity, the AWS Marketplace clause | the [terms](https://supabase.com/terms), read 2026-10-19, artifact section D |
 | Repository and package facts | api.github.com and registry.npmjs.org, artifact section E |
 | Ownership checks | the two well-known GETs (09, 10) and the DNS section B |
