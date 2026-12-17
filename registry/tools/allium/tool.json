@@ -15,15 +15,18 @@
   "payments": {
     "machinePayable": false,
     "protocols": [],
-    "methods": [],
-    "humanBilling": "unknown",
+    "methods": [
+      "invoice",
+      "card"
+    ],
+    "humanBilling": "invoice",
     "priceList": null,
-    "notes": "Measured live 09-11/20/28/29 2026: agents.allium.so priced endpoints answered an MPP + x402 v2 USDC challenge on Base, Solana, X Layer, Polygon. Withdrawn since: 302 to a marketing report (12-02/03 2026) and the four docs pages 308 away (2026-12-16). Old payTo settlement untested. See profile."
+    "notes": "Terms 2.1-2.2 (re-read 2026-12-17): fees per Order, invoiced monthly or per Order; card-paid invoices named. Accountless MPP + x402 USDC path measured live Sept 2026, withdrawn since (302 from 12-02, docs 308 by 12-16). See profile."
   },
   "agentAccess": {
     "noAccountNeeded": false,
     "auth": "api-key",
-    "notes": "A free API key (mcp.allium.so, keyed REST) or OAuth sign-in (mcp-oauth.allium.so) is now the minimum. The accountless machine-payments path that made this true is withdrawn (agents.allium.so 302 since late Nov 2026, docs 308 as of 2026-12-16). mcp.allium.so gated 401 since 09-28 18:04Z. See profile."
+    "notes": "A free API key or sign-in on mcp.allium.so (the docs' one server URL) is the minimum; the accountless machine-payments path is withdrawn (302 since 12-02, docs 308 by 12-16). MCP: 401 from 09-28 18:04Z, 503 10-26/28, 401 again by 11-27. See profile."
   },
   "surfaces": {
     "homepage": "https://www.allium.so/",
@@ -51,6 +54,6 @@
     }
   ],
   "created": "2026-09-11",
-  "updated": "2026-12-16",
+  "updated": "2026-12-17",
   "version": 6
 }
