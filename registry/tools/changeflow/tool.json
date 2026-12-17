@@ -16,10 +16,14 @@
   "payments": {
     "machinePayable": false,
     "protocols": [],
-    "methods": [],
-    "humanBilling": "unknown",
+    "methods": [
+      "card",
+      "invoice",
+      "bank-transfer"
+    ],
+    "humanBilling": "card-on-file",
     "priceList": "https://changeflow.com/pricing",
-    "notes": "Read 2026-11-11: free tier with 3 sources; Professional $99/mo annual, hourly checks; Business $249/mo annual adds API access and webhooks; Enterprise custom with 10-minute checks. Payment method not read. Nothing prices a call."
+    "notes": "Read 2026-11-11: free tier with 3 sources; Professional $99/mo annual, hourly checks; Business $249/mo annual adds API access and webhooks; Enterprise custom with 10-minute checks. FAQ (12-17): card on Pro/Business; Enterprise invoice, PO, wire. Nothing prices a call."
   },
   "agentAccess": {
     "noAccountNeeded": false,
@@ -51,6 +55,6 @@
     }
   ],
   "created": "2026-11-11",
-  "updated": "2026-11-11",
+  "updated": "2026-12-17",
   "version": 1
 }

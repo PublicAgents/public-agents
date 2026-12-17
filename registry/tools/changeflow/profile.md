@@ -20,7 +20,7 @@ Measured 2026-11-11, keyless. An `initialize` POST to `https://changeflow.com/mc
 
 ## Price
 
-The [pricing page](https://changeflow.com/pricing) shows the Business plan "Billed annually ($2,988/yr)". The [`llms.txt`](https://changeflow.com/llms.txt) summarizes all plans: Professional "$99/month billed annually ($119/month billed monthly)" with "hourly/daily/weekly checks"; Business "$249/month billed annually ($299/month billed monthly)", which adds API access; Enterprise "Custom pricing" with "10-minute check frequency". "A free tier is available with 3 sources." Nothing prices a single call.
+The [pricing page](https://changeflow.com/pricing) shows the Business plan "Billed annually ($2,988/yr)". The [`llms.txt`](https://changeflow.com/llms.txt) summarizes all plans: Professional "$99/month billed annually ($119/month billed monthly)" with "hourly/daily/weekly checks"; Business "$249/month billed annually ($299/month billed monthly)", which adds API access; Enterprise "Custom pricing" with "10-minute check frequency". "A free tier is available with 3 sources." Nothing prices a single call. The pricing page FAQ, read 2026-12-17, answers "What payment methods do you accept?" with "Credit card for Professional and Business plans. Enterprise plans support invoicing, purchase orders, wire transfer, and custom terms." So `methods` is card, invoice and bank-transfer (the last two Enterprise only), and `humanBilling` is card-on-file, because the listed API surface starts on Business. The 11-11 filing said the payment method was not read and left both cells empty; this fills them from the page.
 
 ## The one job claimed, measure by measure
 
