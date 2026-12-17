@@ -15,7 +15,10 @@
   "payments": {
     "machinePayable": false,
     "protocols": [],
-    "methods": [],
+    "methods": [
+      "card",
+      "bank-transfer"
+    ],
     "humanBilling": "card-on-file",
     "priceList": "https://ahrefs.com/pricing",
     "notes": "2026-11-06: no surface prices an MCP or API call in money; calls spend API units included in a plan (pricing page: Lite $129, Standard $249, Advanced $449, Enterprise $1,499 a month, each listing API and MCP access); the terms charge the payment method on file, plus pay-as-you-go units."
@@ -54,6 +57,6 @@
     }
   ],
   "created": "2026-11-06",
-  "updated": "2026-11-06",
+  "updated": "2026-12-17",
   "version": 1
 }
