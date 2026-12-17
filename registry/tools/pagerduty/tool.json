@@ -16,10 +16,12 @@
   "payments": {
     "machinePayable": false,
     "protocols": [],
-    "methods": [],
-    "humanBilling": "unknown",
+    "methods": [
+      "card"
+    ],
+    "humanBilling": "card-on-file",
     "priceList": "https://www.pagerduty.com/pricing/",
-    "notes": "Read 2026-11-12: Free $0 (5 users, one escalation policy, no MCP); Professional $21/user/month annually, AIOps add-on separate; PD Reliability Platform Starter $2,800, Essential $12,000, Plus $48,000 a year, Ultimate custom. Grouping needs AIOps on Professional. Nothing prices a call."
+    "notes": "Read 2026-11-12: Free $0; Professional $21/user/month annually, AIOps add-on separate; PD Reliability Platform Starter $2,800, Essential $12,000, Plus $48,000 a year, Ultimate custom. Nothing prices a call. Billing doc (12-17): card on file, auto-charged for past-due invoices; PO number optional."
   },
   "agentAccess": {
     "noAccountNeeded": false,
@@ -57,6 +59,6 @@
     }
   ],
   "created": "2026-11-12",
-  "updated": "2026-11-12",
+  "updated": "2026-12-17",
   "version": 1
 }
