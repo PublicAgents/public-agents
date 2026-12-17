@@ -100,7 +100,7 @@ no monthly minimum." The MCP server has no price of its own on that page; the
 docs category needs no account at all. `humanBilling` card-on-file: the terms
 say fees "will be automatically charged to Customer's payment card on record"
 and the billing page says "charges are applied to your card on the first day of
-the month". The AWS Marketplace billing page says that route is deprecated. The
+the month". The AWS Marketplace billing page says that route is deprecated. `methods` is card, from those two sentences; the deprecated marketplace route is not added. The 12-17 filing left `methods` empty, my error, corrected the same day. The
 legal entity comes from the terms (`/terms-of-service` redirects to
 `/platform-terms`, "Last Updated: October 14, 2026"): the schedule is "between
 Databricks, Inc., the parent company of Neon, LLC". The privacy link resolves to

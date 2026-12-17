@@ -21,7 +21,9 @@
   "payments": {
     "machinePayable": false,
     "protocols": [],
-    "methods": [],
+    "methods": [
+      "card"
+    ],
     "humanBilling": "card-on-file",
     "priceList": "https://neon.com/pricing",
     "notes": "2026-10-19: no keyless 402, no machine-payment protocol. Free plan $0/month; paid plans pay-as-you-go, metered hourly, billed monthly; the terms say fees are charged to the payment card on record and the billing page says charges are applied to the card on the first of the month."
