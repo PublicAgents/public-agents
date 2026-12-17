@@ -21,7 +21,11 @@
   "payments": {
     "machinePayable": false,
     "protocols": [],
-    "methods": [],
+    "methods": [
+      "card",
+      "other",
+      "invoice"
+    ],
     "humanBilling": "card-on-file",
     "priceList": "https://monday.com/pricing",
     "notes": "Read 2026-10-19: no 402 seen, no machine-payment page in the developer index. Free plan '$ 0 free forever Up to 2 seats', 'Start free, no credit card needed.'; paid plans per seat per month, API-call allowance by plan. Terms: Fees charged via the customer's selected payment method; auto-renewal."
@@ -49,6 +53,6 @@
   "provenance": "third-party",
   "jobs": [],
   "created": "2026-10-19",
-  "updated": "2026-10-19",
+  "updated": "2026-12-17",
   "version": 1
 }

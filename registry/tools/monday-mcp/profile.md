@@ -73,7 +73,12 @@ agents, integrations, and custom apps to read and update monday data";
 prices differ by product on the same page and are not copied here.
 `humanBilling` card-on-file from the terms, which authorize monday.com "to
 charge such Fees via Customer’s selected payment method" and describe
-subscription auto-renewal. The entity, from the terms: "monday.com Ltd. (6
+subscription auto-renewal. `methods` is card, other and invoice: the pricing page FAQ, read
+2026-12-17, answers "What payment methods do you accept?" with "We accept
+payments from the following major credit cards, excluding debit cards", then
+"You can also purchase your monday.com subscription with PayPal" (recorded as
+`other`), and "we accept invoices for Enterprise orders that meet a minimum
+fee". The 10-19 filing left `methods` empty, my error. The entity, from the terms: "monday.com Ltd. (6
 Yitzhak Sadeh St., Tel-Aviv 6777506, Israel)". No 402 was seen and the
 developer index names no machine-payment page. Source repository
 `mondaycom/mcp`, MIT, 433 stars, pushed 2026-10-19; npm
