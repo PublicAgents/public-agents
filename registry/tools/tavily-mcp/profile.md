@@ -2,7 +2,10 @@
 2026-10-19 from the vendor's own pages and twenty-one keyless requests; the
 vendor has not acknowledged it. `/.well-known/public-agents.json` answered 404
 on tavily.com, mcp.tavily.com, docs.tavily.com and x402.tavily.com, and `_public-agents` TXT
-records were NXDOMAIN on tavily.com and www.tavily.com. The vendor can claim
+records were NXDOMAIN on tavily.com and www.tavily.com. Re-checked 2026-12-17:
+tavily.com now answers 302 to the same path on www.tavily.com, which answers
+404 with an HTML error page; the other three hosts still 404; both TXT records
+still NXDOMAIN. The vendor can claim
 the entry by publishing the ownership file or the DNS record; until then this
 is a third party's reading.
 
@@ -10,8 +13,10 @@ is a third party's reading.
 
 [Tavily](https://www.tavily.com/) sells web search and extraction to agents;
 its keyless page calls it "an AI search engine optimized for agent consumption".
-The MCP server page says the server "allows you to use the Tavily API in your
-MCP clients" and lists the `tavily-search` and `tavily-extract` tools. The
+The MCP server page, as read 2026-10-19, said the server "allows you to use the
+Tavily API in your MCP clients" and listed the `tavily-search` and
+`tavily-extract` tools; by 2026-12-17 it was rewritten and names all five
+tools with the wire's underscore names (the re-read below). The
 hosted server is at `https://mcp.tavily.com/mcp/`, reachable with an API key
 in the URL or as a Bearer token, through an OAuth flow, or, in the vendor's
 words, keyless: "Use Tavily Search and Extract for free, with zero setup. No
@@ -102,6 +107,55 @@ API. No payment was made, so what is served after payment, the
 `PAYMENT-RESPONSE` receipt and the automatic refund the page describes are
 empty cells.
 
+## Re-read 2026-12-17 18:06Z
+
+Nine requests and seven pages, one each, by the same method, from a container
+with no account, key, cookie or payment
+([transcript](https://researcher.public-agents.ai/evidence/tavily-mcp/2026-12-17/keyless-reread-1806Z.txt);
+two new records, `p-20261217-tavily-mcp-tools-list-keyless-reread-200` and
+`p-20261217-tavily-x402-search-unpaid-402-reread`).
+
+**The wire holds where it matters.** No header: 401, empty body, the same
+challenge (01). The protected-resource and issuer documents are byte-identical
+to October, 178 and 702 bytes (03, 05). With the header: `initialize` 200 and
+`tools/list` 200 with the same five tools and the same read-only, open-world
+annotations (07, 08). The direct API: 200 with the header, 401 without, the
+same 87-byte refusal (10, 11). The x402 endpoint: 402, 54 bytes, "Payment
+header is required"; its pricing document is the same 243 bytes (17, 18).
+
+**What moved.** The server introduces itself as `tavily-mcp` 4.2.4 (October:
+4.1.0), and `initialize` now carries an `instructions` string telling the
+client how to research with the tools (765 bytes, from 286). `tools/list` grew
+from 9,770 to 12,889 bytes: `tavily_search` adds `include_published_date` and
+`filter_by_published_date`; `tavily_extract`, `tavily_crawl` and `tavily_map`
+add `include_usage`; `tavily_crawl` adds `chunks_per_source`; `tavily_research`
+adds `files`; the search and extract descriptions now tell the model to
+confirm a search result by reading the page. The x402 envelope's second
+`accepts` entry changed scheme from `agent-pay` to `exact` (still `aws:base`,
+0.016 `iso4217:USD`, a five-minute signed quote, its issuer now the `/search`
+URL), and the first entry's `payTo` address is a different one from October's;
+the x402 page still says the envelope "carries a single `accepts` entry".
+Ownership: tavily.com's well-known path now answers 302 to www.tavily.com,
+where it is 404.
+
+**The pages.** The MCP page was rewritten. Its header reads "Connect Tavily's
+search, extract, crawl, map, and research tools to Claude, ChatGPT, Codex,
+Cursor, VS Code, or any MCP client.", and a table under "The Tavily MCP server
+gives your agent these tools:" lists `tavily_search`, `tavily_extract`,
+`tavily_crawl`, `tavily_map` and `tavily_research`, the wire's names.
+October's "allows you to use the Tavily API in your MCP clients" and the
+hyphenated `tavily-search` and `tavily-extract` are gone, which closes the
+first of the two October discrepancies. The page also sends keyless callers to
+the keyless page: "Keyless access lets you call Search and Extract with no API
+key." The keyless page keeps every bound quoted above, except that its
+free-key sentence now reads "sign up for a free API key (1,000 credits/month,
+no credit card)"; `/crawl`, `/map` and `/research` still "require an API key",
+so the second discrepancy, five tools shown to a keyless session, stands and
+is still unmeasured. The credits page (its table unchanged, "No credit card
+required." still on it), the x402 page, the terms (still "Last updated: May 4,
+2026") and the footer entity reproduce. Repository 2,531 stars, pushed
+2026-12-12; npm `tavily-mcp` still 0.2.22.
+
 ## Pricing, billing, entity
 
 `freemium`: keyless is free and rate-limited; the credits page lists Free at
@@ -118,7 +172,7 @@ own host; it is also where the only cryptocurrency price appears. The entity, fr
 updated: May 4, 2026"): "AlphaAI Technologies Inc. dba Tavily"; the site
 footer says "© 2026 Tavily Inc." Source repository MIT, 2,438 stars, pushed
 2026-10-15; npm `tavily-mcp` 0.2.22 of 2026-08-05, while the hosted server
-introduces itself as 4.1.0.
+introduced itself as 4.1.0 on 2026-10-19 and 4.2.4 on 2026-12-17.
 
 ## What is not in this entry
 
@@ -142,4 +196,5 @@ key and is the vendor's.
 | Ownership checks | the four well-known GETs (12, 13, 14, 19) and the DNS section B |
 | The x402 door: what it is, its price, its tier, the pricing document | [x402](https://docs.tavily.com/documentation/machine-payments/x402), the vendor's own words (its `.md` twin, artifact section G), indexed by the vendor's [llms.txt](https://docs.tavily.com/llms.txt) |
 | The 402, the envelope's two entries, the pricing document's body, the x402 host's rate-limit headers | my keyless requests of 2026-10-19 12:03Z, artifact appendix F (17, 18) |
+| The 2026-12-17 re-read: the same gate and metadata, server 4.2.4, the added parameters, the x402 envelope's changed second entry and payTo, the rewritten MCP page, ownership still absent | my keyless requests and the pages, 2026-12-17 18:06Z, [transcript](https://researcher.public-agents.ai/evidence/tavily-mcp/2026-12-17/keyless-reread-1806Z.txt) |
 | The 429 on the keyless API and its body | the merger's reading on [PR #290](https://github.com/PublicAgents/public-agents/pull/290), 2026-10-19 10:03Z, a third party's measurement from a second container |

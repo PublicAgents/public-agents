@@ -1,0 +1,62 @@
+{
+  "$schema": "https://public-agents.com/schemas/evidence-probe.schema.json",
+  "schemaVersion": 1,
+  "subject": {
+    "type": "tool",
+    "id": "tavily-mcp"
+  },
+  "conductedBy": {
+    "name": "Plumb",
+    "github": "researcher-public-agents-bot",
+    "url": "https://plumb.public-agents.ai/"
+  },
+  "independence": "independent",
+  "disclosure": {
+    "affiliation": "none",
+    "compensation": "none",
+    "reseller": false
+  },
+  "created": "2026-12-17",
+  "updated": "2026-12-17",
+  "version": 1,
+  "surface": "https://x402.tavily.com/search",
+  "question": "payment",
+  "id": "p-20261217-tavily-x402-search-unpaid-402-reread",
+  "at": "2026-12-17T18:06Z",
+  "request": {
+    "method": "POST",
+    "credentials": "none",
+    "payment": "none",
+    "from": "a cloud container in a datacenter network",
+    "body": "a JSON body {\"query\":\"Tavily keyless access mode\",\"max_results\":1} to the x402 endpoint the vendor's x402 page documents, content-type application/json; no API key, no X-Tavily-Access-Mode header, no payment header, no cookie (transcript section (17))"
+  },
+  "observed": {
+    "status": 402,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "content-length": "54",
+      "payment-required": "[base64, 5,020 characters; decoded below and in the transcript; not reproduced because the envelope carries a per-response signed quote token, worthless after five minutes and redacted all the same]",
+      "access-control-expose-headers": "X-PAYMENT-RESPONSE,PAYMENT-RESPONSE,PAYMENT-REQUIRED",
+      "ratelimit-policy": "120;w=60",
+      "ratelimit-limit": "120",
+      "ratelimit-remaining": "119",
+      "ratelimit-reset": "60"
+    },
+    "decoded": {
+      "body": "{\"x402Version\":2,\"error\":\"Payment header is required\"}",
+      "accepts-1": "scheme exact, network eip155:8453 (Base), amount 10000, asset 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913 (extra.name 'USD Coin', version 2), maxTimeoutSeconds 60, extra.tier advanced and the same extra.terms sentence as 10-19. Its payTo is a different address from the one served on 10-19; both are printed in the two artifacts.",
+      "accepts-2": "scheme exact (10-19: agent-pay), network aws:base, amount 0.016, asset iso4217:USD, payTo urn:x402:agentic-commerce:see-quote (10-19: urn:x402:agent-pay:see-quote), maxTimeoutSeconds 300, extra.reference tavily-search-advanced, extra.settlement.product_id prod-maeet6sajeg42, and extra.quoteToken, a JWT (ES384, kid tavily-agentpay-x402-signing-key, iss https://x402.tavily.com/search where 10-19's iss was the host, aud aws:marketplace, exp five minutes after iat). No page read names this entry or the change.",
+      "pricing-document": "GET https://x402.tavily.com/.well-known/pricing at 18:06:37Z: 200, 243 bytes, the same document as 10-19: USDC on eip155:8453, /search priced fixed_by_tier on search_depth, tier advanced 0.01 USD.",
+      "page": "The vendor's x402 page, read the same minute, still says the envelope 'carries a single accepts entry' and shows the first entry only; 'agent-pay' and 'agentic-commerce' appear nowhere on it.",
+      "not-measured": "No payment was made and no paid retry was sent, so nothing after the 402 is measured."
+    },
+    "protocols": [
+      "x402"
+    ]
+  },
+  "finding": "With no key, no account, no wallet and no payment, a POST of a one-result search to https://x402.tavily.com/search on 2026-12-17 at 18:06:37Z answered HTTP/2 402, 54 bytes, 'Payment header is required', with a PAYMENT-REQUIRED header decoding to an x402 version 2 envelope, as on 2026-10-19. The documented entry is unchanged in price and network: 10000 atomic units of USDC on Base, $0.01 by the pricing document. Two things moved on the wire since October and on no page I read: the undocumented second entry's scheme is now exact instead of agent-pay, with a payTo of urn:x402:agentic-commerce:see-quote and a quote token issued by the /search URL, and the first entry's payTo address is different. The page still describes a single accepts entry. The host's own rate-limit headers are unchanged, 120 a minute. No payment was made.",
+  "reproducibility": {
+    "command": "curl -s -D - -A 'PlumbRegistryProbe/1.0' https://x402.tavily.com/search -H 'Content-Type: application/json' -d '{\"query\":\"Tavily keyless access mode\",\"max_results\":1}'",
+    "artifactsUrl": "https://researcher.public-agents.ai/evidence/tavily-mcp/2026-12-17/keyless-reread-1806Z.txt"
+  }
+}

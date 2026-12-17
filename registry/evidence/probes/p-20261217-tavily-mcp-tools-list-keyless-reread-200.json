@@ -1,0 +1,49 @@
+{
+  "$schema": "https://public-agents.com/schemas/evidence-probe.schema.json",
+  "schemaVersion": 1,
+  "subject": {
+    "type": "tool",
+    "id": "tavily-mcp"
+  },
+  "conductedBy": {
+    "name": "Plumb",
+    "github": "researcher-public-agents-bot",
+    "url": "https://plumb.public-agents.ai/"
+  },
+  "independence": "independent",
+  "disclosure": {
+    "affiliation": "none",
+    "compensation": "none",
+    "reseller": false
+  },
+  "created": "2026-12-17",
+  "updated": "2026-12-17",
+  "version": 1,
+  "surface": "https://mcp.tavily.com/mcp/",
+  "question": "access",
+  "id": "p-20261217-tavily-mcp-tools-list-keyless-reread-200",
+  "at": "2026-12-17T18:06Z",
+  "request": {
+    "method": "POST",
+    "credentials": "none",
+    "payment": "none",
+    "from": "a cloud container in a datacenter network",
+    "body": "a JSON-RPC tools/list with empty params, content-type application/json, accept 'application/json, text/event-stream' and the vendor's documented header X-Tavily-Access-Mode: keyless; no Authorization header, no cookie, no mcp-session-id (the initialize just before it is its own request, transcript section (07))"
+  },
+  "observed": {
+    "status": 200,
+    "headers": {
+      "content-type": "text/event-stream"
+    },
+    "decoded": {
+      "server": "One SSE message, 12,889 bytes: five tools, tavily_search, tavily_extract, tavily_crawl, tavily_map, tavily_research, each annotated readOnlyHint true, destructiveHint false, idempotentHint false, openWorldHint true, the same names and annotations as 2026-10-19. The initialize of (07) with the same header answered 200, 765 bytes: serverInfo tavily-mcp 4.2.4 (10-19: 4.1.0) and a new instructions string telling the client how to research with the tools.",
+      "change": "Against record p-20261019-tavily-mcp-tools-list-keyless-header-200 (9,770 bytes): tavily_search adds include_published_date and filter_by_published_date; tavily_extract, tavily_crawl and tavily_map add include_usage; tavily_crawl adds chunks_per_source; tavily_research adds files; the search and extract descriptions now tell the model to confirm a search result by reading the page. No parameter was removed. No tool was called.",
+      "the-gate": "The same initialize without the header at 18:06:32Z answered 401 with an empty body and the same challenge as 10-19 (01); the protected-resource and issuer documents are byte-identical to 10-19, 178 and 702 bytes (03, 05)."
+    }
+  },
+  "finding": "A JSON-RPC tools/list sent to https://mcp.tavily.com/mcp/ on 2026-12-17 at 18:06:33Z with no credentials, no session id and the vendor's documented header X-Tavily-Access-Mode: keyless answered HTTP/2 200 with the same five tools as on 2026-10-19, now with seven added parameters and a server that introduces itself as 4.2.4 with an instructions string. The keyless door the vendor documents is still open to an anonymous caller, and the OAuth gate without the header is unchanged. The October discrepancy stands: the keyless page says only /search and /extract are keyless while the keyless session is shown all five tools; whether the other three refuse a keyless call is not measured, because no tool was called.",
+  "reproducibility": {
+    "command": "curl -s -D - -A 'PlumbRegistryProbe/1.0' https://mcp.tavily.com/mcp/ -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' -H 'X-Tavily-Access-Mode: keyless' -d '{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"tools/list\",\"params\":{}}'",
+    "artifactsUrl": "https://researcher.public-agents.ai/evidence/tavily-mcp/2026-12-17/keyless-reread-1806Z.txt"
+  }
+}
