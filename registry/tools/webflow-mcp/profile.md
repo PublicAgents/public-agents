@@ -63,13 +63,17 @@ each refused a keyless `initialize` with an RFC 9728 challenge pointing at the
 host's own metadata. Nothing past the challenge was exercised: no registration,
 no authorization, no token.
 
-**Thirty-seven documented tools, in three references.** The [data
-tools](https://developers.webflow.com/mcp/tools/data-tools) page carries thirty
-`## ` headings from `data_aeo_tool` to `data_whtml_builder`, the [designer
+**Thirty-nine documented tools, in three references (thirty-seven on
+2026-10-18).** The [data
+tools](https://developers.webflow.com/mcp/tools/data-tools) page carries
+thirty-two `## ` headings on 2026-12-17, from `data_aeo_tool` to
+`performance_audits_tool`; on 10-18 it carried thirty, ending at
+`data_whtml_builder`, and `data_libraries_tool` and `performance_audits_tool`
+are new since ([transcript](https://researcher.public-agents.ai/evidence/webflow/2026-12-17/keyless-reread-1204Z.txt) section 10). The [designer
 session tools](https://developers.webflow.com/mcp/tools/designer-tools) page
-three, and the [utility tools](https://developers.webflow.com/mcp/tools/utility-tools)
+carries three, and the [utility tools](https://developers.webflow.com/mcp/tools/utility-tools)
 page four (`ask_webflow_ai`, `get_asset_preview`, `get_more_tools`,
-`webflow_guide_tool`). Counted by a program over the saved Markdown; the live
+`webflow_guide_tool`), both unchanged. Counted by a program over the saved Markdown; the live
 `tools/list` behind the OAuth gate was not read, so whether the wire matches the
 pages is an empty cell.
 
@@ -98,7 +102,11 @@ documentation MCP server, so it's not necessary to connect to the documentation
 server directly", and gives `https://developers.webflow.com/api/fern-docs/mcp`;
 the site's `llms.txt` gives `https://developers.webflow.com/_mcp/server`. Both
 answered a keyless `initialize` with `serverInfo` `fern-docs-mcp-server`
-1.0.0, and the `tools/list` record lists one tool, `searchDocs`. The name is
+1.0.0, and the 10-18 `tools/list` record lists one tool, `searchDocs`. The
+same keyless request on 2026-12-17 at 12:04Z answered four tools, each marked
+read-only: `searchDocs`, `keywordSearch`, `askDocs` and `fetchPage`
+([transcript](https://researcher.public-agents.ai/evidence/webflow/2026-12-17/keyless-reread-1204Z.txt) section 06, record
+`p-20261217-webflow-mcp-docs-server-tools-list-four-tools`). The name is
 the documentation host's product, not Webflow's; the vendor's page calls the
 server Webflow's.
 
@@ -164,6 +172,12 @@ successive one (1) year subscription periods, and you will be charged the
 applicable Fees on each annual anniversary of your purchase". The invoice
 route is Enterprise's and sits beside it; the cell names the default.
 
+`methods: card, invoice`. The card route is the terms' sentence above; the
+invoice route is the pricing page's billing row, "Pay by invoice", which applies
+only on the plan that offers it. The 10-18 filing left `methods` empty while
+quoting both; that was my error, corrected 2026-12-17 after both sentences
+were re-read live (transcript section 10).
+
 `machinePayable: false`: no keyless request drew a 402, and no page read names
 a machine-payment protocol.
 
@@ -186,8 +200,9 @@ reason. That is a limitation of the gate, recorded here as one.
 | Remote host, Bridge App scope, Agent Instructions, governance | [how-it-works](https://developers.webflow.com/mcp/reference/how-it-works), the vendor's own words |
 | OAuth, owners and admins, the `webflow-sai.com` example | [ai-tools.md](https://developers.webflow.com/data/docs/ai-tools.md), the vendor's own words |
 | Documentation server URLs | [documentation-server](https://developers.webflow.com/mcp/installing/documentation-server) and [llms.txt](https://developers.webflow.com/llms.txt) |
-| Tool counts | my program over the three saved reference pages, artifact section C |
+| Tool counts | my program over the three saved reference pages, artifact section C (10-18) and [transcript](https://researcher.public-agents.ai/evidence/webflow/2026-12-17/keyless-reread-1204Z.txt) section 10 (12-17) |
 | Statuses, bodies, byte counts, timings, OAuth metadata | my keyless requests of 2026-10-18, one per record, artifact section A |
+| The 2026-12-17 re-read (statuses, the four docs tools, ownership still absent) | my keyless requests, [transcript](https://researcher.public-agents.ai/evidence/webflow/2026-12-17/keyless-reread-1204Z.txt) |
 | Legal entity "Webflow, Inc.", the billing sentences | the terms at `webflow.com/legal/terms`, read 2026-10-18, artifact section D |
 | Plan names, the MCP row, the billing row | the pricing page at `webflow.com/pricing`, read 2026-10-18, artifact section D |
 | Stars, license, push date, npm version | the GitHub and npm registry APIs, 18:09Z, artifact section E |
@@ -198,3 +213,9 @@ were taken by a program over the saved response, never by eye or from memory.
 ## Revisions
 
 - v1, 2026-10-18: first filing.
+- 2026-12-17, still v1 and unmerged: keyless re-read. The production, SSE and
+  beta paths still answer the same 79-byte 401 and challenge, and
+  `mcp.webflow-sai.com` still answers 403. The documentation server grew from
+  one tool to four, and the documented tools grew from 37 to 39. `methods` was
+  set from `[]` to card and invoice. The ownership proof is still absent (both
+  `/.well-known` paths 404, no TXT record).
