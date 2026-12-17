@@ -87,9 +87,11 @@ was made, so how the server enforces a narrower grant is not measured.
 
 `freemium`: "Supabase offers four plans: Free, Pro, Team, and Enterprise." and
 "Free: $0/month, including 500 MB database size." The MCP server has no price
-of its own on that page. `methods` card and other: the billing guide says
-"Paid plans require a credit card to be on file", and the AWS Marketplace page
-says "You can purchase Supabase through the AWS Marketplace", a marketplace
+of its own on that page. `methods` card and other: the [billing
+guide](https://supabase.com/docs/guides/platform/get-set-up-for-billing) says
+"Paid plans require a credit card to be on file", and the [AWS Marketplace
+page](https://supabase.com/docs/guides/platform/aws-marketplace) says "You can
+purchase Supabase through the AWS Marketplace", a marketplace
 route recorded as `other` (Pro and Team self-serve, Enterprise by private
 offer). The 10-19 filing left `methods` empty; that was my error, corrected
 2026-12-17. `humanBilling` card-on-file from the terms: "Customer
