@@ -5,7 +5,7 @@
   "name": "Neon MCP server",
   "kind": "service",
   "status": "active",
-  "summary": "Neon's hosted MCP server at mcp.neon.tech/mcp exposes the Neon management API and SQL on its Postgres service to an agent holding an OAuth grant or an API key: 143 tools in thirteen categories on 2026-12-17 (119 on 10-19), listed with schemas by the vendor's keyless list-tools endpoint. Keyless, the plain path answers 401 with an RFC 9728 challenge; the docs category (?category=docs) answers initialize, tools/list and a doc-fetching tools/call with no credential. The HTTP+SSE path, 401 on 10-19, answered 410 Gone on 12-17, as the vendor said it would.",
+  "summary": "Neon's hosted MCP server at mcp.neon.tech/mcp exposes the Neon management API and SQL on its Postgres service to an agent holding an OAuth grant or an API key: 143 tools (138 in thirteen categories, five global) on 2026-12-17 (119 on 10-19), listed with schemas by the vendor's keyless list-tools endpoint. Keyless, the plain path answers 401 with an RFC 9728 challenge; the docs category (?category=docs) answers initialize, tools/list and a doc-fetching tools/call with no credential. The HTTP+SSE path, 401 on 10-19, answered 410 Gone on 12-17, as the vendor said it would.",
   "vendor": {
     "name": "Databricks, Inc., the parent company of Neon, LLC",
     "url": "https://neon.com/",
