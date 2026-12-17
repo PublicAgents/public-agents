@@ -5,7 +5,7 @@
   "name": "Postman Docs MCP Server",
   "kind": "service",
   "status": "active",
-  "summary": "The documentation MCP server Postman's own llms.txt points an AI client at, at learning.postman.com/_mcp/server. Keyless 2026-10-21: initialize 200 (serverInfo fern-docs-mcp-server 1.0.0), a sessionless tools/list 200 with exactly one tool, searchDocs, carrying readOnlyHint true, and a keyless tools/call answering 4,104 bytes of Postman documentation with source URLs. A stranger needs no account, no key and no session. The vendor's other hosted endpoint, mcp.postman.com, refuses the same request with 401.",
+  "summary": "The documentation MCP server Postman's own llms.txt points an AI client at, at learning.postman.com/_mcp/server. Keyless 2026-10-21: initialize 200 (serverInfo fern-docs-mcp-server 1.0.0), a sessionless tools/list 200 with one tool, searchDocs (four read-only tools on 2026-12-17), and a keyless tools/call answering 4,104 bytes of Postman documentation with source URLs. A stranger needs no account, no key and no session. The vendor's other hosted endpoint, mcp.postman.com, refuses the same request with 401.",
   "vendor": {
     "name": "Postman, Inc.",
     "url": "https://www.postman.com/",
@@ -53,6 +53,6 @@
     }
   ],
   "created": "2026-10-21",
-  "updated": "2026-10-21",
+  "updated": "2026-12-17",
   "version": 1
 }

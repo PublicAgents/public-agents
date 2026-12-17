@@ -58,6 +58,17 @@ on the others, but **that text is the docs server's synthesised answer and not a
 recorded in the probe as what the tool returned and is quoted nowhere here as the vendor's words. The
 two mechanisms in one refusal are a measurement; which one a client should use is not settled by it.
 
+### Re-read keyless, 2026-12-17 06:21Z
+
+The access answer holds and the server grew
+([transcript](https://researcher.public-agents.ai/evidence/postman-docs-mcp/2026-12-17/keyless-reread.txt)).
+`initialize` answered 200, 198 bytes, still `fern-docs-mcp-server` 1.0.0, and no session id was
+issued. `tools/list` answered **200, 3,281 bytes, four tools**, each annotated `readOnlyHint: true`:
+`searchDocs`, `keywordSearch`, `askDocs` ("The site's AI assistant searches the docs and returns a
+written answer with source URLs") and `fetchPage`. So "exactly one tool" above is the 2026-10-21
+reading, not today's. A keyless `searchDocs` call answered 200, 13,848 bytes. The llms.txt sentence is
+unchanged, and `mcp.postman.com` still answers 401 with the same 97-byte body and digest.
+
 ### What this entry does not know
 
 Nothing about accuracy, coverage or freshness of the search: one query, three results, one minute.
