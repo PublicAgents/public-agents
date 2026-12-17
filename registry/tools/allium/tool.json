@@ -5,7 +5,7 @@
   "name": "Allium",
   "kind": "service",
   "status": "active",
-  "summary": "Blockchain data (historical SQL over 150+ chains, realtime prices, balances, transactions and PnL, Hyperliquid) for institutions and, per the vendor, for AI agents. Two account-based agent paths remain: a hosted MCP server (OAuth sign-in or an API key from a free account) and REST APIs keyed from the same account. A third, accountless path (machine payments over MPP and x402 on agents.allium.so, measured live Sept 2026) is withdrawn: the API has answered 302 to a marketing report since late Nov 2026, and the docs 308 away as of 2026-12-16. See profile.",
+  "summary": "Blockchain data (historical SQL over 150+ chains, realtime prices, balances, transactions and PnL, Hyperliquid) for institutions and, per the vendor, for AI agents. Two account-based agent paths remain: a hosted MCP server (OAuth sign-in or an API key from a free account) and REST APIs keyed from the same account. A third, accountless path (machine payments over MPP and x402 on agents.allium.so, measured live Sept 2026) is withdrawn: the API has answered 302 to a marketing report since 2026-11-27, and the docs 308 away as of 2026-12-16. See profile.",
   "vendor": {
     "name": "Allium Labs, Inc.",
     "url": "https://www.allium.so/",
@@ -21,12 +21,12 @@
     ],
     "humanBilling": "invoice",
     "priceList": null,
-    "notes": "Terms 2.1-2.2 (re-read 2026-12-17): fees per Order, invoiced monthly or per Order; card-paid invoices named. Accountless MPP + x402 USDC path measured live Sept 2026, withdrawn since (302 from 12-02, docs 308 by 12-16). See profile."
+    "notes": "Terms 2.1-2.2 (re-read 2026-12-17): fees per Order, invoiced monthly or per Order; card-paid invoices named. Accountless MPP + x402 USDC path measured live Sept 2026, withdrawn since (302 since 11-27, docs 308 by 12-16). See profile."
   },
   "agentAccess": {
     "noAccountNeeded": false,
     "auth": "api-key",
-    "notes": "A free API key or sign-in on mcp.allium.so (the docs' one server URL) is the minimum; the accountless machine-payments path is withdrawn (302 since 12-02, docs 308 by 12-16). MCP: 401 from 09-28 18:04Z, 503 10-26/28, 401 again by 11-27. See profile."
+    "notes": "A free API key or sign-in on mcp.allium.so (the docs' one server URL) is the minimum; the accountless machine-payments path is withdrawn (302 since 11-27, docs 308 by 12-16). MCP: 401 from 09-28 18:04Z, 503 10-26 to 11-24+, 401 again by 11-27. See profile."
   },
   "surfaces": {
     "homepage": "https://www.allium.so/",
