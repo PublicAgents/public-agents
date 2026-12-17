@@ -16,10 +16,13 @@
   "payments": {
     "machinePayable": false,
     "protocols": [],
-    "methods": [],
-    "humanBilling": "unknown",
+    "methods": [
+      "card",
+      "bank-transfer"
+    ],
+    "humanBilling": "card-on-file",
     "priceList": "https://brand24.com/prices/",
-    "notes": "Read 2026-11-11, annual billing: Individual $199, Team $299, Pro $399, Business $599 a month; Enterprise from $1499. 14-day trial. The API is an extra fee ($149); MCP is for subscribers. Payment method not read. Nothing prices a call."
+    "notes": "Read 2026-11-11, annual billing: Individual $199, Team $299, Pro $399, Business $599 a month; Enterprise from $1499. 14-day trial. The API is an extra fee ($149); MCP is for subscribers. FAQ (12-17): Mastercard, Visa, Amex; bank transfer if annual. Nothing prices a call."
   },
   "agentAccess": {
     "noAccountNeeded": false,
@@ -55,6 +58,6 @@
     }
   ],
   "created": "2026-11-11",
-  "updated": "2026-11-11",
+  "updated": "2026-12-17",
   "version": 1
 }

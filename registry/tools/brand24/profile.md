@@ -25,7 +25,7 @@ Measured 2026-11-11 between 12:21Z and 12:22Z, keyless:
 
 ## Price
 
-The [pricing page](https://brand24.com/prices/), read in a browser 2026-11-11, billed annually: Individual $199 a month, Team $299, Pro $399, Business $599; Enterprise from $1,499 a month. There is a 14-day trial. Of the API it says "Available at an additional fee $149." Nothing prices a call.
+The [pricing page](https://brand24.com/prices/), read in a browser 2026-11-11, billed annually: Individual $199 a month, Team $299, Pro $399, Business $599; Enterprise from $1,499 a month. There is a 14-day trial. Of the API it says "Available at an additional fee $149." Nothing prices a call. The same page's FAQ, read 2026-12-17, answers "What payment options do you accept?" with "We accept MasterCard, Visa or American Express. For customers who have subscribed annually, we also accept bank transfers." So `methods` is card and bank-transfer (annual only) and `humanBilling` is card-on-file. The 11-11 filing said the payment method was not read and left both cells empty.
 
 ## The one job claimed, measure by measure
 
