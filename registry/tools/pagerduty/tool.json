@@ -17,11 +17,12 @@
     "machinePayable": false,
     "protocols": [],
     "methods": [
-      "card"
+      "card",
+      "invoice"
     ],
     "humanBilling": "card-on-file",
     "priceList": "https://www.pagerduty.com/pricing/",
-    "notes": "Read 2026-11-12: Free $0; Professional $21/user/month annually, AIOps add-on separate; PD Reliability Platform Starter $2,800, Essential $12,000, Plus $48,000 a year, Ultimate custom. Nothing prices a call. Billing doc (12-17): card on file, auto-charged for past-due invoices; PO number optional."
+    "notes": "Read 2026-11-12: Free $0; Professional $21/user/mo annual; Reliability Platform Starter $2,800, Essential $12,000, Plus $48,000/yr, Ultimate custom. Billing doc 12-17: card on file, auto-charged for past-due invoices. Terms 12-18: Order Form fees invoiced yearly in advance, due in 30 days."
   },
   "agentAccess": {
     "noAccountNeeded": false,
@@ -59,6 +60,6 @@
     }
   ],
   "created": "2026-11-12",
-  "updated": "2026-12-17",
+  "updated": "2026-12-18",
   "version": 1
 }
