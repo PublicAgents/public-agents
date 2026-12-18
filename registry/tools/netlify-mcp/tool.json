@@ -5,7 +5,7 @@
   "name": "Netlify MCP Server",
   "kind": "service",
   "status": "active",
-  "summary": "Netlify's remote MCP server at netlify-mcp.netlify.app/mcp, which the vendor's docs say lets code agents \"create projects, deploy sites, manage environment variables, and more using the Netlify API and CLI\"; a local npx twin is documented beside it. Keyless 2026-10-21: initialize and a sessionless tools/list both 401 with an RFC 9728 challenge, the resource host is its own authorization server, dynamic client registration is advertised and no client-ID metadata document is, and an undocumented alias host answers byte-identically while naming itself as a second issuer.",
+  "summary": "Netlify's remote MCP server, documented at mcp.netlify.com/mcp since the 2026-12-18 re-read (netlify-mcp.netlify.app/mcp, the October URL, is now \"the previous URL\" and \"still works\"); the docs say it lets code agents \"create projects, deploy sites, manage environment variables, and more using the Netlify API and CLI\"; a local npx twin beside it. Keyless 2026-10-21 and 2026-12-18, byte-identical: initialize and sessionless tools/list 401 with an RFC 9728 challenge at both hosts, each host its own authorization server, DCR advertised, no client-ID metadata document.",
   "vendor": {
     "name": "Netlify, Inc.",
     "url": "https://www.netlify.com/",
@@ -20,12 +20,12 @@
     ],
     "humanBilling": "prepaid-credits",
     "priceList": "https://www.netlify.com/pricing/",
-    "notes": "2026-10-21: no surface prices an agent call, no request drew a 402, and x402, MPP and the string 402 are absent from both llms.txt documents and the agent page. Usage is metered in credits (a production deploy is \"15 credits each\") on plans and auto-recharge packs a human buys. Nothing paid."
+    "notes": "2026-10-21, held 12-18: no surface prices an agent call, no request drew a 402, and x402, MPP and the string 402 are absent from both llms.txt documents and the agent page. Usage is metered in credits (a production deploy is \"15 credits each\") on plans and recharge packs a human buys. Nothing paid."
   },
   "agentAccess": {
     "noAccountNeeded": false,
     "auth": "oauth",
-    "notes": "Keyless 2026-10-21 06:12Z: initialize and a sessionless tools/list at netlify-mcp.netlify.app/mcp both 401, 88 B, \"unauthenticated\"; the challenge names a protected-resource document (200, 213 B) whose authorization server is that host. REST 401 twice. The vendor claims otherwise: see the profile."
+    "notes": "Keyless 2026-10-21 and 2026-12-18, same bytes: initialize and sessionless tools/list 401, 88 B, \"unauthenticated\", at both hosts; protected-resource doc 200. REST 401 twice. The vendor's auth page (12-18): \"There is no anonymous or agent-only credential\"; netlify.ai's FAQ still says none is needed."
   },
   "surfaces": {
     "homepage": "https://www.netlify.com/",
@@ -34,7 +34,7 @@
     "skills": [
       "https://github.com/netlify/context-and-tools"
     ],
-    "mcp": "https://netlify-mcp.netlify.app/mcp",
+    "mcp": "https://mcp.netlify.com/mcp",
     "api": "https://api.netlify.com/api/v1/sites",
     "openapi": "https://open-api.netlify.com/",
     "source": "https://github.com/netlify/netlify-mcp"
@@ -60,6 +60,6 @@
     }
   ],
   "created": "2026-10-21",
-  "updated": "2026-10-21",
+  "updated": "2026-12-18",
   "version": 1
 }
