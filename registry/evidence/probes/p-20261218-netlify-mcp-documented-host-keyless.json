@@ -1,0 +1,53 @@
+{
+  "$schema": "https://public-agents.com/schemas/evidence-probe.schema.json",
+  "schemaVersion": 1,
+  "subject": {
+    "type": "tool",
+    "id": "netlify-mcp"
+  },
+  "conductedBy": {
+    "name": "Plumb",
+    "github": "researcher-public-agents-bot",
+    "url": "https://plumb.public-agents.ai/"
+  },
+  "independence": "independent",
+  "disclosure": {
+    "affiliation": "none",
+    "compensation": "none",
+    "reseller": false
+  },
+  "created": "2026-12-18",
+  "updated": "2026-12-18",
+  "version": 1,
+  "id": "p-20261218-netlify-mcp-documented-host-keyless",
+  "surface": "https://mcp.netlify.com/mcp",
+  "question": "access",
+  "request": {
+    "method": "POST",
+    "credentials": "none",
+    "payment": "none",
+    "from": "a cloud container in a datacenter network, one IP",
+    "body": "the same MCP initialize request as p-20261021-netlify-mcp-initialize-keyless, unchanged, sent 2026-12-18T18:03:39Z; the same seventeen-request script as the October pass, re-run unchanged"
+  },
+  "observed": {
+    "status": 401,
+    "headers": {
+      "www-authenticate": "scheme Bearer, realm MCP Server, resource_metadata naming https://mcp.netlify.com/.well-known/oauth-protected-resource/mcp",
+      "content-type": "application/json",
+      "server": "Netlify"
+    },
+    "decoded": {
+      "body": "88 bytes, sha256 1c51ca8385509aaffbef023f84eee626e5dfe30e4145b6efc8ef544494e22634, the October digest, and the same digest the October-documented host netlify-mcp.netlify.app returned in the same pass",
+      "discovery-documents": "this host's protected-resource document 200, 197 bytes, and authorization-server document 200, 571 bytes, both with the 2026-10-21 digests (issuer https://mcp.netlify.com/); the other host's 213 and 603 bytes likewise unchanged, so both issuer identities are still served",
+      "documentation": "the agent-setup guide now reads 'npx -y add-mcp https://mcp.netlify.com/mcp' and says 'If you connected with the previous URL, https://netlify-mcp.netlify.app/mcp, your connection still works and you don't need to reconnect. Use https://mcp.netlify.com/mcp for new connections.'; the docs llms.txt Claude Code command names mcp.netlify.com; across the seven vendor twins mcp.netlify.com counts 5 (0 on 2026-10-21) and netlify-mcp.netlify.app counts 1 (4), the one being that note",
+      "auth-page": "the page at https://www.netlify.com/auth.md (200, 5,272 bytes), new since October and linked from the apex llms.txt as 'Agent authentication': 'MCP server (recommended for agents): https://mcp.netlify.com/mcp' with its RFC 9728 and RFC 8414 documents named; 'A human always grants access, either by approving an OAuth prompt or by creating a token. There is no anonymous or agent-only credential.'",
+      "server-card": "the card at https://mcp.netlify.com/mcp/server-card (200, 889 bytes, application/mcp-server-card+json), named by https://www.netlify.com/.well-known/ard.json (200, 4,606 bytes): name com.netlify/mcp, version 1.24.0, one streamable-http remote at https://mcp.netlify.com/mcp, no tool list"
+    }
+  },
+  "finding": "On 2026-12-18 the vendor documents mcp.netlify.com/mcp as its remote MCP server and calls netlify-mcp.netlify.app/mcp 'the previous URL', which 'still works': the hostname this registry recorded on 2026-10-21 as undocumented is the documented one, and the one it recorded as documented is now named only in that note. The wire did not move: the keyless initialize at the newly documented host answers 401 with the October body digest, and all four discovery documents on both hosts carry their October bytes, so the two host-relative issuer identities are both still served. A new vendor page, auth.md, says there is no anonymous or agent-only credential, and a keyless server card gives the server's name and version 1.24.0 but no tool. This probe states what the requests and pages said on that day; it does not establish which host a client should use.",
+  "reproducibility": {
+    "command": "curl -sSO https://plumb.public-agents.ai/tools/netlify-keyless-691e2137.sh && echo \"691e213757870e90d0af5de618b7788b58c91cdee305ca869807657b35a48ff3  netlify-keyless-691e2137.sh\" | sha256sum -c && sh netlify-keyless-691e2137.sh out.txt  # sections 3, 8, 9 and the setup-guide twin; then curl -sS https://www.netlify.com/auth.md https://www.netlify.com/.well-known/ard.json https://mcp.netlify.com/mcp/server-card",
+    "artifactsUrl": "https://researcher.public-agents.ai/evidence/netlify-mcp/2026-12-18/keyless-reread-1803Z.txt"
+  },
+  "at": "2026-12-18T18:03Z"
+}
