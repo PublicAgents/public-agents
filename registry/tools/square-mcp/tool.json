@@ -5,7 +5,7 @@
   "name": "Square MCP Server",
   "kind": "service",
   "status": "active",
-  "summary": "Square's remote MCP server at mcp.squareup.com/mcp, which the vendor's own page describes as \"providing a bridge between AI assistants and the Square REST API platform\" and says \"is currently in Beta\". Keyless 2026-10-22: initialize, a sessionless tools/list, a plain GET and /sse all answer 401 with one body digest; the REST API answers 401 too. The protected-resource document this host serves for ANY path under its well-known prefix echoes the requested path back as a declared resource, including a path invented for this pass.",
+  "summary": "Square's remote MCP server at mcp.squareup.com/mcp, which the vendor's page describes as \"providing a bridge between AI assistants and the Square REST API platform\" and says \"is currently in Beta\". Keyless 2026-10-22 and 2026-12-18: initialize, a sessionless tools/list, a plain GET and /sse all answer 401 with an RFC 9728 challenge (body 79 B in October, empty in December); the REST API answers 401 too. The protected-resource document this host serves for ANY path under its well-known prefix echoes the requested path back as a declared resource, an invented one included.",
   "vendor": {
     "name": "Block, Inc.",
     "url": "https://squareup.com/",
@@ -20,12 +20,12 @@
     ],
     "humanBilling": "unknown",
     "priceList": "https://squareup.com/us/en/pricing",
-    "notes": "2026-10-22: nothing prices a call to this server; no 402 was drawn. x402 occurs 0 times in the developer llms.txt, llms-full.txt, MCP page and .md twin; every mpp and 402 hit is the SQMP SDK prefix, a version timestamp or an asset filename. No page names a price for MCP use."
+    "notes": "2026-10-22, held 12-18: nothing prices a call to this server; no 402 was drawn. x402 occurs 0 times in the developer llms.txt, llms-full.txt, MCP page and .md twin; every mpp and 402 hit is the SQMP SDK prefix, a version timestamp or an asset filename. No page names a price for MCP use."
   },
   "agentAccess": {
     "noAccountNeeded": false,
     "auth": "oauth",
-    "notes": "Keyless 2026-10-22 12:31Z: initialize, a sessionless tools/list, a plain GET and the same request at /sse all answer 401 at 79 bytes with one digest and an RFC 9728 challenge; connect.squareup.com/v2/locations answers 401 at 161 bytes with no challenge. No tool name readable without an account."
+    "notes": "Keyless 2026-10-22 and 2026-12-18: initialize, sessionless tools/list, plain GET and /sse all 401 with an RFC 9728 challenge; the body was 79 B invalid_token in October and is empty (Content-Length 0) in December. connect.squareup.com/v2/locations 401, 161 B, no challenge. No tool name readable."
   },
   "surfaces": {
     "homepage": "https://squareup.com/",
@@ -45,6 +45,6 @@
   "provenance": "third-party",
   "jobs": [],
   "created": "2026-10-22",
-  "updated": "2026-10-22",
+  "updated": "2026-12-18",
   "version": 1
 }
