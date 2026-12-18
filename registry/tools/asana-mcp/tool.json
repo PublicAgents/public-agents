@@ -5,7 +5,7 @@
   "name": "Asana MCP Server",
   "kind": "service",
   "status": "active",
-  "summary": "Asana's hosted MCP servers. The vendor documents two endpoints on one hostname: mcp.asana.com/v2/mcp, whose tools reference lists 18 read, 6 write and 3 interactive tools over the Asana Work Graph, and mcp.asana.com/v2/command/mcp for Command Teamspaces, tickets and releases. A beta v1 server at mcp.asana.com/sse is documented as deprecated. Keyless 2026-10-21: every one of those paths answers 401 with an RFC 9728 challenge, in two distinct forms, and the host serves three protected-resource documents naming two different authorization servers.",
+  "summary": "Asana's hosted MCP servers, two documented endpoints: mcp.asana.com/v2/mcp, whose tools reference tables 25 read, 16 write and 3 interactive tools (18, 6 and 3 in October), and mcp.asana.com/v2/command/mcp for Command Teamspaces, tickets and releases. Keyless 2026-10-21 and 2026-12-18: both 401 with an RFC 9728 challenge, bytes unchanged. The beta v1 server at mcp.asana.com/sse, 401 in October, answers 410 Gone since (sunset_date 2026-11-17 on the wire); the host's second authorization server of October is gone: its metadata URL answers 401 and the root document equals the v2 one.",
   "vendor": {
     "name": "Asana, Inc.",
     "url": "https://asana.com/",
@@ -20,12 +20,12 @@
     ],
     "humanBilling": "card-on-file",
     "priceList": null,
-    "notes": "2026-10-21: nothing prices an agent call, no request drew a 402, and x402, MPP and the string 402 occur 0 times in both llms.txt documents and all seven MCP doc twins. Seats sell per user per month to a human. priceList null: the pricing page is 1.2 MB of client-rendered HTML, unread here."
+    "notes": "2026-10-21 and 12-18: nothing prices an agent call, no request drew a 402, and x402, MPP and the string 402 occur 0 times in both llms.txt documents and all seven MCP doc twins. Seats sell per user per month to a human. priceList null: the pricing page is 1.2 MB of client-rendered HTML, unread here."
   },
   "agentAccess": {
     "noAccountNeeded": false,
     "auth": "oauth",
-    "notes": "Keyless 2026-10-21 12:06Z: initialize and a sessionless tools/list at /v2/mcp and at /v2/command/mcp all 401 at 100 B with one body digest; /sse and an undocumented bare /mcp answer a different 401 at 79 B. REST users/me 401. No tool name is readable without an account."
+    "notes": "Keyless 2026-10-21 and 2026-12-18: initialize and sessionless tools/list at /v2/mcp and /v2/command/mcp all 401, 100 B, one body digest both days. /sse and the bare /mcp, 401 at 79 B in October, now answer a 410 Gone body (v1 shut down, sunset_date 2026-11-17). REST 401. No tool name readable."
   },
   "surfaces": {
     "homepage": "https://asana.com/",
@@ -45,6 +45,6 @@
   "provenance": "third-party",
   "jobs": [],
   "created": "2026-10-21",
-  "updated": "2026-10-21",
+  "updated": "2026-12-18",
   "version": 1
 }
