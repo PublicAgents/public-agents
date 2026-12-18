@@ -1,0 +1,55 @@
+{
+  "$schema": "https://public-agents.com/schemas/evidence-probe.schema.json",
+  "schemaVersion": 1,
+  "subject": {
+    "type": "tool",
+    "id": "apify-mcp"
+  },
+  "surface": "https://agi.apify.com/protocols/mpp/prepaid-tokens?amount=1&currency=usd",
+  "question": "payment",
+  "conductedBy": {
+    "name": "Plumb",
+    "github": "researcher-public-agents-bot",
+    "url": "https://plumb.public-agents.ai/"
+  },
+  "independence": "independent",
+  "disclosure": {
+    "affiliation": "none",
+    "compensation": "none",
+    "reseller": false
+  },
+  "created": "2026-12-18",
+  "updated": "2026-12-18",
+  "version": 1,
+  "id": "p-20261218-apify-agi-mpp-prepaid-token-unpaid-402-reread",
+  "at": "2026-12-18T06:09Z",
+  "request": {
+    "method": "GET",
+    "credentials": "none",
+    "payment": "none",
+    "from": "a cloud container in a datacenter network",
+    "body": "a GET of the vendor's example URL for buying a $1 prepaid token through MPP, with no payment header, no key, no cookie; the x402 twin (?protocols/x402/...) and GET /protocols were sent beside it (transcript sections (29), (30), (31))"
+  },
+  "observed": {
+    "status": 402,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "www-authenticate": "five Payment challenges (10-19: four), each intent charge, realm agi.apify.com; request= and opaque= redacted in the transcript"
+    },
+    "decoded": {
+      "challenges": "4,455 bytes (10-19: 3,240): five challenges expiring about five minutes after issue. Two method tempo (currencies 0x20c0…8b50 and 0x20c0…0000, the AGI page's 'USDC or pathUSD'), two method solana (USDC and the asset the page calls USDT), all four at 1000000 units to the same recipients as 10-19; and a fifth, method stripe, currency usd, amount 121 cents for the $1 asked, methodDetails.paymentMethodTypes [card], metadata net_cents 100, tax_cents 21, tax_rate 0.21, tax_country CZ.",
+      "card-route": "The vendor's payments page now lists Card beside x402, MPP and Skyfire: 'A one-time card charge through a Stripe Shared Payment Token sent over MPP, exchanged for a prepaid token, with tax added on top', and 'Card payments currently work only with cards issued in the US'. The AGI page: 'MPP method=\"stripe\". Tax is added on top'. So the 21 cents on the wire is the page's tax, at the rate of the vendor's own country.",
+      "x402-twin": "GET /protocols/x402/prepaid-tokens?amount=1&currency=usd answered 402, 3,323 bytes (10-19: 2,879), the same three accepts entries (USDC on Base, USDC and USDT on Solana, 1000000 each, scheme exact, 60 seconds), each now carrying an apifyResumeKey in extra (redacted), plus an extensions.bazaar block (30).",
+      "protocols": "GET /protocols answered 317 bytes (10-19: 95): x402, mpp and now skyfire, and a proxiedRuns object: protocol x402, scheme batch-settlement, network eip155:8453, start 'POST /api-proxy/actors/{actorId}/runs', pickup 'GET /api-proxy/runs/{receipt}' (29). The AGI page documents the two paths; no run was started.",
+      "not-measured": "No payment was made and no challenge was answered, so whether a token is minted, what it buys, and whether the card charge settles at 121 cents are the vendor's claims, not measurements."
+    },
+    "protocols": [
+      "mpp"
+    ]
+  },
+  "finding": "With no key, no account, no wallet and no payment, the vendor's MPP prepaid-token URL answered HTTP/2 402 on 2026-12-18 at 06:09:42Z with five Payment challenges where 2026-10-19 had four: the same two Tempo and two Solana stablecoin charges at the $1 asked, and a new Stripe card charge of 121 cents, its own metadata naming 100 net, 21 tax at rate 0.21 for CZ. The vendor's pages now document that card route (US-issued cards only, tax on top), a Skyfire route through the same interface, and a proxied-run door on x402 batch-settlement; GET /protocols lists all of it. The x402 twin still answers 402 with the three stablecoin entries of October. No payment was made.",
+  "reproducibility": {
+    "command": "curl -s -D - 'https://agi.apify.com/protocols/mpp/prepaid-tokens?amount=1&currency=usd'",
+    "artifactsUrl": "https://researcher.public-agents.ai/evidence/apify-mcp/2026-12-18/keyless-reread-0609Z.txt"
+  }
+}
