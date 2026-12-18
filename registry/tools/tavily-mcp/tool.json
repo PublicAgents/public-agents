@@ -1,0 +1,60 @@
+{
+  "$schema": "https://public-agents.com/schemas/tool.schema.json",
+  "schemaVersion": 1,
+  "slug": "tavily-mcp",
+  "name": "Tavily MCP server",
+  "kind": "service",
+  "status": "active",
+  "summary": "Tavily's hosted MCP server at mcp.tavily.com/mcp/ gives an agent search, extract, crawl, map and research tools over the Tavily API. The vendor documents a keyless mode selected by one request header, and on 2026-10-19 and 2026-12-17 it held: without the header initialize answers 401 with an OAuth challenge; with it initialize and tools/list answer 200 with no account, listing five tools where the vendor's keyless page says two endpoints are keyless. The direct API answers a keyless search with the header and 401 without; the vendor's x402 endpoint answers 402 with a USDC price, as documented.",
+  "vendor": {
+    "name": "AlphaAI Technologies Inc. dba Tavily",
+    "url": "https://www.tavily.com/",
+    "kind": "organization"
+  },
+  "license": "MIT (repository); hosted under Tavily's platform terms",
+  "pricing": "freemium",
+  "agentAccess": {
+    "noAccountNeeded": true,
+    "auth": "none",
+    "notes": "Keyless 2026-10-19 and 12-17 with the vendor's header X-Tavily-Access-Mode: keyless: initialize 200 (server 4.1.0, then 4.2.4), tools/list 200 (five tools), a direct-API search 200. Without it: 401, a challenge naming the host's own OAuth issuer; an API key is the other path."
+  },
+  "payments": {
+    "machinePayable": true,
+    "protocols": [
+      "x402"
+    ],
+    "methods": [
+      "stablecoin"
+    ],
+    "humanBilling": "card-on-file",
+    "priceList": "https://www.tavily.com/pricing",
+    "notes": "No 402 from the MCP server keyless (10-19, 12-17); x402.tavily.com/search 402 both days, x402 v2, USDC on Base, 10000 units ($0.01 a call), plus an undocumented second entry at $0.016 (scheme agent-pay 10-19, exact 12-17). Free key 1,000 credits/month, no card; plans from $30; $0.008/credit PAYG."
+  },
+  "surfaces": {
+    "homepage": "https://www.tavily.com/",
+    "docs": "https://docs.tavily.com/documentation/mcp",
+    "llmsTxt": "https://docs.tavily.com/llms.txt",
+    "skills": [],
+    "mcp": "https://mcp.tavily.com/mcp/",
+    "api": "https://docs.tavily.com/documentation/api-reference/endpoint/search",
+    "openapi": null,
+    "source": "https://github.com/tavily-ai/tavily-mcp"
+  },
+  "social": {
+    "github": "tavily-ai"
+  },
+  "domains": [
+    "tavily.com",
+    "www.tavily.com",
+    "docs.tavily.com",
+    "mcp.tavily.com",
+    "api.tavily.com",
+    "x402.tavily.com"
+  ],
+  "maintainers": [],
+  "provenance": "third-party",
+  "jobs": [],
+  "created": "2026-10-19",
+  "updated": "2026-12-18",
+  "version": 1
+}
