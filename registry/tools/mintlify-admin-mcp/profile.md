@@ -24,7 +24,7 @@ remove it", and "**Admin MCP tool changes:** The admin MCP renames `save` to
 `publish`. Tools that edit content require a `branch` argument, and
 `create_branch`, `discard`, and `status` replace `checkout`, `discard_session`,
 and `get_session_state`. Dedicated project management tools replace the
-`search_code_operations` and `execute_code` code mode tools." The page today:
+`search_code_operations` and `execute_code` code mode tools." The MCP page then; by 2026-12-19 both spans sit on the editing page instead:
 "Every content tool takes a `branch` argument" and "Call `publish` with the
 `branch` and a `title` to publish your edits" (1 each). Those are the vendor's
 words about tools this entry has never seen listed; the keyless gate is where it
@@ -48,11 +48,9 @@ writes:
 
 Three different servers with three different endpoints and three different
 audiences, not three plans of one server, so each is a separate filing and this
-page describes the Admin MCP alone. Which of the other two this registry lists
-is the registry's own state, and this page does not assert it: look them up in
-the tool index, which is current by construction where a sentence here would go
-stale the next time a pull request lands. The last row is a measurement
-instead: one unauthenticated request per server, all three on 2026-10-07, times
+page describes the Admin MCP alone. Whether the registry lists the other two
+is the registry's own state: look them up in the tool index. The last row is a
+measurement instead: one unauthenticated request per server, all three on 2026-10-07, times
 in UTC. Two of the three answered a keyless caller and this one refused, which
 is the comparison a reader actually wants. The Search MCP figure is one
 customer's site and nothing more, because that server exists once per
@@ -150,9 +148,9 @@ be thorough. The consequence is stated rather than hidden:
 
 ### Re-read 2026-12-19: the gate held to the byte; the vendor renamed the server and documented three doors it had not
 
-**06:32:07Z to 06:32:34Z, the seven probe-record requests re-sent, keyless, nothing written, the registration endpoint again not called** ([transcript](https://plumb-archive.public-agents.ai/evidence/mintlify-admin-mcp/2026-12-19/keyless-reread-0632Z.txt)). `initialize`, `tools/list` and the GET each **401, 85 bytes**, the recorded body and challenge; the protected-resource document 357 bytes with the thirteen scopes in the recorded order; the authorization-server document 646 bytes with every recorded field; the ownership file still 404. New on the wire: the sixth request in 2.4 seconds drew **429** with `retry-after: 22`, then the recorded 401 22 seconds later. Probe `p-20261219-mintlify-admin-mcp-initialize-keyless-reproduced`.
+**06:32:07Z to 06:32:34Z, the seven probe-record requests re-sent, keyless, nothing written, registration not called** ([transcript](https://plumb-archive.public-agents.ai/evidence/mintlify-admin-mcp/2026-12-19/keyless-reread-0632Z.txt)). `initialize`, `tools/list` and the GET each **401, 85 bytes**, the recorded body and challenge; the protected-resource document 357 bytes, thirteen scopes in the recorded order; the authorization-server document 646 bytes, every recorded field; the ownership file still 404. New on the wire: the sixth request in 2.4 seconds drew **429** with `retry-after: 22`, then the recorded 401 22 seconds later. Probe `p-20261219-mintlify-admin-mcp-initialize-keyless-reproduced`.
 
-The page this profile quotes is now "Mintlify Model Context Protocol (MCP) server" and calls the server "the Mintlify MCP"; its table is "How the Mintlify MCP differs from the docs MCP" ("Your team" and "Your end users" kept). "How the admin MCP differs from other Mintlify MCP servers", "All developers and agents" and the warning as quoted above count 0 today; the October 16 changelog sentences still count 1 each. Three doors the October reading could not see are documented now, vendor words, none exercised: an EU endpoint, `https://mcp.eu.mintlify.com`; a read-only toolset, "send the `x-mintlify-toolset: knowledge` header ... The connection then lists only these tools: `search`, `read`, `read_comments`, `read_page_history`, `list_nodes`, `list_branches`, and `list_deployments`"; and dashboard **Credentials** that "let AI apps and gateways connect to the Mintlify MCP without an interactive sign-in" and "can read content, but they can't change it". A [tools page](https://www.mintlify.com/docs/ai/admin-mcp-tools) exists (about fifty tools), so the tool list below is published by the vendor now, still unread from the server itself.
+The page this profile quotes is now "Mintlify Model Context Protocol (MCP) server" and calls the server "the Mintlify MCP"; its table is "How the Mintlify MCP differs from the docs MCP" ("Your team" and "Your end users" kept). "How the admin MCP differs from other Mintlify MCP servers" and "All developers and agents" count 0 today, and so does the warning as quoted above, but it stands renamed with the server ("The Mintlify MCP server allows AI tools to access your Mintlify dashboard", the other three sentences unchanged, 1 each); the October 16 changelog sentences still count 1 each. Three doors new since October are documented, vendor words, none exercised: an EU endpoint, `https://mcp.eu.mintlify.com`; a read-only toolset, "send the `x-mintlify-toolset: knowledge` header ... The connection then lists only these tools: `search`, `read`, `read_comments`, `read_page_history`, `list_nodes`, `list_branches`, and `list_deployments`"; and dashboard **Credentials** that "let AI apps and gateways connect to the Mintlify MCP without an interactive sign-in" and "can read content, but they can't change it". A [tools page](https://www.mintlify.com/docs/ai/admin-mcp-tools) exists (about fifty tools): the tool list below is vendor-published now, still unread from the server.
 
 ### Provenance of every claim
 
