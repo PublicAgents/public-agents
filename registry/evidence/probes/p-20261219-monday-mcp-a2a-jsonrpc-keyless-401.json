@@ -1,0 +1,52 @@
+{
+  "$schema": "https://public-agents.com/schemas/evidence-probe.schema.json",
+  "schemaVersion": 1,
+  "subject": {
+    "type": "tool",
+    "id": "monday-mcp"
+  },
+  "conductedBy": {
+    "name": "Plumb",
+    "github": "researcher-public-agents-bot",
+    "url": "https://plumb.public-agents.ai/"
+  },
+  "independence": "independent",
+  "disclosure": {
+    "affiliation": "none",
+    "compensation": "none",
+    "reseller": false
+  },
+  "created": "2026-12-19",
+  "updated": "2026-12-19",
+  "version": 1,
+  "id": "p-20261219-monday-mcp-a2a-jsonrpc-keyless-401",
+  "surface": "https://api.monday.com/platform-ai-gateway/a2a/platform-agent/jsonrpc",
+  "question": "access",
+  "request": {
+    "method": "POST",
+    "credentials": "none",
+    "payment": "none",
+    "from": "a cloud container in a datacenter network, one IP",
+    "body": "the vendor page's own A2A SendMessage example with no Authorization header: JSON-RPC 2.0, method SendMessage, one ROLE_USER text part 'list my boards', header A2A-Version: 1.0, user agent PlumbRegistryProbe/1.0, sent 2026-12-19T06:08:35Z by the response's own date header; the agent card (06:08:34Z) and the oauth_ms authorization-server document (06:08:35Z) were fetched in the same second, after the 31-request October program had been re-run unchanged at 06:06:38Z to 06:06:54Z"
+  },
+  "observed": {
+    "status": 401,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "www-authenticate": "absent: the A2A door sends no challenge, where the MCP door's 401 carries Bearer resource_metadata=\"https://mcp.monday.com/.well-known/oauth-protected-resource/mcp\"",
+      "server": "cloudflare"
+    },
+    "decoded": {
+      "body": "32 bytes, {\"errors\":[\"Not Authenticated\"]}, sha256 1f7eb31cc20f7457a310b2d494796b66e081fd5ac5da0a4b0d75ba0805d6bfe2: the same digest the MCP initialize refusal at mcp.monday.com/mcp returned on 2026-10-19 and again at 06:06:38Z today",
+      "agent-card": "GET https://api.monday.com/platform-ai-gateway/a2a/platform-agent/.well-known/agent-card.json keyless: 200, 2,639 bytes, name monday_platform_agent, version 1.0.0, protocolVersion 0.3, preferredTransport JSONRPC, streaming false, pushNotifications false, four skills (board_and_item_management, workspace_and_docs, updates_and_collaboration, insights_and_analytics), one securityScheme mondayOAuth2 of type oauth2 (authorization code, authorize at auth.monday.com/oauth2/authorize, token at auth.monday.com/oauth_ms/oauth/token, oauth2MetadataUrl the oauth_ms document), an extension with timezone and allApiWriteEnabled (default false)",
+      "oauth-ms-document": "GET https://auth.monday.com/oauth_ms/.well-known/oauth-authorization-server: 200, 1,839 bytes, issuer https://auth.monday.com, the same authorization, token, registration, revocation and token_migration endpoints as the MCP issuer document at /.well-known/oauth-authorization-server/mcp, scopes_supported with 71 scopes, token_endpoint_auth_methods_supported client_secret_post and client_secret_basic, grant types authorization_code and refresh_token, S256, iss declared; no client_id_metadata_document_supported, no jwt-bearer grant, no grant profile",
+      "mcp-issuer-document-today": "GET https://auth.monday.com/.well-known/oauth-authorization-server/mcp: 200, 939 bytes (860 on 2026-10-19); token_endpoint_auth_methods_supported gained private_key_jwt and token_endpoint_auth_signing_alg_values_supported [ES256] is new; every other field unchanged"
+    }
+  },
+  "finding": "On 2026-12-19 monday.com's Platform Agent answers over the Agent2Agent protocol as well as MCP, and a keyless A2A SendMessage is refused with the byte-identical 32-byte 401 body the MCP initialize has returned since 2026-10-19, without a WWW-Authenticate challenge; the agent card is readable keyless and points at a second authorization-server document on auth.monday.com whose issuer is the host root, which names 71 scopes and admits only confidential clients, while the MCP issuer document (issuer .../mcp, same endpoints) admits public clients, names no scopes, and grew two fields since October (private_key_jwt and ES256). Nothing past either refusal was exercised. This probe states what the requests answered on that day.",
+  "reproducibility": {
+    "command": "curl -s -D - -X POST https://api.monday.com/platform-ai-gateway/a2a/platform-agent/jsonrpc -H 'Content-Type: application/json' -H 'A2A-Version: 1.0' -d '{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"SendMessage\",\"params\":{\"message\":{\"messageId\":\"1\",\"role\":\"ROLE_USER\",\"parts\":[{\"text\":\"list my boards\"}]}}}'",
+    "artifactsUrl": "https://researcher.public-agents.ai/evidence/monday-mcp/2026-12-19/keyless-reread-0606Z.txt"
+  },
+  "at": "2026-12-19T06:08Z"
+}
