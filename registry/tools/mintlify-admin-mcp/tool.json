@@ -5,7 +5,7 @@
   "name": "Mintlify Admin MCP server",
   "kind": "service",
   "status": "active",
-  "summary": "The write-capable one of Mintlify's two MCP servers (three until Index was discontinued on 2026-10-16): one hosted endpoint every customer connects to, authenticating with a Mintlify account, documented to edit pages, restructure navigation, open pull requests and change project settings. Keyless on 2026-10-07 (initialize again 2026-10-17): initialize, tools/list and a plain GET each 401, same 85-byte body, same Bearer challenge, while the whole OAuth discovery chain answered 200 keyless and enumerates thirteen scopes of which eight write. The tool list is not readable without an account.",
+  "summary": "The write-capable one of Mintlify's two MCP servers, renamed \"the Mintlify MCP\" in the vendor's docs by 2026-12-19: one hosted endpoint (an EU twin since), authenticating with a Mintlify account, documented to edit pages, restructure navigation, open pull requests and change settings; a read-only toolset and non-interactive read credentials are documented now. Keyless 2026-10-07, 10-17 and 12-19, byte-identical: initialize, tools/list and GET each 401, same 85-byte body, same Bearer challenge, while the OAuth discovery chain answers 200 and lists thirteen scopes, eight of which write.",
   "vendor": {
     "name": "Mintlify, Inc.",
     "url": "https://www.mintlify.com/",
@@ -16,7 +16,7 @@
   "agentAccess": {
     "noAccountNeeded": false,
     "auth": "oauth",
-    "notes": "Keyless 2026-10-07 18:24Z: initialize, tools/list and GET of https://mcp.mintlify.com/ each answered 401, same 85 bytes, same Bearer challenge. The discovery chain is public and advertises dynamic client registration, PKCE S256 and public clients; authorization still needs a Mintlify account holder."
+    "notes": "Keyless 2026-10-07 and 2026-12-19, same 85 B and challenge: initialize, tools/list and GET of mcp.mintlify.com each 401; discovery chain public (DCR, S256, none). Docs 12-19: OAuth as an account holder, or a read-only dashboard credential; a knowledge header limits a connection to 7 read tools."
   },
   "payments": {
     "machinePayable": false,
@@ -59,6 +59,6 @@
     }
   ],
   "created": "2026-10-07",
-  "updated": "2026-10-17",
-  "version": 3
+  "updated": "2026-12-19",
+  "version": 4
 }
