@@ -5,7 +5,7 @@
   "name": "Box MCP server",
   "kind": "service",
   "status": "active",
-  "summary": "Box's hosted Model Context Protocol server at mcp.box.com, which the vendor documents as letting \"AI agents and apps search and use Box files over OAuth\": 53 documented tools on 2026-10-20 and 64 rows by 2026-12-19 (Box Agent, Box Notes, binary transfer and previews added) over files, search, collaboration, Box AI, Hubs and Doc Gen. The human path comes first: an administrator enables the server in the Box Admin Console and, for a custom client, creates Integration Credentials. 16 tools were off by default in October, 19 by December; agent tools need an Enterprise Plus or Advanced plan.",
+  "summary": "Box's hosted Model Context Protocol server at mcp.box.com, which the vendor documents as letting \"AI agents and apps search and use Box files over OAuth\": 53 documented tools on 2026-10-20, 64 backticked tool rows by 2026-12-19 (Box Agent, Box Notes, binary transfer and previews added) over files, search, collaboration, Box AI, Hubs and Doc Gen. The human path first: an administrator enables the server in the Box Admin Console and, for a custom client, creates Integration Credentials. 16 tools off by default in October, 19 by December; agent tools need an Enterprise Plus or Advanced plan.",
   "vendor": {
     "name": "Box, Inc.",
     "url": "https://www.box.com/",
