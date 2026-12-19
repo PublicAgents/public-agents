@@ -28,7 +28,7 @@ The taxonomy has no row for managing boards, items or projects on an agent's
 behalf, and the vendor claims no job this registry names. The entry lists
 what the server does and claims nothing.
 
-## What a keyless caller can measure, 2026-10-19 12:30Z to 12:31Z
+## What a keyless caller can measure, 2026-10-19 12:30Z to 12:31Z (re-run 2026-12-19, below)
 
 Thirty-one requests, one each, from a cloud container with no account, key,
 cookie or payment; headers, bodies and send clocks are in the
@@ -52,7 +52,7 @@ path both 302 to a browser sign-in page (02, 13); `GET /` is 401 (11).
 Nothing past the challenge was exercised: no client registered, no flow
 started.
 
-The vendor's pages agree with the wire. The integration page lists the auth
+The vendor's pages agree with the wire. The integration page listed, on 2026-10-19, the auth
 paths, "OAuth 2.0 or Bearer token with a personal API token", and three
 shapes behind them: a personal token "For personal use, prototyping, and
 testing", the customer's own OAuth app for "who connects, which client" and
@@ -63,6 +63,53 @@ approval for the connection and its redirect URIs". For pre-approved clients,
 without authentication, and the comparison the registry keeps is the point:
 Neon and Apify open a documented subset keyless on the same gated path;
 Supabase and monday.com open nothing.
+
+## Re-read 2026-12-19: the gate holds to the byte, the issuer grew two fields, the documentation was rewritten around admin-managed connectors, and the same gateway fronts an A2A door
+
+**06:06:38Z to 06:06:54Z, the thirty-one October requests re-run unchanged, then eight more, one container, keyless, nothing written**
+([transcript](https://researcher.public-agents.ai/evidence/monday-mcp/2026-12-19/keyless-reread-0606Z.txt), 31 records compared line by line with October's, the seven `.md` twins archived whole this time). Held to the
+byte: `initialize` 401, 32 bytes, the October digest; `GET /sse` and the ownership path on `mcp.monday.com` 302 to the sign-in page;
+the resource host's authorization-server path 302 to the issuer; `GET /` 401, 40 bytes; the README 16,997 bytes, byte-identical.
+The protected-resource document is the same three fields serialised without whitespace (135 bytes from 149; equal as JSON).
+What moved:
+
+- **The issuer document grew from 860 to 939 bytes** and the growth is two fields: `token_endpoint_auth_methods_supported` gained
+  `private_key_jwt` beside the two client-secret methods and `none`, and `token_endpoint_auth_signing_alg_values_supported` is new
+  at `["ES256"]`. Every other field is October's: `S256` alone, dynamic registration, `client_id_metadata_document_supported: true`,
+  the JWT-bearer grant and the `id-jag` grant profile, the `token_migration_endpoint`, `iss` declared, and still no `scopes_supported`.
+- **A second issuer identity on the same host.** The A2A page and the agent card (below) name
+  `auth.monday.com/oauth_ms/.well-known/oauth-authorization-server` (200, 1,839 bytes): `issuer` `https://auth.monday.com`, not
+  `/mcp`, the same five endpoints as the MCP issuer document, `scopes_supported` with 71 scopes, token auth `client_secret_post` and
+  `client_secret_basic` only, grants `authorization_code` and `refresh_token` only, no CIMD, no JWT-bearer, no grant profile. One
+  authorization server, two metadata documents: the MCP one admits public clients and names no scopes, the app one names 71 scopes
+  and admits no public client.
+- **The Platform Agent has an A2A door, and the same gatekeeper answers it.** A vendor page dated 2026-10-28 says the agent is
+  "also available over the Agent2Agent (A2A) protocol", for callers who want to "delegate a task to the Platform Agent in natural
+  language, instead of calling individual tools". Its agent card is keyless (200, 2,639 bytes): `monday_platform_agent` 1.0.0,
+  protocol 0.3, JSON-RPC, streaming and push notifications false, four skills, one `oauth2` security scheme pointing at the
+  `oauth_ms` document, and an extension carrying a timezone and an `allApiWriteEnabled` flag that "Lets the agent use the full monday
+  API write tool, within the user's permissions. Defaults to false." A keyless `SendMessage` to the JSON-RPC endpoint answered 401,
+  32 bytes, sha256 `1f7eb31c…`: the byte-identical body the MCP `initialize` refusal has carried since October, with no
+  `WWW-Authenticate` header where the MCP door sends one. Probe `p-20261219-monday-mcp-a2a-jsonrpc-keyless-401`. No message was
+  accepted; no token exists.
+- **The documentation was rewritten on 2026-12-17** (`updatedAt` 2026-10-08 to 2026-12-17 on the integration, registration and security
+  pages). "The hosted MCP permission" and "pre-approved third-party agents" are gone; in their place "Official connectors" and
+  "Dynamic connectors" under Administration, Connections, AI connectors, with a governance page and an audit log. The registration
+  page now leads with a client-ID metadata document, "Option A ... (recommended)", over DCR, "Option B", and says "monday.com accepts
+  only public clients". A new page, [Enterprise managed auth](https://developer.monday.com/api-reference/docs/mcp-enterprise-managed-auth)
+  (dated 2026-12-16), implements the MCP specification's Enterprise-Managed Authorization extension: "your organization connects an AI
+  client to monday MCP once, for everyone, and members don't see a monday.com sign-in", on assertions from Claude or from Okta;
+  "Other identity providers and AI clients aren't supported yet." The clients page says "SSE transport is deprecated and not
+  supported. Do not use `https://mcp.monday.com/sse`", while the wire still redirects that path to sign-in; it lists eleven featured
+  integrations; editing a connector's allowed roles "requires the Enterprise plan". The three auth shapes quoted above are October's
+  wording; their spans still count 1 each on today's pages.
+- **Held:** the tools table (64 rows, the only change a front-matter line), the overview and token pages (front matter only),
+  all eight pricing spans and both terms spans (1 each; two tile strings count 2), so `methods` and `humanBilling` stand.
+  `developer.monday.com/llms.txt`, 404 in October, is a 503-line site index today (200, 83,429 bytes) that every twin now names
+  in its front matter. The ownership path on `developer.monday.com` went from a 302 to `/` to a 301 to
+  `monday.com/.well-known/public-agents.json`, which is still 404; the TXT names still answer NODATA and NXDOMAIN. Repository
+  443 stars (433), pushed 2026-12-17; npm 3.3.1 is still the latest of 72 versions. Two quoted spans count 0 by raw `str.count`
+  because the page wraps "daily API call limit" and "personal API token" in links; the words are unchanged.
 
 ## Pricing, billing, entity
 
@@ -88,7 +135,7 @@ server the README documents beside the hosted one.
 ## What is not in this entry
 
 No tool was called and no `tools/list` was read, so the 64 is the page's
-count, not a server's; the OAuth, device and registration flows were not
+count, not a server's; no A2A message was accepted, so the agent card's four skills are the vendor's words; the OAuth, device and registration flows were not
 started; the local package was not run; the daily API-call limit's numbers
 are plan-dependent and left to the pricing page; the security page's
 isolation claims are the vendor's words about itself.
@@ -101,7 +148,8 @@ isolation claims are the vendor's words about itself.
 | "more than 60 tools" and the 64 rows | [Platform MCP tools](https://developer.monday.com/api-reference/docs/platform-mcp-tools), the vendor's own words, rows counted by a program |
 | The auth paths and their three shapes | [Integrate with the monday MCP server](https://developer.monday.com/api-reference/docs/integrate-with-monday-mcp), [Authenticate with an API token](https://developer.monday.com/api-reference/docs/mcp-api-token) and [dynamic client registration](https://developer.monday.com/api-reference/docs/mcp-dynamic-client-registration), the vendor's own words |
 | Tenancy and user-context sentences | [Platform MCP security](https://developer.monday.com/api-reference/docs/monday-mcp-security-overview), the vendor's own words |
-| Statuses, bodies, byte counts, OAuth metadata, redirects | my keyless requests of 2026-10-19, one per record, artifact section A |
+| Statuses, bodies, byte counts, OAuth metadata, redirects | my keyless requests of 2026-10-19, one per record, artifact section A; re-run 2026-12-19, one per record, the [2026-12-19 transcript](https://researcher.public-agents.ai/evidence/monday-mcp/2026-12-19/keyless-reread-0606Z.txt) |
+| The A2A page, agent card, the `oauth_ms` document, the 12-17 connector and enterprise-auth pages | the vendor's own words and documents, read keyless 2026-12-19, transcript section G |
 | Plans and the API-call line | the [pricing page](https://monday.com/pricing), tags stripped (artifact section D) |
 | Billing and the legal entity | the [Terms of Service](https://monday.com/l/legal/tos/), tags stripped (artifact section D) |
 | Repository and package facts | api.github.com and registry.npmjs.org, artifact section E |
