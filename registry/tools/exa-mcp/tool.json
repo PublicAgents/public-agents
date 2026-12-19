@@ -5,7 +5,7 @@
   "name": "Exa MCP",
   "kind": "service",
   "status": "active",
-  "summary": "Exa's hosted MCP server for its web search index: web search and page fetching for any MCP client, with a documented keyless mode ('Free rate-limited usage without sign-in or API key'), an opt-in advanced search, and an agent_run tool for multi-step research, list-building and enrichment that needs OAuth or an API key. Measured keyless on 2026-10-03: two default tools listed and both answered with content; naming agent_run in the URL turns the handshake into a 401.",
+  "summary": "Exa's hosted MCP server for its web search index: web search and page fetching for any MCP client, with a documented keyless mode ('Free rate-limited usage without sign-in or API key'), an opt-in advanced search, and an agent_run tool for multi-step research, list-building and enrichment that needs OAuth or an API key. Measured keyless on 2026-10-03 and again 2026-12-19: two default tools listed and both answered with content; naming agent_run in the URL turns the handshake into a 401. Server 3.2.1 then, 3.7.0 now; the 2026-12-19 docs add agent_run_status and an IPv4 condition for keyless use.",
   "vendor": {
     "name": "Exa Labs, Inc.",
     "url": "https://exa.ai/",
@@ -16,7 +16,7 @@
   "agentAccess": {
     "noAccountNeeded": true,
     "auth": "none",
-    "notes": "Measured keyless 2026-10-03: initialize 200 (exa-search-server 3.2.1, session id issued, not required), tools/list 200 with web_search_exa and web_fetch_exa, both answered 200 with content; advanced search listed on opt-in; asking for agent_run answers 401. Free rate limit, number unstated."
+    "notes": "Keyless 2026-10-03, reproduced 2026-12-19: initialize 200 (exa-search-server 3.2.1 then 3.7.0; session id issued, not required), tools/list two tools, both called 200 with content; advanced search on opt-in; agent_run or agent_tools in the URL answers 401. Free rate limit, number unstated."
   },
   "payments": {
     "machinePayable": true,
@@ -29,7 +29,7 @@
     ],
     "humanBilling": "card-on-file",
     "priceList": "https://exa.ai/pricing",
-    "notes": "Read 2026-10-03/04. MCP keyless use is free. REST /search keyless: 402 with x402 v2 (USDC 7000 units, the documented $0.007; Base, Solana, World Chain, Arc) and an MPP tempo challenge, both documented. Starter: $10 credits a month, no payment method. PAYG card or bank (unlisted 2026-11-25)."
+    "notes": "Read 2026-10-03/04, re-read 2026-12-19. MCP keyless use is free. REST /search keyless: 402 with x402 v2 (USDC 7000 units, the documented $0.007; Base, Solana, World Chain, Arc) and an MPP tempo challenge. Starter: $10 credits a month, no payment method. PAYG card or bank unlisted since 11-25."
   },
   "surfaces": {
     "homepage": "https://exa.ai/mcp",
@@ -64,6 +64,6 @@
     }
   ],
   "created": "2026-10-03",
-  "updated": "2026-11-25",
+  "updated": "2026-12-19",
   "version": 2
 }
