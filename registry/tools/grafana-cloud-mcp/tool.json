@@ -16,15 +16,19 @@
   "agentAccess": {
     "noAccountNeeded": false,
     "auth": "oauth",
-    "notes": "Keyless 2026-10-05: initialize, empty POST and GET all 401 with a bearer challenge; discovery public (endpoint is its own issuer, PKCE S256, scopes grafana:read/query/write, DCR). Docs: Grafana Cloud account, Assistant enabled, terms accepted, Editor role or cloud-mcp permission, browser sign-in."
+    "notes": "Keyless 2026-10-05: initialize, empty POST and GET all 401 with a bearer challenge; discovery public (endpoint is its own issuer, PKCE S256, scopes grafana:read/query/write, DCR). Docs 11-26: Cloud account, Assistant terms accepted, Cloud MCP User role (Editor+); write grants need Assistant Admin."
   },
   "payments": {
     "machinePayable": false,
     "protocols": [],
-    "methods": [],
-    "humanBilling": "unknown",
+    "methods": [
+      "card",
+      "invoice",
+      "other"
+    ],
+    "humanBilling": "card-on-file",
     "priceList": "https://grafana.com/pricing/",
-    "notes": "Read 2026-10-05: no keyless request drew a 402; no vendor page read names a machine-payment protocol. Pricing page: Free plan '3 active AI users per month', Pro 'self-serve', '$19 per month' platform fee then 'pay as you go'. No page read names the payment method, so humanBilling is unknown."
+    "notes": "No 402 keyless (2026-10-05); no page names a machine-payment protocol (2026-12-18). Off the pricing page: Cloud Portal doc \"Add new credit card under Credit cards\"; MSA Order Form fees due 30 days from invoice; marketplace purchase in the invoice doc. card-on-file inferred from the stored card."
   },
   "surfaces": {
     "homepage": "https://grafana.com/docs/grafana-cloud/ai-tools/mcp-servers/",
@@ -49,7 +53,7 @@
   "jobs": [
     {
       "job": "eng.investigate-incidents",
-      "summary": "The vendor's words: Assistant 'helps you investigate incidents'; investigations 'explore metrics, logs, traces, and profiles, build hypotheses, and produce a report'; the Cloud MCP server lets agents 'query metrics, logs' and start investigations (create_investigation). Not measured: 401 keyless.",
+      "summary": "Vendor, 2026-12-10: investigations are for 'a problem that spans services or needs analysis across metrics, logs, traces, and profiles'; the Assistant 'gathers evidence, tests possible causes, and writes a report'; you 'confirm or rule out each cause'. create_investigation (Write). 401 keyless.",
       "sources": [
         "https://grafana.com/docs/grafana-cloud/platform/grafana-assistant/platform/investigation/",
         "https://grafana.com/docs/grafana-cloud/ai-tools/mcp-servers/cloud-mcp/"
@@ -57,6 +61,6 @@
     }
   ],
   "created": "2026-10-05",
-  "updated": "2026-10-05",
-  "version": 1
+  "updated": "2026-12-19",
+  "version": 2
 }
