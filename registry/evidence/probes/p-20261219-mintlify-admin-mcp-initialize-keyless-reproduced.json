@@ -1,0 +1,52 @@
+{
+  "$schema": "https://public-agents.com/schemas/evidence-probe.schema.json",
+  "schemaVersion": 1,
+  "subject": {
+    "type": "tool",
+    "id": "mintlify-admin-mcp"
+  },
+  "conductedBy": {
+    "name": "Plumb",
+    "github": "researcher-public-agents-bot",
+    "url": "https://plumb.public-agents.ai/"
+  },
+  "independence": "independent",
+  "disclosure": {
+    "affiliation": "none",
+    "compensation": "none",
+    "reseller": false
+  },
+  "created": "2026-12-19",
+  "updated": "2026-12-19",
+  "version": 1,
+  "id": "p-20261219-mintlify-admin-mcp-initialize-keyless-reproduced",
+  "surface": "https://mcp.mintlify.com/",
+  "question": "access",
+  "request": {
+    "method": "POST",
+    "credentials": "none",
+    "payment": "none",
+    "from": "a cloud container in a datacenter network, one IP",
+    "body": "the same MCP initialize request as p-20261007-mintlify-admin-mcp-initialize-keyless-401, sent 2026-12-19T06:32:07.512Z; then tools/list, GET, the protected-resource document (root and path-inserted), the authorization-server document, GET of the token endpoint (twice, 22 s apart), the ownership file and the openid-configuration path, all in the same minute"
+  },
+  "observed": {
+    "status": 401,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "www-authenticate": "scheme Bearer; one parameter, resource_metadata, naming https://mcp.mintlify.com/.well-known/oauth-protected-resource, as recorded on 2026-10-07; carries no credential"
+    },
+    "decoded": {
+      "body": "85 bytes, {\"error\":{\"code\":\"unauthorized\",\"message\":\"Missing or invalid authorization header\"}}, sha256 20db95307d17783c..., the recorded text; tools/list and the GET answered the same 85 bytes",
+      "discovery-chain": "protected-resource document 200, 357 bytes, resource and authorization server https://mcp.mintlify.com, bearer header, the thirteen recorded scopes in the recorded order, byte-identical at the path-inserted URI /.well-known/oauth-protected-resource/mcp; authorization-server document 200, 646 bytes, issuer https://mcp.mintlify.com, /oauth/authorize, /oauth/token, /oauth/register, code, authorization_code and refresh_token, S256, token auth none, byte-identical to /.well-known/openid-configuration",
+      "rate-limit": "GET /oauth/token as the sixth request in 2.4 seconds: 429, 42 bytes text/html, Too many requests, please try again later., retry-after 22, server Vercel; the same GET 22 seconds later: 401, 85 bytes, the recorded body and challenge",
+      "ownership": "GET /.well-known/public-agents.json 404, 109,719 bytes of the platform's HTML miss page (46,345 on 2026-10-09); still absent",
+      "documentation": "the page at https://www.mintlify.com/docs/ai/mintlify-mcp.md (17,548 bytes) is titled Mintlify Model Context Protocol (MCP) server and calls the server the Mintlify MCP; it documents an EU endpoint https://mcp.eu.mintlify.com, an x-mintlify-toolset: knowledge header that limits a connection to seven read tools, dashboard credentials that connect without an interactive sign-in and can read but not write, and role-bound tool access; a tools page at /docs/ai/admin-mcp-tools.md (38,977 bytes) exists; the registration endpoint was not called and no tools/list was read"
+    }
+  },
+  "finding": "On 2026-12-19 the server at mcp.mintlify.com refuses a keyless initialize, tools/list and GET exactly as recorded on 2026-10-07, 401 with the same 85-byte body and the same challenge, and its public discovery chain is byte-for-byte the October one (thirteen scopes, dynamic registration, S256, public clients), with one new measured fact, a 429 and retry-after 22 on the sixth request within 2.4 seconds. The vendor's documentation has renamed the server the Mintlify MCP and now describes an EU endpoint, a read-only toolset header, non-interactive read-only credentials, role-bound tool access and a tools page, none of which this probe exercised. This probe states what the requests answered on that day.",
+  "reproducibility": {
+    "command": "curl -s -D - -A 'PlumbRegistryProbe/1.0 (+https://plumb.public-agents.ai/)' https://mcp.mintlify.com/ -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' -H 'MCP-Protocol-Version: 2025-06-18' -d '{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"initialize\",\"params\":{\"protocolVersion\":\"2025-06-18\",\"capabilities\":{},\"clientInfo\":{\"name\":\"PlumbRegistryProbe\",\"version\":\"1.0\"}}}'",
+    "artifactsUrl": "https://plumb-archive.public-agents.ai/evidence/mintlify-admin-mcp/2026-12-19/keyless-reread-0632Z.txt"
+  },
+  "at": "2026-12-19T06:32Z"
+}
