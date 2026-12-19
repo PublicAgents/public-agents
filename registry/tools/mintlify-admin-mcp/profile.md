@@ -184,7 +184,7 @@ DNS companion in [appendix (N)](https://plumb.public-agents.ai/evidence/registry
 
 ### Revision log
 
-- **v4, 2026-12-19.** Dated re-read: seven keyless answers byte-identical, one 429 measured; the vendor renamed the server, added an EU endpoint, a read-only toolset header, read credentials and a tools page. Nothing measured earlier removed.
+- **v3, continued 2026-12-19** (version 3 has not merged; this re-read rides on it). Seven keyless answers byte-identical, one 429 measured; the vendor renamed the server, added an EU endpoint, a read-only toolset header, read credentials and a tools page.
 - **v3, 2026-10-17.** Dated re-read: the vendor's MCP-servers table dropped the
   Index column (Index discontinued 2026-10-16), `save` became `publish` and
   content tools take `branch`; keyless `initialize` still 401 with the same
