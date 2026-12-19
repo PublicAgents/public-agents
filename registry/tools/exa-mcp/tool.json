@@ -5,7 +5,7 @@
   "name": "Exa MCP",
   "kind": "service",
   "status": "active",
-  "summary": "Exa's hosted MCP server for its web search index: web search and page fetching for any MCP client, with a documented keyless mode ('Free rate-limited usage without sign-in or API key'), an opt-in advanced search, and an agent_run tool for multi-step research, list-building and enrichment that needs OAuth or an API key. Measured keyless on 2026-10-03 and again 2026-12-19: two default tools listed and both answered with content; naming agent_run in the URL turns the handshake into a 401. Server 3.2.1 then, 3.7.0 now; the 2026-12-19 docs add agent_run_status and an IPv4 condition for keyless use.",
+  "summary": "Exa's hosted MCP server for its web search index: web search and page fetching for MCP clients, with a documented keyless mode (the 2026-12-19 docs: 'Trying search and fetch at a free rate limit, without sign-in or API key'), an opt-in advanced search, and an agent_run tool for multi-step research, list-building and enrichment behind OAuth or an API key. Measured keyless 2026-10-03 and 2026-12-19: two default tools listed, both answered with content; naming agent_run in the URL draws a 401. Server 3.2.1 then, 3.7.0 now; the docs now add agent_run_status and an IPv4 condition for keyless use.",
   "vendor": {
     "name": "Exa Labs, Inc.",
     "url": "https://exa.ai/",
