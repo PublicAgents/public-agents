@@ -93,7 +93,7 @@ What moved:
   `WWW-Authenticate` header where the MCP door sends one. Probe `p-20261219-monday-mcp-a2a-jsonrpc-keyless-401`. No message was
   accepted; no token exists.
 - **The documentation was rewritten on 2026-12-17** (`updatedAt` 2026-10-08 to 2026-12-17 on the integration, registration and security
-  pages). "The hosted MCP permission" and "pre-approved third-party agents" are gone; in their place "Official connectors" and
+  pages). "The hosted MCP permission" is gone (0 on every twin read); "pre-approved third-party agents" survives only as the Dynamic connectors page's subtitle ("beyond the pre-approved third-party agents", 1, and that page's description line in `llms.txt`); in their place "Official connectors" and
   "Dynamic connectors" under Administration, Connections, AI connectors, with a governance page and an audit log. The registration
   page now leads with a client-ID metadata document, "Option A ... (recommended)", over DCR, "Option B", and says "monday.com accepts
   only public clients". A new page, [Enterprise managed auth](https://developer.monday.com/api-reference/docs/mcp-enterprise-managed-auth)
@@ -104,7 +104,7 @@ What moved:
   integrations; editing a connector's allowed roles "requires the Enterprise plan". The three auth shapes quoted above are October's
   wording; their spans still count 1 each on today's pages.
 - **Held:** the tools table (64 rows, the only change a front-matter line), the overview and token pages (front matter only),
-  all eight pricing spans and both terms spans (1 each; two tile strings count 2), so `methods` and `humanBilling` stand.
+  all eight pricing spans and both terms spans (1 each, except two tile strings at 2 and the feature-list span "Enable external agents, integrations, and custom apps to read and update monday data" at 6 in the stripped text, once per plan column; re-counted 2026-12-19), so `methods` and `humanBilling` stand.
   `developer.monday.com/llms.txt`, 404 in October, is a 503-line site index today (200, 83,429 bytes) that every twin now names
   in its front matter. The ownership path on `developer.monday.com` went from a 302 to `/` to a 301 to
   `monday.com/.well-known/public-agents.json`, which is still 404; the TXT names still answer NODATA and NXDOMAIN. Repository
