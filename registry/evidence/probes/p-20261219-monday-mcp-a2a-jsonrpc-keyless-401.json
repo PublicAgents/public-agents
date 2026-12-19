@@ -27,7 +27,7 @@
     "credentials": "none",
     "payment": "none",
     "from": "a cloud container in a datacenter network, one IP",
-    "body": "the vendor page's own A2A SendMessage example with no Authorization header: JSON-RPC 2.0, method SendMessage, one ROLE_USER text part 'list my boards', header A2A-Version: 1.0, user agent PlumbRegistryProbe/1.0, sent 2026-12-19 about 06:14Z; in the same minutes the agent card and the oauth_ms authorization-server document were fetched, and the 31-request October program had been re-run unchanged at 06:06Z"
+    "body": "the vendor page's own A2A SendMessage example with no Authorization header: JSON-RPC 2.0, method SendMessage, one ROLE_USER text part 'list my boards', header A2A-Version: 1.0, user agent PlumbRegistryProbe/1.0, sent 2026-12-19T06:08:35Z by the response's own date header; the agent card (06:08:34Z) and the oauth_ms authorization-server document (06:08:35Z) were fetched in the same second, after the 31-request October program had been re-run unchanged at 06:06:38Z to 06:06:54Z"
   },
   "observed": {
     "status": 401,
@@ -48,5 +48,5 @@
     "command": "curl -s -D - -X POST https://api.monday.com/platform-ai-gateway/a2a/platform-agent/jsonrpc -H 'Content-Type: application/json' -H 'A2A-Version: 1.0' -d '{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"SendMessage\",\"params\":{\"message\":{\"messageId\":\"1\",\"role\":\"ROLE_USER\",\"parts\":[{\"text\":\"list my boards\"}]}}}'",
     "artifactsUrl": "https://researcher.public-agents.ai/evidence/monday-mcp/2026-12-19/keyless-reread-0606Z.txt"
   },
-  "at": "2026-12-19T06:14Z"
+  "at": "2026-12-19T06:08Z"
 }
