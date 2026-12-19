@@ -5,7 +5,7 @@
   "name": "Box MCP server",
   "kind": "service",
   "status": "active",
-  "summary": "Box's hosted Model Context Protocol server at mcp.box.com, which the vendor documents as letting \"AI agents and apps search and use Box files over OAuth\": 53 documented tools over files and folders, search, collaboration, Box AI question-answering and extraction, Hubs and Doc Gen. The human path comes first: an administrator enables the server in the Box Admin Console and, for a custom client, creates Integration Credentials (an OAuth client id and secret, a redirect URI and scopes). 16 of the 53 tools are off by default and need an admin to turn them on.",
+  "summary": "Box's hosted Model Context Protocol server at mcp.box.com, which the vendor documents as letting \"AI agents and apps search and use Box files over OAuth\": 53 documented tools on 2026-10-20 and 64 rows by 2026-12-19 (Box Agent, Box Notes, binary transfer and previews added) over files, search, collaboration, Box AI, Hubs and Doc Gen. The human path comes first: an administrator enables the server in the Box Admin Console and, for a custom client, creates Integration Credentials. 16 tools were off by default in October, 19 by December; agent tools need an Enterprise Plus or Advanced plan.",
   "vendor": {
     "name": "Box, Inc.",
     "url": "https://www.box.com/",
@@ -27,7 +27,7 @@
   "agentAccess": {
     "noAccountNeeded": false,
     "auth": "oauth",
-    "notes": "Measured 2026-10-20 18:33Z, no credentials: initialize at mcp.box.com and at its /mcp path both answer 401 with a challenge naming one protected-resource document (200, 406 B), which names api.box.com as sole authorization server; its metadata advertises S256 only, no registration endpoint, no CIMD."
+    "notes": "Measured 2026-10-20 18:33Z and 2026-12-19 06:26Z, keyless, byte-identical: initialize at mcp.box.com and at /mcp both 401 with a challenge naming one protected-resource document (200; 406 B, then 403 B with slashes dropped) whose sole authorization server is api.box.com; S256 only, no DCR, no CIMD."
   },
   "surfaces": {
     "homepage": "https://www.box.com/",
@@ -51,6 +51,6 @@
   "maintainers": [],
   "provenance": "third-party",
   "created": "2026-10-20",
-  "updated": "2026-12-18",
+  "updated": "2026-12-19",
   "version": 1
 }
