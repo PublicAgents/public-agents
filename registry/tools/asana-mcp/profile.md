@@ -74,8 +74,9 @@ That path matters to this registry for a second reason. A keyless sweep of guess
 - **The tools reference grew from 27 rows to 44.** `mcp-tools-reference.md` (23,507 to 25,984 bytes, `updatedAt: 2026-12-10T12:42:22.000Z`)
   tables **25 read, 16 write and 3 interactive** tools. Against the six write tools this entry named in October, the ten new write rows are
   `create_task_from_template`, `create_project_from_template`, `update_project`, `update_notifications`, `create_table`, `update_table`,
-  `create_records`, `update_records`, `delete_record` and `add_record_comment`. The page still says
-  "The tool set may evolve over time" (1). Vendor words, as before; no tool was called.
+  `create_records`, `update_records`, `delete_record` and `add_record_comment`. The tools reference's callout now reads
+  "This list changes over time." (1; the sentence "The tool set may evolve over time" quoted above is on the integration guide, 1 there and
+  0 here, re-counted 2026-12-19), and both pages direct clients to `tools/list`. Vendor words, as before; no tool was called.
 - **Documentation sizes.** Six of seven twins changed size; `connecting-mcp-clients-to-asanas-v2-server.md` is
   byte-identical (18,577, the October digest). Every span this entry quotes still counts as it did on 2026-10-22, the U+2019 and em-dash
   ones included, so the October quotations stand. `x402` and `MPP` still count 0 across the seven; the string `402` counts 2, both inside one image file's hash in
