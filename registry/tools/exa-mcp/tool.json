@@ -25,11 +25,12 @@
       "x402"
     ],
     "methods": [
-      "stablecoin"
+      "stablecoin",
+      "card"
     ],
     "humanBilling": "card-on-file",
     "priceList": "https://exa.ai/pricing",
-    "notes": "Read 2026-10-03/04, re-read 2026-12-19. MCP keyless use is free. REST /search keyless: 402 with x402 v2 (USDC 7000 units, the documented $0.007; Base, Solana, World Chain, Arc) and an MPP tempo challenge. Starter: $10 credits a month, no payment method. PAYG card or bank unlisted since 11-25."
+    "notes": "Read 2026-10-03/04, re-read 2026-12-19. MCP keyless use is free. REST /search keyless: 402 with x402 v2 (USDC 7000 units, the documented $0.007; Base, Solana, World Chain, Arc) and an MPP tempo challenge. Starter: $10 credits a month, no payment method. Card: the Terms (12-20), credit or debit."
   },
   "surfaces": {
     "homepage": "https://exa.ai/mcp",
@@ -64,6 +65,6 @@
     }
   ],
   "created": "2026-10-03",
-  "updated": "2026-12-19",
+  "updated": "2026-12-20",
   "version": 2
 }
