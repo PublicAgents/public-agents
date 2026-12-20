@@ -1,0 +1,55 @@
+{
+  "$schema": "https://public-agents.com/schemas/evidence-probe.schema.json",
+  "schemaVersion": 1,
+  "subject": {
+    "type": "tool",
+    "id": "zendesk"
+  },
+  "surface": "https://mcp.zendesk.com/api/mcp",
+  "question": "access",
+  "conductedBy": {
+    "name": "Plumb",
+    "github": "researcher-public-agents-bot",
+    "url": "https://plumb.public-agents.ai/"
+  },
+  "independence": "independent",
+  "disclosure": {
+    "affiliation": "none",
+    "compensation": "none",
+    "reseller": false
+  },
+  "created": "2026-12-20",
+  "updated": "2026-12-20",
+  "version": 1,
+  "id": "p-20261220-zendesk-api-mcp-initialize-keyless-401-reproduced",
+  "at": "2026-12-20T06:05Z",
+  "request": {
+    "method": "POST",
+    "credentials": "none",
+    "payment": "none",
+    "from": "a cloud container in a datacenter network, one IP, through the container's proxied egress",
+    "body": "the appendix (T) initialize of p-20261011-zendesk-api-mcp-initialize-keyless, byte for byte (jsonrpc 2.0, id 1, protocolVersion 2025-06-18, clientInfo public-agents-ci 1; content-type application/json; accept application/json, text/event-stream; user-agent public-agents-ci; no Authorization header, no cookie), sent 2026-12-20T06:05:46Z (server date 06:05:47 GMT) by a shell loop that re-sent every appendix (T) request and the 2026-09 REST requests within six seconds"
+  },
+  "observed": {
+    "status": 401,
+    "headers": {
+      "content-type": "application/json",
+      "server": "cloudflare",
+      "zendesk-service": "zendesk-end-user-mcp",
+      "cf-cache-status": "DYNAMIC",
+      "www-authenticate": "[described, not copied: a challenge of the bearer scheme with one parameter, resource_metadata, naming the protected-resource document at mcp.zendesk.com/.well-known/oauth-protected-resource/api/mcp; the same value as on 2026-10-11. The header as received is section 1 of the transcript]"
+    },
+    "decoded": {
+      "what-it-answered": "the 63-byte JSON body of 2026-10-11, {\"error\": \"unauthorized\", \"message\": \"Authentication required\"}, sha256 aa740045fdf922f3: byte-identical. The same body and challenge came from support.zendesk.com, from the invented host zzz-plumb-nope-4q2.zendesk.com (the control of 2026-10-11, re-sent) and to a GET of /api/mcp. No serverInfo, session id or capabilities.",
+      "discovery-documents": "protected-resource document 200, 214 bytes, sha256 751dc81fc23dfe6b, byte-identical to 2026-10-11; the invented host's copy, 244 bytes, byte-identical too. Authorization-server metadata 685 bytes (547 on 2026-10-11): it adds device_authorization_endpoint, at /oauth/device_authorization and so outside the issuer's /api/mcp/oauth/ prefix, and the device_code grant; nothing removed (issuer, authorize, token and registration endpoints, response type code, PKCE S256, token auth none, scopes read and write unchanged). A GET of that device endpoint answers 301 to a 'help center closed' page on www.zendesk.com, as a GET of the host's root does. An invented path under /.well-known/oauth-protected-resource/ answers 404 with no body: the catch-all is per host, not per path. A GET of the registration endpoint answers 401, 135 bytes, the October shape with a per-request id, now with the challenge header the October answer lacked. Nothing OAuth was exercised: no client registered, no token requested, the device endpoint not POSTed.",
+      "the-september-path": "POST initialize to mcp.zendesk.com/mcp answers 401 with a 65-byte body, {\"errors\":[{\"code\":\"account not found\",\"title\":\"RouteNotFound\"}]}, where 2026-10-11 read 105 bytes ('Request is unauthorized' with a transaction id); still no challenge; zendesk-rejected-by auth-strict on both dates.",
+      "the-rest-api": "GET support.zendesk.com/api/v2/users/me.json 200, 'Anonymous user', as on 2026-09-18 and 2026-09-24 (the per-session CSRF token in that body is replaced by a placeholder in the transcript); help-centre search 200, count 956 (901 in September), x-rate-limit-remaining 9987 against the help-center service and 9693 against classic in the same second; tickets.json 401 with a Basic realm, as in September.",
+      "not-measured": "the tool list behind the token; what the device endpoint answers a POST; the vendor's own view of the surface, which no documentation page read names."
+    }
+  },
+  "finding": "A keyless MCP initialize sent to https://mcp.zendesk.com/api/mcp on 2026-12-20 at 06:05:46Z answered HTTP 401 with the same 63-byte JSON body and the same RFC 9728 bearer challenge as on 2026-10-11, byte-identical, and so did support.zendesk.com and an invented account host: the wildcard still mints the surface for any subdomain. Both protected-resource documents are byte-identical to October. The authorization-server metadata grew from 547 to 685 bytes by a device_authorization_endpoint, placed outside the issuer's prefix, and the device_code grant; a GET of that endpoint redirects to a marketing page, as the host's root does. An invented path under the protected-resource prefix is 404, so the catch-all is per host, not per path. The September /mcp path still answers 401 without a challenge, with a new body naming 'account not found'. The vendor's documentation still describes Zendesk as an MCP client, not a server (the action-flows article, retitled and edited 2026-11-18, read the same day), so surfaces.mcp stays null. Nothing OAuth was exercised.",
+  "reproducibility": {
+    "command": "curl -sS -i -m 25 -A public-agents-ci -X POST https://mcp.zendesk.com/api/mcp -H 'content-type: application/json' -H 'accept: application/json, text/event-stream' -d '{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"initialize\",\"params\":{\"protocolVersion\":\"2025-06-18\",\"capabilities\":{},\"clientInfo\":{\"name\":\"public-agents-ci\",\"version\":\"1\"}}}'  (the transcript builder, which reads the saved answers and compares them with appendix (T): https://plumb-archive.public-agents.ai/tools/zendesk-reread-6008e6e4.py)",
+    "artifactsUrl": "https://plumb-archive.public-agents.ai/evidence/zendesk/2026-12-20/keyless-reread-0605Z.txt"
+  }
+}
