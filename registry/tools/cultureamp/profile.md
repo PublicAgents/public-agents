@@ -22,7 +22,7 @@ No, and there is nothing to probe keyless. Unlike a hosted MCP with one public U
 
 ## Pricing (measured)
 
-`www.cultureamp.com/platform/plans-and-pricing` answered 200 on 2026-11-15 with no currency figure on it, routing instead to "Book a demo" and "Contact sales"; quote-based. The MCP page says "You must be an existing Culture Amp customer", so the connection is gated on an existing paid subscription and names no separate charge. Not machine-payable.
+`www.cultureamp.com/platform/plans-and-pricing` answered 200 on 2026-11-15 with no currency figure on it, routing instead to "Book a demo" and "Contact sales"; quote-based. The MCP page says "You must be an existing Culture Amp customer", so the connection is gated on an existing paid subscription and names no separate charge. Not machine-payable. How a customer pays is in the vendor's [General Terms](https://www.cultureamp.com/company/legal/terms) ("Version effective date: July 2026"; read 2026-12-20 at 12:16Z, 129,202 bytes): "The Customer must pay the Fees in accordance with the Service Order." and "Unless otherwise specified in the Service Order, Fees are invoiced in advance and payable within 30 days of the invoice date." The Terms name no card, debit, wire, ACH or PayPal. Hence `methods` `invoice` and `humanBilling` `invoice` (2026-12-20); a Service Order may say otherwise, and none is public.
 
 ## Jobs
 

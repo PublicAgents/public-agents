@@ -16,10 +16,12 @@
   "payments": {
     "machinePayable": false,
     "protocols": [],
-    "methods": [],
-    "humanBilling": "unknown",
+    "methods": [
+      "invoice"
+    ],
+    "humanBilling": "invoice",
     "priceList": "https://www.cultureamp.com/platform/plans-and-pricing",
-    "notes": "cultureamp.com/platform/plans-and-pricing (200, 2026-11-15) carries no currency figure and routes to Book a demo / Contact sales; quote-based. The MCP requires an existing Culture Amp subscription and names no separate charge. Not machine-payable."
+    "notes": "cultureamp.com/platform/plans-and-pricing (200, 2026-11-15): no currency figure; Book a demo / Contact sales; quote-based. MCP needs a subscription. Not machine-payable. General Terms (July 2026, read 2026-12-20): fees invoiced in advance, net 30, unless the Service Order says otherwise."
   },
   "agentAccess": {
     "noAccountNeeded": false,
@@ -43,6 +45,6 @@
   "provenance": "third-party",
   "jobs": [],
   "created": "2026-11-15",
-  "updated": "2026-12-10",
+  "updated": "2026-12-20",
   "version": 1
 }
