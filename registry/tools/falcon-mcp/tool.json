@@ -16,10 +16,12 @@
   "payments": {
     "machinePayable": false,
     "protocols": [],
-    "methods": [],
-    "humanBilling": "unknown",
+    "methods": [
+      "invoice"
+    ],
+    "humanBilling": "invoice",
     "priceList": null,
-    "notes": "2026-11-10: the pricing page's three self-serve bundles each list Identity Protection as a disabled item; identity security is an add-on beside Contact sales. No page read prices it or an API call; sales billing terms not read."
+    "notes": "2026-11-10: the pricing page's three self-serve bundles each list Identity Protection as a disabled item; identity security is an add-on beside Contact sales. No page read prices it or an API call. Terms and Conditions (read 2026-12-20): net 30 from invoice, to CrowdStrike or a reseller."
   },
   "agentAccess": {
     "noAccountNeeded": false,
@@ -60,6 +62,6 @@
     }
   ],
   "created": "2026-11-10",
-  "updated": "2026-11-10",
+  "updated": "2026-12-20",
   "version": 1
 }
