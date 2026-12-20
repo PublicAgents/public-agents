@@ -39,7 +39,7 @@ The developer documentation lives on `support.forethought.ai`, and on 2026-11-12
 
 ## Price
 
-The [pricing page](https://forethought.ai/pricing), read 2026-11-12, has three tiers, and each one reads "Get a Quote". Team includes "Ready-to-use ticket triage models". Professional adds "Custom handoff models". Enterprise adds "Solve API". On free trials, the pricing page's FAQ says "we offer a Proof of Value (POV) instead of a traditional free trial". The `pricing` cell is `paid`, and nothing prices a call.
+The [pricing page](https://forethought.ai/pricing), read 2026-11-12, has three tiers, and each one reads "Get a Quote". Team includes "Ready-to-use ticket triage models". Professional adds "Custom handoff models". Enterprise adds "Solve API". On free trials, the pricing page's FAQ says "we offer a Proof of Value (POV) instead of a traditional free trial". The `pricing` cell is `paid`, and nothing prices a call. How a customer pays is in the [SaaS Agreement](https://forethought.ai/saas-agreement) ("Last Updated: March 25, 2026"; read 2026-12-20 at 12:16Z, 267,696 bytes): "Customer will be sent an invoice by email to the Billing Contact listed in the Order Form", with payment "within thirty (30) days of receipt of an invoice". It names no card, wire, ACH or PayPal. Hence `methods` `invoice` and `humanBilling` `invoice` (2026-12-20).
 
 ## Provenance
 

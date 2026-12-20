@@ -16,10 +16,12 @@
   "payments": {
     "machinePayable": false,
     "protocols": [],
-    "methods": [],
-    "humanBilling": "unknown",
+    "methods": [
+      "invoice"
+    ],
+    "humanBilling": "invoice",
     "priceList": "https://forethought.ai/pricing",
-    "notes": "Read 2026-11-12: three tiers, Team, Professional and Enterprise, each 'Get a Quote'. Team lists ready-to-use triage models; custom handoff models are counted per tier (3, 6). Solve API and Analytics API are Enterprise rows. A Proof of Value replaces a free trial. Nothing prices a call."
+    "notes": "Read 2026-11-12: Team, Professional and Enterprise, each 'Get a Quote'. Team lists ready-to-use triage models; custom handoff models per tier (3, 6). Solve and Analytics APIs: Enterprise. A Proof of Value, no free trial. Nothing prices a call. SaaS Agreement (12-20): invoice by email, net 30."
   },
   "agentAccess": {
     "noAccountNeeded": false,
@@ -54,6 +56,6 @@
     }
   ],
   "created": "2026-11-12",
-  "updated": "2026-11-12",
+  "updated": "2026-12-20",
   "version": 1
 }
