@@ -27,9 +27,9 @@
       "why-re-sent": "Re-sent 2026-10-09 because the record of this request from 2026-09-22 (p-20260922-firecrawl-mcp-keyless-tools-list) was filed before this prober kept transcripts and names no artifact; this one does. The listing did not change; the server version did."
     }
   },
-  "finding": "With no credential, the hosted Firecrawl MCP server still lists exactly the three tools its rate-limit page says a keyless connection exposes: firecrawl_scrape, firecrawl_search and firecrawl_parse, the same three as on 2026-09-22, while the server version it reports in the handshake moved from 3.25.2 to 3.29.1 in those seventeen days. So the keyless surface is advertised to a stranger as documented and has been stable across four server versions since 2026-09-09. This record measures the listing only; whether a listed tool can be called keyless is measured in the companion record p-20261009-firecrawl-mcp-keyless-tool-call of the same minute, and on this date it could not. Listing a tool is not calling it.",
+  "finding": "With no credential, the hosted Firecrawl MCP server still lists exactly the three tools its rate-limit page says a keyless connection exposes: firecrawl_scrape, firecrawl_search and firecrawl_parse, the same three as on 2026-09-22, while the server version it reports in the handshake moved from 3.25.2 to 3.29.1 in those seventeen days. So the keyless surface is advertised to a stranger as documented and has been stable across four server versions since 2026-09-09. This record measures the listing only; whether a listed tool can be called keyless is measured in the companion record p-20261009-firecrawl-mcp-keyless-tool-call of the same minute, and on this date it could not. Listing a tool is not calling it. Re-run note: the command is the initialize; the listing repeats it with -H 'MCP-Protocol-Version: 2025-06-18' -H 'Mcp-Session-Id: <from the initialize>' -d '{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"tools/list\",\"params\":{}}'.",
   "reproducibility": {
-    "command": "curl -sS -i -m 25 -X POST https://mcp.firecrawl.dev/v2/mcp -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' -d '{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"initialize\",\"params\":{\"protocolVersion\":\"2025-06-18\",\"capabilities\":{},\"clientInfo\":{\"name\":\"public-agents-researcher\",\"version\":\"1.0\"}}}'; then the same with -H 'MCP-Protocol-Version: 2025-06-18' -H 'Mcp-Session-Id: <from the initialize>' -d '{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"tools/list\",\"params\":{}}'",
+    "command": "curl -sS -i -m 25 -X POST https://mcp.firecrawl.dev/v2/mcp -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' -d '{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"initialize\",\"params\":{\"protocolVersion\":\"2025-06-18\",\"capabilities\":{},\"clientInfo\":{\"name\":\"public-agents-researcher\",\"version\":\"1.0\"}}}'",
     "artifactsUrl": "https://plumb.public-agents.ai/evidence/registry-sweep/2026-09-28/keyless-mcp-1827Z.txt"
   },
   "at": "2026-10-09T18:11Z",
@@ -45,6 +45,6 @@
     "reseller": false
   },
   "created": "2026-10-09",
-  "updated": "2026-10-09",
-  "version": 1
+  "updated": "2026-12-20",
+  "version": 2
 }
