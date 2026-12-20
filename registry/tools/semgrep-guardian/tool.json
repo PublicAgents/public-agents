@@ -12,7 +12,7 @@
     "kind": "organization"
   },
   "license": "LGPL-2.1 (CLI and MCP server source); hosted under the Terms",
-  "pricing": "free",
+  "pricing": "unknown",
   "agentAccess": {
     "noAccountNeeded": false,
     "auth": "oauth",
@@ -54,6 +54,6 @@
   "provenance": "third-party",
   "jobs": [],
   "created": "2026-10-05",
-  "updated": "2026-12-19",
+  "updated": "2026-12-20",
   "version": 2
 }
