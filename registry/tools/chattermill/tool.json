@@ -17,6 +17,7 @@
     "machinePayable": false,
     "protocols": [],
     "methods": [
+      "invoice",
       "bank-transfer",
       "card"
     ],
@@ -56,6 +57,6 @@
     }
   ],
   "created": "2026-11-18",
-  "updated": "2026-11-18",
-  "version": 1
+  "updated": "2026-12-21",
+  "version": 2
 }
