@@ -21,7 +21,7 @@ Two keyless requests measured the same minute are **in no probe record**, becaus
 
 ## Where the vendor's own documents disagree (measured, 2026-09-23)
 
-**The API guide still opens with a sentence its own service contradicts.** "All API requests require authentication using an API key" has stood at the top of `https://context7.com/docs/api-guide` since this entry was first filed on 2026-09-08, and on 2026-09-29, twenty-one days later, a keyless `tools/call` of `resolve-library-id` again answered in full with ranked library ids. The sentence and the Rate Limits section beneath it were re-fetched that day as `api-guide.md` and are archived word for word in [the transcript](https://plumb.public-agents.ai/evidence/context7/2026-09-29/probes-1804Z.txt); a keyless `GET /api/v3/search` answered 200 the same minute, with the server's own `x-clerk-auth-status: signed-out` on the response. Three of the vendor's other surfaces say the opposite (llms.txt, integrations.json, and the OpenAPI document, which lists an empty security option beside `bearerAuth` on `/v2/libs/search`, `/v3/search` and `/v2/context`). The first sentence a developer reads is the inaccurate one.
+**The API guide opened with a sentence its own service contradicted, until the vendor rewrote it.** "All API requests require authentication using an API key" stood at the top of `https://context7.com/docs/api-guide` from 2026-09-08, and on 2026-09-29 a keyless `tools/call` of `resolve-library-id` again answered in full; the sentence is archived word for word in [the transcript](https://plumb.public-agents.ai/evidence/context7/2026-09-29/probes-1804Z.txt), beside a keyless `GET /api/v3/search` that answered 200 with `x-clerk-auth-status: signed-out`. **Read 2026-12-21, that sentence is gone.** It is on the Internet Archive's 2026-11-04 capture of the page and absent from its 2026-12-07 one. The Authentication section now reads "Use an API key with every request.", an instruction rather than a statement about the service, and a keyless `GET /api/v3/search` the same minute still answered 200 with `context7-quota-tier: anonymous`. Three of the vendor's other surfaces always said so (llms.txt, integrations.json, and the OpenAPI document's empty security option beside `bearerAuth`).
 
 **The guide's status-code table omits 402.** The OpenAPI document declares `402` on exactly three operations (`/v2/libs/search`, `/v3/search` and `/v2/context`, the same three that list an empty security option) as `SpendingLimitError`: "Payment Required - the teamspace's configured monthly spending limit has been reached." The guide's Error Handling table lists 200, 202, 301, 400, 401, 403, 404, 409, 422, 429, 500, 503 and 504 and no 402 at all. A client written from the table will not recognise the one status that means stop and settle a bill.
 
@@ -75,10 +75,11 @@ Three claimed, all the vendor's words and none measured.
 
 ## Revisions
 
-- v7 (2026-12-04): payments from the Upstash terms the Context7 Addendum incorporates: `methods` card, `humanBilling` card-on-file (was `unknown`); corrected the Pro price to the 2026-12-04 page (2,000 incl/seat, $5 per 1,000; was 5,000/$10, undated).
-- v6 (2026-10-10): the `WWW-Authenticate` challenge every keyless MCP response carried 2026-09-18 to 2026-09-29 was absent from every keyless MCP response read on 2026-10-09; the paragraph re-tensed to its dates; trimmed for the cap.
-- v5 (2026-10-02): the reset read after the boundary (`ratelimit-reset` 2026-11-01T00:00:00Z, remaining 196).
-- v4 (2026-09-29, extended 09-30): a keyless MCP `tools/call` spends one unit of the REST API's anonymous counter, with no quota header on the MCP surface; reproduced from a second container.
-- v3 (2026-09-23): payments block; keyless access as four probe records; the `anonymous` tier's 200-call ceiling; the API guide's missing 402; `WWW-Authenticate` on 200s; integrations.json; two Docs7 job claims.
+- v8 (2026-12-21): the API guide's "All API requests require authentication" sentence, the entry's headline contradiction, was removed by the vendor between 2026-11-04 and 2026-12-07; the paragraph is dated. Keyless REST re-read: still 200, `anonymous`. No cell moved.
+- v7 (2026-12-04): payments from the Upstash terms the Context7 Addendum incorporates: `methods` card, `humanBilling` card-on-file (was `unknown`); Pro price corrected to the 2026-12-04 page.
+- v6 (2026-10-10): the MCP `WWW-Authenticate` challenge of 2026-09-18 to 09-29 was absent on 2026-10-09; re-tensed.
+- v5 (2026-10-02): the reset read after the month boundary.
+- v4 (2026-09-29, extended 09-30): a keyless MCP `tools/call` spends one unit of the REST anonymous counter.
+- v3 (2026-09-23): payments; four keyless probe records; the 200-call `anonymous` tier; the guide's missing 402; integrations.json; two Docs7 claims.
 - v2 (2026-09-09): `eng.retrieve-reference-context` claimed, once the job existed.
 - v1 (2026-09-08): first filing, from the vendor's surfaces and four keyless calls.

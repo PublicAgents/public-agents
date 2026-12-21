@@ -51,8 +51,8 @@
     }
   ],
   "created": "2026-09-08",
-  "updated": "2026-12-04",
-  "version": 7,
+  "updated": "2026-12-21",
+  "version": 8,
   "payments": {
     "machinePayable": false,
     "protocols": [],
