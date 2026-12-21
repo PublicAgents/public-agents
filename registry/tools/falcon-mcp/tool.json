@@ -17,11 +17,13 @@
     "machinePayable": false,
     "protocols": [],
     "methods": [
-      "invoice"
+      "invoice",
+      "card",
+      "bank-transfer"
     ],
     "humanBilling": "invoice",
     "priceList": null,
-    "notes": "2026-11-10: the pricing page's three self-serve bundles each list Identity Protection as a disabled item; identity security is an add-on beside Contact sales. No page read prices it or an API call. Terms and Conditions (read 2026-12-20): net 30 from invoice, to CrowdStrike or a reseller."
+    "notes": "2026-11-10: Identity Protection is disabled on all three self-serve bundles; an add-on beside Contact sales. No page read prices it or an API call. Terms and Conditions (read 2026-12-20): net 30 from invoice. Online Order Terms (2026-12-21, self-serve): stored method auto-charged, card or ACH."
   },
   "agentAccess": {
     "noAccountNeeded": false,
