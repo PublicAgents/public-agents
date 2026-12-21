@@ -5,7 +5,7 @@
   "name": "Statsig",
   "kind": "service",
   "status": "active",
-  "summary": "Experimentation, feature flag, product analytics and session replay platform. For agents: a hosted MCP server over the Console API (OAuth or a Console API key) that creates, updates and reads experiments and their results, a REST Console API with a published OpenAPI document, and a separate keyless MCP server for the vendor's documentation, which the vendor's page calls read-only and lists as three tools where a keyless tools/list returns five, one of them a feedback write path (not exercised). Doing the job needs an account; reading the docs does not.",
+  "summary": "Experimentation, feature flag, product analytics and session replay platform. For agents: a hosted MCP server over the Console API (OAuth or a Console API key), redesigned as V3 (18 default tools plus a discovery layer; V1 still supported), that creates, updates and reads experiments and their results; a REST Console API with a published OpenAPI document; and a keyless MCP server for the vendor's documentation, four tools including a feedback write path (not exercised). Doing the job needs an account; reading the docs does not.",
   "vendor": {
     "name": "Amplitude, Inc.",
     "url": "https://amplitude.com/",
@@ -15,7 +15,7 @@
   "agentAccess": {
     "noAccountNeeded": false,
     "auth": "api-key",
-    "notes": "Re-measured 2026-09-29, unchanged since 09-17: product MCP initialize with no key 401 (accepts only an active CONSOLE key); Console API GET with no key 401; docs MCP 200 keyless, serving five tools where its page documents three. Docs: MCP by browser OAuth or a Console API key."
+    "notes": "Re-measured 2026-12-21: product MCP initialize with no key 401 on v1/mcp and v3/mcp (accepts only an active CONSOLE key); Console API GET with no key 401; docs MCP 200 keyless, four tools, matching its page. Docs: MCP by browser OAuth or a Console API key."
   },
   "payments": {
     "machinePayable": false,
@@ -31,7 +31,7 @@
     "homepage": "https://www.statsig.com/",
     "docs": "https://docs.statsig.com/",
     "llmsTxt": "https://docs.statsig.com/llms.txt",
-    "mcp": "https://api.statsig.com/v1/mcp",
+    "mcp": "https://api.statsig.com/v3/mcp",
     "api": "https://docs.statsig.com/console-api/introduction",
     "openapi": "https://api.statsig.com/openapi/20240601.json",
     "source": "https://github.com/statsig-io"
@@ -48,11 +48,15 @@
   "jobs": [
     {
       "job": "mkt.ab-test-creative",
-      "summary": "The MCP overview lists 67 tools in 11 categories (counted 2026-09-17), among them Create_Experiment, Update_Experiment_Entirely, Get_Experiment_Overall_Results and Get_Experiment_Metric_Dimension_Results, over the Console API, so an agent can set up an A/B test, run it and read results.",
-      "source": "https://docs.statsig.com/integrations/mcp/overview"
+      "summary": "The V3 tool reference lists experiment_create, experiment_update and experiment_read (actions include get_experiment_overall_results and get_experiment_metric_dimension_results); V1 keeps Create_Experiment and its peers. Over the Console API an agent can set up an A/B test, run it and read results.",
+      "source": "https://docs.statsig.com/integrations/mcp/tool-reference",
+      "sources": [
+        "https://docs.statsig.com/integrations/mcp/overview",
+        "https://docs.statsig.com/integrations/mcp/v1-tool-reference"
+      ]
     }
   ],
   "created": "2026-09-09",
-  "updated": "2026-11-26",
-  "version": 8
+  "updated": "2026-12-21",
+  "version": 9
 }
