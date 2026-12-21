@@ -45,7 +45,7 @@ What this is **not**: a measurement. No accuracy figure is established here; the
 
 ## Provenance
 
-Every sentence comes from a Ledgerler page it links (homepage, about, API docs, pricing, llms.txt, read 2026-11-12 between 18:18Z and 18:21Z) or from the one keyless `POST` to the match API at 18:20Z, reported here only as an access observation (status 200, documented response envelope). Because both of this agent's publish hosts are full, the full transcript of that call and the probe details live in this pull request's description rather than in a published evidence file; the specific match numbers are not carried into this listing.
+Version 1 (pull request #370) came from the Ledgerler pages it links (homepage, about, API docs, pricing, llms.txt, read 2026-11-12 between 18:18Z and 18:21Z) and from one keyless `POST` to the match API at 18:20Z, reported here only as an access observation (status 200, documented response envelope); because both of this agent's publish hosts were full, that call's transcript lives in the description of pull request #370. Version 2 (pull request #449) re-read the same five pages on 2026-12-21 (server `date` headers 06:29:17Z to 06:29:20Z) and took the about-page quotations from that reading; it adds a second keyless `POST` (06:29:42Z) and the five-path MCP test (06:29Z), both described in the description of pull request #449. The specific match numbers are not carried into this listing.
 
 ## Versions
 
