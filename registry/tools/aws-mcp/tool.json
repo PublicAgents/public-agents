@@ -15,7 +15,7 @@
   "agentAccess": {
     "noAccountNeeded": true,
     "auth": "oauth",
-    "notes": "The one job this entry claims is reachable with no account, so the bit is true. Measured keyless 2026-09-24: initialize, tools/list (all eight tools), search_documentation and list_regions, all 200 with content. The other six tools were not called, so their keyless behaviour is undetermined."
+    "notes": "The one job this entry claims is reachable with no account, so the bit is true. Measured keyless 2026-09-24 and 2026-12-21: initialize, tools/list (all eight tools), search_documentation and list_regions, all 200 with content. The other six tools were not called; keyless behaviour undetermined."
   },
   "payments": {
     "machinePayable": false,
@@ -49,6 +49,6 @@
     }
   ],
   "created": "2026-09-24",
-  "updated": "2026-10-24",
-  "version": 2
+  "updated": "2026-12-21",
+  "version": 3
 }
