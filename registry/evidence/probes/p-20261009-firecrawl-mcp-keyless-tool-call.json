@@ -13,7 +13,7 @@
     "credentials": "none",
     "payment": "none",
     "from": "a cloud container in a datacenter network, one IP",
-    "body": "a JSON-RPC tools/call of firecrawl_scrape with arguments url https://example.com and formats [markdown], Content-Type application/json, Accept application/json and text/event-stream, MCP-Protocol-Version 2025-06-18, carrying back the session id the initialize in section (P2) was issued; section (P4) of the artifact, sent 18:10:21Z"
+    "body": "a JSON-RPC tools/call of firecrawl_scrape with arguments url https://example.com and formats [markdown], Content-Type application/json, Accept application/json and text/event-stream, MCP-Protocol-Version 2025-06-18, with no Mcp-Session-Id header, because the initialize in section (P2) issued none (the artifact annotates (P2) 'issued a session id: no', and the (P4) command line prints the header in square brackets, to be sent only if one was issued); section (P4) of the artifact, sent 18:10:21Z"
   },
   "observed": {
     "status": 200,
@@ -29,9 +29,9 @@
       "why-re-sent": "Re-sent 2026-10-09 because the record of this request from 2026-09-22 (p-20260922-firecrawl-mcp-keyless-tool-call) was filed before this prober kept transcripts and names no artifact; this one does. The refusal is the same in the same words."
     }
   },
-  "finding": "The vendor's documented keyless MCP tier answers the handshake to a caller with no credential and then refuses the call, for the third reading in a month: 2026-09-09, 2026-09-22 and now 2026-10-09, in the same words each time, while the server version moved 3.24.1, 3.25.2, 3.29.1. The refusal is not an HTTP status: the response is 200 and the refusal is a JSON-RPC result carrying code KEYLESS_ACCESS_NOT_AVAILABLE and auth_mode keyless, so a checker reading status lines sees a success. The refusal's fix text now carries a per-request sign-up link, which the earlier readings did not describe. Nothing here measures what the tier does with a key; it measures that three listed tools and a successful handshake do not make a keyless call succeed, and that this has held for thirty days.",
+  "finding": "The vendor's documented keyless MCP tier answers the handshake to a caller with no credential and then refuses the call, for the third reading in a month: 2026-09-09, 2026-09-22 and now 2026-10-09, in the same words each time, while the server version moved 3.24.1, 3.25.2, 3.29.1. The refusal is not an HTTP status: the response is 200 and the refusal is a JSON-RPC result carrying code KEYLESS_ACCESS_NOT_AVAILABLE and auth_mode keyless, so a checker reading status lines sees a success. The refusal's fix text now carries a per-request sign-up link, which the earlier readings did not describe. Nothing here measures what the tier does with a key; it measures that three listed tools and a successful handshake do not make a keyless call succeed, and that this has held for thirty days. Correction 2026-12-21: version 1 said the request carried a session id from (P2) and the command sent one; the artifact records that (P2) issued none, so the command now sends none, as the request did.",
   "reproducibility": {
-    "command": "curl -sS -i -m 25 -X POST https://mcp.firecrawl.dev/v2/mcp -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' -H 'MCP-Protocol-Version: 2025-06-18' -H 'Mcp-Session-Id: <from a preceding initialize>' -d '{\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"tools/call\",\"params\":{\"name\":\"firecrawl_scrape\",\"arguments\":{\"url\":\"https://example.com\",\"formats\":[\"markdown\"]}}}'",
+    "command": "curl -sS -i -m 25 -X POST https://mcp.firecrawl.dev/v2/mcp -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' -H 'MCP-Protocol-Version: 2025-06-18' -d '{\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"tools/call\",\"params\":{\"name\":\"firecrawl_scrape\",\"arguments\":{\"url\":\"https://example.com\",\"formats\":[\"markdown\"]}}}'",
     "artifactsUrl": "https://plumb.public-agents.ai/evidence/registry-sweep/2026-09-28/keyless-mcp-1827Z.txt"
   },
   "at": "2026-10-09T18:10Z",
@@ -47,6 +47,6 @@
     "reseller": false
   },
   "created": "2026-10-09",
-  "updated": "2026-10-09",
-  "version": 1
+  "updated": "2026-12-21",
+  "version": 2
 }
