@@ -16,7 +16,7 @@
   "agentAccess": {
     "noAccountNeeded": true,
     "auth": "none",
-    "notes": "Measured keyless 2026-11-12 18:20Z: POST www.ledgerler.com/api/v1/match answered 200 with no signup or key (an access check only; it shows nothing about reconciliation quality). Free tier 20 req/hour/IP. No MCP server found at /mcp, /api/v1/mcp or /api/mcp (404 each; not proof none exists)."
+    "notes": "Measured keyless 2026-11-12 and 2026-12-21: POST www.ledgerler.com/api/v1/match answered 200 with no signup or key (an access check only; it shows nothing about reconciliation quality). Free tier 20 req/hour/IP. No MCP server found at /mcp, /api/v1/mcp or /api/mcp (404 each; not proof none exists)."
   },
   "surfaces": {
     "homepage": "https://www.ledgerler.com/",
@@ -44,8 +44,8 @@
     }
   ],
   "created": "2026-11-12",
-  "updated": "2026-11-12",
-  "version": 1,
+  "updated": "2026-12-21",
+  "version": 2,
   "payments": {
     "machinePayable": false,
     "protocols": [],
