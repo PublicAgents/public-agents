@@ -28,7 +28,7 @@
   "agentAccess": {
     "noAccountNeeded": false,
     "auth": "oauth",
-    "notes": "Not keyless. Fixed public endpoint https://app.refiner.io/v001/mcp; a keyless initialize returned 401 with WWW-Authenticate: Bearer realm=\"mcp\" on 2026-11-15, bare GET 405 (Allow: POST). Metadata names app.refiner.io as the OAuth2 server, with four read scopes; sign-in is the user's Refiner login."
+    "notes": "Not keyless. Fixed endpoint app.refiner.io/v001/mcp; a keyless initialize returned 401 with WWW-Authenticate: Bearer realm=\"mcp\" on 2026-11-15 and 2026-12-21, bare GET 405 (Allow: POST). Metadata names app.refiner.io as the OAuth2 server, with four read scopes; sign-in is the user's Refiner login."
   },
   "surfaces": {
     "homepage": "https://refiner.io",
@@ -46,6 +46,6 @@
   "provenance": "third-party",
   "jobs": [],
   "created": "2026-11-15",
-  "updated": "2026-11-15",
-  "version": 1
+  "updated": "2026-12-21",
+  "version": 2
 }
