@@ -19,11 +19,12 @@
     "methods": [
       "invoice",
       "bank-transfer",
-      "card"
+      "card",
+      "other"
     ],
     "humanBilling": "invoice",
     "priceList": null,
-    "notes": "Pricing page: \"Starting at $24,000 per year\", by feedback volume and integrations, never per seat; a 30-day trial. Terms of Use (2026-11-18) s.7: Order Form fees invoiced in advance by email; ACH or wire fees are the customer's; card where that is the payment method. Not machine-payable."
+    "notes": "Pricing page: \"Starting at $24,000 per year\", by feedback volume and integrations, never per seat; a 30-day trial. Terms of Use (2026-11-18) s.7: Order Form fees invoiced in advance by email; ACH or wire fees are the customer's; card if that is the method; check implied (other). Not machine-payable."
   },
   "agentAccess": {
     "noAccountNeeded": false,
