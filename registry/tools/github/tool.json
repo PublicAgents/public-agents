@@ -38,12 +38,12 @@
   "jobs": [
     {
       "job": "eng.review-pull-requests",
-      "summary": "Copilot code review, the vendor's words: it \"reviews your pull requests, identifies issues, and suggests fixes you can apply in a couple of clicks\", \"Available for all paid Copilot plans\". With Copilot approvals enabled, a preview, its review can satisfy a required-approval rule.",
+      "summary": "Copilot code review, the vendor's words: it \"reviews your code from multiple angles to identify issues and suggest fixes\", \"Available for all paid Copilot plans\". With Copilot approvals enabled, a preview, its review can satisfy a required-approval rule.",
       "source": "https://docs.github.com/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/code-review"
     },
     {
       "job": "eng.implement-scoped-changes",
-      "summary": "Copilot in the cloud (renamed from Copilot cloud agent 2026-10-28, still on the page): it \"can research a repository, plan changes, and implement them in the background\" and \"run tests and linters in a cloud development environment\"; \"enabled by default for all paid Copilot plans\". Not measured.",
+      "summary": "Copilot in the cloud (renamed from Copilot cloud agent 2026-10-28): it \"can research a repository, plan changes, and implement them in the background\" and \"run tests and linters in a cloud development environment\"; \"enabled by default for all Copilot plans\". Not measured.",
       "source": "https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-on-github",
       "sources": [
         "https://docs.github.com/en/copilot/concepts/agent-capabilities/choosing-and-delegating-agent-work/agent-management"
@@ -51,7 +51,7 @@
     }
   ],
   "created": "2026-09-11",
-  "updated": "2026-11-19",
+  "updated": "2026-12-22",
   "version": 7,
   "payments": {
     "machinePayable": false,
