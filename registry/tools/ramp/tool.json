@@ -51,13 +51,17 @@
   "jobs": [
     {
       "job": "fin.categorize-expenses",
-      "summary": "Vendor's claim: \"Ramp codes every field.\" and \"Every field is filled using transaction details and your historical coding.\"; its agents \"categorize every expense and invoice\". Cost center is an ERP custom field in the docs. The accuracy figures on the page are the vendor's, measured by nobody else.",
-      "source": "https://ramp.com/accounting-automation-software",
+      "summary": "Vendor's claim: its agents \"categorize every expense and invoice\" and \"always code perfectly to your ERP\"; Ramp \"maps, codes, and syncs every transaction directly to your ERP\". Cost center is an ERP custom field in the docs. No accuracy figure is measured by anyone but the vendor.",
+      "source": "https://ramp.com/intelligence",
       "sources": [
-        "https://ramp.com/intelligence",
         "https://ramp.com/expense-management",
         "https://docs.ramp.com/llms-guides/erp-integrations.txt"
       ]
+    },
+    {
+      "job": "fin.reconcile-accounts",
+      "summary": "Vendor's claim: \"Ramp will compare balances automatically, surface discrepancies early, and give your team a current view of where every account stands\". The page pictures an operating checking account. It does not say each unmatched item is explained or queued, and gives no match rate.",
+      "source": "https://ramp.com/accounting-automation-software"
     },
     {
       "job": "fin.pay-supplier-bills",
@@ -103,6 +107,6 @@
     }
   ],
   "created": "2026-11-06",
-  "updated": "2026-11-25",
+  "updated": "2026-12-22",
   "version": 1
 }
