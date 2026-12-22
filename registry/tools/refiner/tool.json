@@ -23,7 +23,7 @@
     ],
     "humanBilling": "card-on-file",
     "priceList": "https://refiner.io/pricing",
-    "notes": "refiner.io/pricing (200, 2026-11-15): a permanent free tier (all Essentials features, 25 responses/mo) includes MCP integrations, so the listed MCP surface is free; hence freemium. Paid plans checkout by card; annual Growth/Enterprise also invoice/bank-transfer. priceList points at the page."
+    "notes": "refiner.io/pricing, 2026-12-22: the free plan (Essentials features, 25 responses/mo) includes MCP integrations, hence freemium. At 5,000 MAU: Essentials USD 149/mo, Growth USD 279/mo; Enterprise custom; grid in /pricing.json. Card at checkout; annual Growth/Enterprise also invoice/bank-transfer."
   },
   "agentAccess": {
     "noAccountNeeded": false,
@@ -46,6 +46,6 @@
   "provenance": "third-party",
   "jobs": [],
   "created": "2026-11-15",
-  "updated": "2026-12-21",
+  "updated": "2026-12-22",
   "version": 2
 }
