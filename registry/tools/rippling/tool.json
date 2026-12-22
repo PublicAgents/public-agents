@@ -22,7 +22,7 @@
     ],
     "humanBilling": "unknown",
     "priceList": "https://www.rippling.com/pricing",
-    "notes": "2026-09-26: no surface prices an MCP call; keyless initialize draws 401 Bearer, not 402. Customer Terms (2026-07-02): fees per Order Form, auto-debited from a stored bank account or other funding source; no card-on-file route shown for this subscription; most products per employee per month."
+    "notes": "2026-09-26: no surface prices an MCP call; keyless initialize draws 401 Bearer, not 402. Customer Terms (2026-11-04): fees per Order Form, auto-debited from a stored bank account or other funding source; no card-on-file route shown for this subscription; most products per employee per month."
   },
   "agentAccess": {
     "noAccountNeeded": false,
@@ -62,11 +62,11 @@
     },
     {
       "job": "it.provision-and-revoke-access",
-      "summary": "Vendor: Rippling \"automatically provisions or revokes access based on role changes, risk signals, and company policy\", enforces rules \"across provisioning, approvals, license reclamation, and offboarding\", and will \"Instantly reclaim inactive licenses\". No same-day or audit sentence. Not measured.",
+      "summary": "Vendor, page rewritten after 2026-12-01: \"Hiring triggers provisioning, role changes update access everywhere, and offboarding revokes everything instantly\"; \"Run scheduled or on-demand access reviews, and everything gets logged as audit-ready evidence\". No licence sentence. Not measured.",
       "source": "https://www.rippling.com/products/it/identity-access-management"
     }
   ],
   "created": "2026-09-13",
-  "updated": "2026-11-26",
+  "updated": "2026-12-22",
   "version": 3
 }
