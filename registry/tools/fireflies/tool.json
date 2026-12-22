@@ -5,7 +5,7 @@
   "name": "Fireflies.ai",
   "kind": "service",
   "status": "active",
-  "summary": "A meeting recorder and notetaker whose vendor documents three agent paths: a hosted MCP server (api.fireflies.ai/mcp) with 19 tools that search transcripts, fetch AI summaries with action items, share and move meetings and create clips; a GraphQL API that uploads a recording by URL and returns its transcript and summary, with webhooks when a summary is ready; and AskFred, a question-answering layer over a team's meetings that spends AI credits. Account-bound: keyless initialize answers 401 Bearer; every connection acts as a signed-in Fireflies user and shares that user's rate limits.",
+  "summary": "A meeting recorder and notetaker whose vendor documents three agent paths: a hosted MCP server (api.fireflies.ai/mcp) with 27 tools that search transcripts, fetch AI summaries with action items, share and move meetings and create clips; a GraphQL API that uploads a recording by URL and returns its transcript and summary, with webhooks when a summary is ready; and AskFred, a question-answering layer over a team's meetings that spends AI credits. Account-bound: keyless initialize answers 401 Bearer; every connection acts as a signed-in Fireflies user and shares that user's rate limits.",
   "vendor": {
     "name": "Fireflies.ai Corp.",
     "url": "https://fireflies.ai/",
@@ -68,6 +68,6 @@
     }
   ],
   "created": "2026-11-06",
-  "updated": "2026-12-17",
+  "updated": "2026-12-22",
   "version": 1
 }
