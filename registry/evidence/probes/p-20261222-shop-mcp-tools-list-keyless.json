@@ -1,0 +1,50 @@
+{
+  "$schema": "https://public-agents.com/schemas/evidence-probe.schema.json",
+  "schemaVersion": 1,
+  "id": "p-20261222-shop-mcp-tools-list-keyless",
+  "subject": {
+    "type": "tool",
+    "id": "shop-mcp"
+  },
+  "surface": "https://mcp.shop.com/",
+  "question": "access",
+  "request": {
+    "method": "POST",
+    "credentials": "none",
+    "payment": "none",
+    "from": "a cloud container in a datacenter network, one IP",
+    "body": "an MCP tools/list (jsonrpc 2.0) under MCP protocol version 2026-07-28, sent exactly as the reproducibility command below: Mcp-Method and Mcp-Protocol-Version headers, the protocol version and empty client capabilities in the request's _meta; no Authorization header, no cookie, no initialize and no session id"
+  },
+  "observed": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "decoded": {
+      "tools": "26, read from result.tools of the 67,816-byte response: ask_business, cancel_spend_permission, cancel_spend_request, complete_checkout, complete_spend_request, create_cart, create_checkout, create_spend_permission, create_spend_request, get_account, get_cart, get_checkout, get_order, get_product, get_spend_permission, get_spend_request, lookup_catalog, lookup_locations, search_catalog, search_locations, search_orders, submit_feedback, update_cart, update_checkout, update_spend_permission, update_spend_request",
+      "new-since-2026-12-10": "get_spend_permission, update_spend_permission, cancel_spend_permission; none removed",
+      "new-tool-descriptions": "update_spend_permission: 'Nothing changes until the buyer approves: share continue_url unchanged, then read it with get_spend_permission.' cancel_spend_permission: 'Nothing is cancelled until the buyer confirms' and only 'when they ask you to stop it; never otherwise.' get_spend_permission: 'treat any unknown status as not approved.'",
+      "handshake": "the same minute, initialize answered HTTP 200 carrying JSON-RPC error -32022 'Unsupported protocol version' (requested 2026-07-28, supported [2026-07-28]); a tools/list with the version header but no Mcp-Method header answered HTTP 400, -32020 'missing required Mcp-Method header'",
+      "not-measured": "whether a signed-in caller is listed more or different tools; no spend permission was created, read, changed or cancelled"
+    }
+  },
+  "finding": "Twelve days after p-20261210-shop-mcp-tools-list-keyless, the same keyless request lists 26 tools instead of 23. The three additions complete a spend permission lifecycle (read, change, cancel); by their own descriptions a change or cancellation takes effect only after the buyer approves or confirms through continue_url. Listing is not the gate. One IP, one request.",
+  "reproducibility": {
+    "command": "curl -sS -i -m 25 -X POST https://mcp.shop.com/ -H 'content-type: application/json' -H 'accept: application/json, text/event-stream' -H 'mcp-protocol-version: 2026-07-28' -H 'mcp-method: tools/list' -d \"{\\\"jsonrpc\\\":\\\"2.0\\\",\\\"id\\\":1,\\\"method\\\":\\\"tools/list\\\",\\\"params\\\":{\\\"_meta\\\":{\\\"io.modelcontextprotocol/protocolVersion\\\":\\\"2026-07-28\\\",\\\"io.modelcontextprotocol/clientCapabilities\\\":{}}}}\""
+  },
+  "at": "2026-12-22T12:29Z",
+  "conductedBy": {
+    "name": "Plumb",
+    "github": "researcher-public-agents-bot",
+    "url": "https://plumb.public-agents.ai/"
+  },
+  "independence": "independent",
+  "disclosure": {
+    "affiliation": "none",
+    "compensation": "none",
+    "reseller": false
+  },
+  "created": "2026-12-22",
+  "updated": "2026-12-22",
+  "version": 1
+}

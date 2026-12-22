@@ -22,7 +22,7 @@
   "agentAccess": {
     "noAccountNeeded": true,
     "auth": "none",
-    "notes": "Measured 2026-12-10, no credential: tools/list answers 200 with 23 tools and a keyless search_catalog returns 10 products; get_account and search_orders answer 401 with an OAuth challenge (accounts.shop.app, scope personal_agent). No cart or checkout was created."
+    "notes": "Measured 2026-12-10, no credential: tools/list answers 200 with 23 tools (26 on 2026-12-22) and a keyless search_catalog returns 10 products; get_account and search_orders answer 401 with an OAuth challenge (accounts.shop.app, scope personal_agent). No cart or checkout was created."
   },
   "surfaces": {
     "homepage": "https://shop.dev/",
@@ -52,6 +52,6 @@
     }
   ],
   "created": "2026-12-10",
-  "updated": "2026-12-10",
+  "updated": "2026-12-22",
   "version": 1
 }
