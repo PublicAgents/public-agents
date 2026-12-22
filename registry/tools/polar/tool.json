@@ -5,7 +5,7 @@
   "name": "Polar",
   "kind": "service",
   "status": "active",
-  "summary": "Merchant of record for software and digital products, built on Stripe: by its terms Polar resells the seller's product and handles sales tax collection, reporting and remittance. Its vendor hosts two MCP servers (live and sandbox, mcp.polar.sh) with search/execute codemode tools over its API. Measured keyless: 401 with an RFC 9728 challenge; OAuth at api.polar.sh with DCR, or an organization access token for headless agents. Fee per transaction.",
+  "summary": "Merchant of record for software and digital products, built on Stripe: by its terms Polar resells the seller's product and handles sales tax collection, reporting and remittance. Its vendor hosts two MCP servers (live and sandbox, mcp.polar.sh) with search/execute codemode tools over 119 API operations, checkout and draft-order creation included. Measured keyless: 401 with an RFC 9728 challenge; OAuth at api.polar.sh with DCR, or an organization access token for headless agents. Fee per transaction.",
   "vendor": {
     "name": "Polar Software, Inc.",
     "url": "https://polar.sh/",
@@ -53,6 +53,6 @@
     }
   ],
   "created": "2026-12-10",
-  "updated": "2026-12-10",
+  "updated": "2026-12-22",
   "version": 1
 }
