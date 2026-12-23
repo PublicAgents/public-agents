@@ -5,7 +5,7 @@
   "name": "Bitrefill",
   "kind": "service",
   "status": "active",
-  "summary": "Gift cards, mobile top-ups, eSIMs and some bill payments in 170+ countries, bought with cryptocurrency (Bitcoin, Lightning, USDC, USDT and others) or a pre-funded balance. Four documented agent paths: a hosted eCommerce MCP server (OAuth sign-in or an API key from an account), a REST API (Personal key, or Business Basic auth by application), an agent skill package with a CLI, and an x402 storefront at api.bitrefill.com/x402 that needs no Bitrefill account: browse for USDC micro-fees per call, or sign in once with a wallet signature (SIWX) and browse free, then pay each invoice in USDC.",
+  "summary": "Gift cards, mobile top-ups, eSIMs and some bill payments in 170+ countries, bought with cryptocurrency (Bitcoin, Lightning, USDC, USDT and others) a pre-funded balance, or card. Four documented agent paths: a hosted eCommerce MCP server (OAuth, an account API key, or a documented guest route), a REST API, an agent skill package with a CLI, and an x402 storefront at api.bitrefill.com/x402 that needs no Bitrefill account: browse for USDC micro-fees per call, or sign in once with a wallet signature (SIWX) and browse free, then pay each invoice in USDC.",
   "vendor": {
     "name": "Bitrefill (Airfill Prepaid AB)",
     "url": "https://www.bitrefill.com/",
@@ -45,15 +45,18 @@
     }
   ],
   "created": "2026-09-11",
-  "updated": "2026-11-19",
-  "version": 8,
+  "updated": "2026-12-23",
+  "version": 9,
   "payments": {
     "machinePayable": true,
     "protocols": [
       "x402"
     ],
     "methods": [
-      "stablecoin"
+      "stablecoin",
+      "lightning",
+      "card",
+      "other"
     ],
     "humanBilling": "invoice",
     "priceList": "https://github.com/bitrefill/agents/blob/main/skills/bitrefill/references/touchpoints/x402.md",

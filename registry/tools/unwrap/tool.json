@@ -5,7 +5,7 @@
   "name": "Unwrap",
   "kind": "service",
   "status": "active",
-  "summary": "Customer-feedback intelligence platform (Unwrap.ai) that groups feedback into a taxonomy of Groups with volume and trend metrics. A first-party, read-only MCP server (nlp.api.production.unwrap.ai/mcp) exposes the same tools as its in-app Assistant; per its security FAQ, tools that classify or summarize sampled entries run an LLM server-side. Keyless initialize returned 401 Bearer on 2026-11-19. Unmeasured.",
+  "summary": "Customer-feedback intelligence platform (Unwrap.ai) that groups feedback into a taxonomy of Groups with volume and trend metrics. A first-party MCP server (nlp.api.production.unwrap.ai/mcp) exposes the same tools as its in-app Assistant; per its security FAQ, tools that classify or summarize sampled entries run an LLM server-side. Vendor pages disagree on whether it can write (2026-12-23). Keyless initialize: 401 Bearer. Unmeasured.",
   "vendor": {
     "name": "Unwrap",
     "url": "https://www.unwrap.ai/",
@@ -29,7 +29,7 @@
   "agentAccess": {
     "noAccountNeeded": false,
     "auth": "oauth",
-    "notes": "Needs an Unwrap account. Keyless POST initialize to nlp.api.production.unwrap.ai/mcp returned HTTP 401 Bearer, 2026-11-19. OAuth 2.1 + PKCE: per-user DCR, or an org admin's static client with client_credentials for machine-to-machine access. All advertised scopes are read scopes."
+    "notes": "Needs an Unwrap account. Keyless POST initialize to nlp.api.production.unwrap.ai/mcp returned 401 Bearer, 2026-11-19 and 12-23. OAuth 2.1 + PKCE: per-user DCR, or an org admin's static client with client_credentials for machine-to-machine access. 12-23: 7 of 17 advertised scopes write."
   },
   "surfaces": {
     "homepage": "https://www.unwrap.ai",
@@ -60,6 +60,6 @@
     }
   ],
   "created": "2026-11-19",
-  "updated": "2026-12-21",
-  "version": 2
+  "updated": "2026-12-23",
+  "version": 3
 }
