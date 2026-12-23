@@ -58,5 +58,5 @@ const empty = cov.cells.length === 0;
       <ul>{withoutClaim.map(cell => <li><a href={cell.solution.url}>{cell.solution.name}</a>: {cell.evidence.map(e => <a href={e.url}> {e.type} ({e.outcome})</a>)}</li>)}</ul>
     </>
   ) : null}
-  <p class="muted"><a href={`/jobs/${job.id}.json`}>JSON</a> · <a href="/register#claim">file a claim</a> · <a href="/register#evidence">file evidence</a> · <a href={`https://github.com/PublicAgents/public-agents/blob/main/registry/jobs/${job.function}/${job.id}.json`}>edit this job</a>. Created {job.created}, updated {job.updated}, version {job.version}.</p>
+  <p class="muted"><a href={`/jobs/${job.id}.json`}>JSON</a> · <a href="/register#claim">file a claim</a> · <a href="/register#evidence">file evidence</a> · <a href={`https://github.com/PublicAgents/public-agents/blob/main/registry/jobs/${job.function}/${job.id}.json`}>edit this job</a>. Created {job.created}, last edited {job.updated}, version {job.version}.</p>
 </Base>
