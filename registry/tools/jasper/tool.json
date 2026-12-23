@@ -16,11 +16,12 @@
     "machinePayable": false,
     "protocols": [],
     "methods": [
-      "card"
+      "card",
+      "invoice"
     ],
-    "humanBilling": "unknown",
+    "humanBilling": "card-on-file",
     "priceList": "https://www.jasper.ai/pricing",
-    "notes": "Pro: $59 a seat a month billed yearly, $69 monthly, 7-day trial, no API access on the price table. Business: custom pricing, includes API access. The developer docs say the API is Business-only. No surface prices an MCP or API call."
+    "notes": "Pro: $59 a seat a month billed yearly, $69 monthly, 7-day trial, no API access; card, charged on each billing date (terms 5(c)). Business: custom price, includes API access; Order Form customers are invoiced (SaaS Agreement 3(b), read 2026-12-23). No surface prices an MCP or API call."
   },
   "agentAccess": {
     "noAccountNeeded": false,
@@ -58,6 +59,6 @@
     }
   ],
   "created": "2026-11-11",
-  "updated": "2026-12-17",
+  "updated": "2026-12-23",
   "version": 1
 }
