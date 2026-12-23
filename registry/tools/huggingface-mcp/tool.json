@@ -27,7 +27,7 @@
     ],
     "humanBilling": "card-on-file",
     "priceList": null,
-    "notes": "Read 2026-10-03. The server prices nothing of its own; anonymous use is free and rate-limited. Paid plans raise Hub rate limits: PRO $9/month, paid only by credit card (billing page); Team by card or a cloud marketplace; Enterprise $50/user/month on an annual contract. No keyless request drew a 402."
+    "notes": "The server prices nothing of its own; anonymous use is free and rate-limited (2026-10-03). Paid plans raise Hub rate limits: PRO $9/month, credit card only; Team by card or a cloud marketplace; Enterprise $500/user/month (2026-12-23; $50 in October), annual contract. No keyless request drew a 402."
   },
   "surfaces": {
     "homepage": "https://huggingface.co/mcp",
@@ -52,6 +52,6 @@
     }
   ],
   "created": "2026-10-03",
-  "updated": "2026-11-26",
-  "version": 2
+  "updated": "2026-12-23",
+  "version": 3
 }
