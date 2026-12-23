@@ -15,7 +15,7 @@
   "agentAccess": {
     "noAccountNeeded": false,
     "auth": "api-key",
-    "notes": "Measured 2026-09-27, no credentials: REST fleet/vehicles 401; OpenAPI 200 to anyone. MCP, documented since 2026-09-16 at mcp.samsara.com/v2/mcp: initialize 401 Bearer naming RFC 9728 metadata; the auth server cloud.samsara.com advertises registration, PKCE S256, one scope mcp_read."
+    "notes": "Measured 2026-09-27, no credentials: REST fleet/vehicles 401; OpenAPI 200 to anyone. MCP, documented since 2026-09-16 at mcp.samsara.com/v2/mcp: initialize 401 Bearer naming RFC 9728 metadata; the auth server cloud.samsara.com advertises registration, PKCE S256, mcp_read and (12-23) mcp_write."
   },
   "payments": {
     "machinePayable": false,
@@ -58,6 +58,6 @@
     }
   ],
   "created": "2026-09-14",
-  "updated": "2026-12-21",
-  "version": 5
+  "updated": "2026-12-23",
+  "version": 6
 }
