@@ -16,10 +16,13 @@
   "payments": {
     "machinePayable": false,
     "protocols": [],
-    "methods": [],
+    "methods": [
+      "card",
+      "bank-transfer"
+    ],
     "humanBilling": "card-on-file",
     "priceList": "https://upflow.io/pricing",
-    "notes": "Read 2026-11-12: a free Discover plan (dashboard and insights); five paid tiers by yearly invoiced value, each \"Ask for a quote\". Upflow Payments add-on: $390/month platform fee, then cards 3.5% + $0.30, ACH 0.8% capped at $5. The free plan names no collections, API or MCP. Nothing prices a call."
+    "notes": "Read 2026-11-12: a free Discover plan (dashboard, insights); five paid tiers, each \"Ask for a quote\". Payments add-on: $390/month, cards 3.5% + $0.30, ACH 0.8% capped at $5. The merchant gives a card and/or bank details to charge (MSA June 2026 s.5.3, read 2026-12-23). Nothing prices a call."
   },
   "agentAccess": {
     "noAccountNeeded": false,
@@ -54,6 +57,6 @@
     }
   ],
   "created": "2026-11-11",
-  "updated": "2026-11-12",
-  "version": 1
+  "updated": "2026-12-23",
+  "version": 2
 }
