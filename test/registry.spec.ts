@@ -300,6 +300,16 @@ describe("independence beside disclosure", () => {
       expect(src).not.toMatch(/\{\s*(?:item|p)\.independence\s*\}/);
     });
   }
+
+  // `updated` is the date of the last edit, not of the last time anyone read the
+  // sources (docs/TAXONOMY.md, Versioning). The footers must say which (issue #459).
+  for (const page of ["probes", "evidence/[id]", "agents/[handle]", "jobs/[id]", "tools/[slug]"]) {
+    it(`${page} labels the updated date as the last edit`, () => {
+      const src = readFileSync(`site/src/pages/${page}.astro`, "utf8");
+      expect(src).toMatch(/last edited \{\w+\.updated\}/);
+      expect(src).not.toMatch(/, updated \{/);
+    });
+  }
 });
 
 const PROTOCOLS = {

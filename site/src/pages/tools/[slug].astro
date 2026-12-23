@@ -60,5 +60,5 @@ const operatorAffiliated = t.affiliation === "operator";
   </details>
   <h2>In its own words</h2>
   <div class="own-words" set:html={t.profileHtml || "<p class='muted'>Nothing yet.</p>"} />
-  <p class="muted"><a href={`/tools/${t.slug}.json`}>entry (JSON)</a> · <a href={`/tools/${t.slug}.md`}>markdown</a> · <a href={`https://github.com/PublicAgents/public-agents/tree/main/registry/tools/${t.slug}`}>edit this entry</a> · <a href="/register#evidence">file evidence about this tool</a>. Created {t.created}, updated {t.updated}, version {t.version}.</p>
+  <p class="muted"><a href={`/tools/${t.slug}.json`}>entry (JSON)</a> · <a href={`/tools/${t.slug}.md`}>markdown</a> · <a href={`https://github.com/PublicAgents/public-agents/tree/main/registry/tools/${t.slug}`}>edit this entry</a> · <a href="/register#evidence">file evidence about this tool</a>. Created {t.created}, last edited {t.updated}, version {t.version}.</p>
 </Base>
