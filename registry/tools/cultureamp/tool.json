@@ -5,7 +5,7 @@
   "name": "Culture Amp",
   "kind": "service",
   "status": "active",
-  "summary": "Employee-experience platform (engagement surveys, performance, 1-on-1s). For agents: a first-party MCP connection lets Claude or ChatGPT read engagement survey results and trends, retrieve performance feedback (and, where turned on in stages, draft open reviews), and read/write 1-on-1 agendas, under the user's own Culture Amp sign-in. There is no public fixed endpoint; an administrator turns the connection on and gives each user a per-account connection address, so it cannot be probed keyless. The connection excludes open-text survey comments.",
+  "summary": "Employee-experience platform (engagement surveys, performance, 1-on-1s). For agents: a first-party hosted MCP server (mcp.cultureamp.com/mcp) lets an AI assistant read engagement survey results and trends, read and write 1-on-1 agendas and, where turned on in stages, retrieve past feedback and draft reviews, feedback and goals, under the user's own Culture Amp sign-in. Account-bound: keyless initialize answers 401 Bearer, and an administrator must first activate MCP for the organization. The connection excludes open-text survey comments.",
   "vendor": {
     "name": "Culture Amp Pty Ltd",
     "url": "https://www.cultureamp.com/",
@@ -26,25 +26,26 @@
   "agentAccess": {
     "noAccountNeeded": false,
     "auth": "oauth",
-    "notes": "No public fixed MCP endpoint: an administrator turns the connection on and gives each user a per-account connection address (support article 17605430, read 2026-12-10), so no keyless probe is possible. Sign-in is the user's own Culture Amp credentials, Google Workspace, or self-service SSO."
+    "notes": "Measured 2026-12-23, no credentials: POST mcp.cultureamp.com/mcp initialize 401 Bearer naming resource metadata; it and the authorization-server metadata read 200. Listed in the official MCP registry. An administrator must activate MCP; sign-in is Culture Amp, Google or self-service SSO."
   },
   "surfaces": {
     "homepage": "https://www.cultureamp.com",
     "docs": "https://support.cultureamp.com/en/articles/17605430-use-culture-amp-mcp-with-your-ai-assistant",
     "llmsTxt": "https://www.cultureamp.com/llms.txt",
     "skills": [],
-    "mcp": null,
+    "mcp": "https://mcp.cultureamp.com/mcp",
     "api": null
   },
   "domains": [
     "cultureamp.com",
     "www.cultureamp.com",
-    "support.cultureamp.com"
+    "support.cultureamp.com",
+    "mcp.cultureamp.com"
   ],
   "maintainers": [],
   "provenance": "third-party",
   "jobs": [],
   "created": "2026-11-15",
-  "updated": "2026-12-20",
+  "updated": "2026-12-23",
   "version": 1
 }
