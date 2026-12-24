@@ -33,7 +33,10 @@
     "llmsTxt": "https://www.klaviyo.com/llms.txt",
     "mcp": "https://mcp.klaviyo.com/mcp",
     "api": "https://developers.klaviyo.com/en/reference/api_overview",
-    "openapi": "https://raw.githubusercontent.com/klaviyo/openapi/main/openapi/stable.json"
+    "openapi": "https://raw.githubusercontent.com/klaviyo/openapi/main/openapi/stable.json",
+    "skills": [
+      "https://developers.klaviyo.com/.well-known/skills/index.json"
+    ]
   },
   "domains": [
     "klaviyo.com",
@@ -64,6 +67,6 @@
     }
   ],
   "created": "2026-11-07",
-  "updated": "2026-12-22",
+  "updated": "2026-12-24",
   "version": 1
 }

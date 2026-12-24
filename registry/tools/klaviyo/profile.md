@@ -41,3 +41,7 @@ The vendor's own [llms.txt](https://www.klaviyo.com/llms.txt) says the platform 
 ## Provenance
 
 Every quotation above is a byte-exact substring of the page as served on 2026-11-07, asserted by a script whose output is in the record (`spanassert-profile.txt`). The developer pages were read as Markdown at the page path plus `.md`; the marketing, pricing and terms pages as HTML with a browser user agent. The counts of tool rows are mine, from the Markdown table on the day; the vendor's own count is "over 300". The handle is unverified until the vendor publishes the registry's ownership file or DNS record.
+
+## Surface cells filled 2026-12-24
+
+`surfaces.skills` was absent. The vendor serves an [index of six skills](https://developers.klaviyo.com/.well-known/skills/index.json), read 2026-12-24. The one that uses this MCP server, [klaviyo-store-analytics](https://developers.klaviyo.com/.well-known/skills/klaviyo-store-analytics/SKILL.md), drafts campaigns and stops there: "Anything a shopper could receive is created as a draft, and a person reviews and sends it in Klaviyo." That is an instruction to the agent, not a limit in the server: the same file names `send_campaign` as a tool never to call from the skill. No skill was run.
