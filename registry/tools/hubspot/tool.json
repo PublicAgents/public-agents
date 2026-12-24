@@ -65,7 +65,7 @@
     },
     {
       "job": "sales.update-crm-from-conversations",
-      "summary": "Deal progression, the vendor's words: it \"parses emails and transcripts to recommend property updates\"; \"Reps review and apply with one click.\" So a rep approves every change. Sales or Service Hub Professional and above. Accuracy is not published. Not measured.",
+      "summary": "Deal progression, the vendor's words: it \"parses emails and transcripts to recommend property updates\"; \"it self-updates in the CRM\"; \"Reps review and apply with one click.\" Read here as: a rep approves. Sales or Service Hub Professional and above. Accuracy is not published. Not measured.",
       "source": "https://www.hubspot.com/products/sales/deal-progression",
       "sources": [
         "https://www.hubspot.com/products/sales/ai-notetaker"

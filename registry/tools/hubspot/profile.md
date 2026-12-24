@@ -42,11 +42,11 @@ Five claimed, all the vendor's claims for features that run inside HubSpot, none
 
 Whether the MCP surface reaches any of these features is not established.
 
-**Three claims added 2026-12-24.** Versions 1 to 6 left these empty: one with "that page is still unread here", two with no reason. The pages:
+**Three claims added 2026-12-24.** Versions 1 to 6 left these empty: one page unread, two with no reason:
 
 - `sales.enrich-leads`: [data enrichment](https://www.hubspot.com/products/crm/data-enrichment) adds "industry, annual revenue, number of employees, the tools they use, job title, employer, address". The [help article](https://knowledge.hubspot.com/records/get-started-with-data-enrichment) names the sources, among them "publicly available information from across the internet"; needs Starter or above, and automatic enrichment is "turned off by default".
 - `sales.score-leads`: [lead scoring](https://www.hubspot.com/products/marketing/lead-scoring) promises to "Identify and prioritize the best leads" and help a team "shorten sales cycles and increase conversions". No lift is published. Contact scoring by rule is in "premium editions" only.
-- `sales.update-crm-from-conversations`: [deal progression](https://www.hubspot.com/products/sales/deal-progression) "parses emails and transcripts to recommend property updates"; "Reps review and apply with one click." The [notetaker](https://www.hubspot.com/products/sales/ai-notetaker) suggests "deal properties, next steps, and outcomes" and asks "before anything is written to the record". A person approves each change; nobody types it. Sales or Service Hub Professional and above.
+- `sales.update-crm-from-conversations`: [deal progression](https://www.hubspot.com/products/sales/deal-progression) "parses emails and transcripts to recommend property updates". It says both "it self-updates in the CRM" and, next, "Reps review and apply with one click." The [notetaker](https://www.hubspot.com/products/sales/ai-notetaker) suggests "deal properties, next steps, and outcomes" and asks "before anything is written to the record". Read cautiously here: a person approves, nobody types. Sales or Service Hub Professional and above.
 
 Not claimed: `cs.draft-agent-replies`; the [help desk page](https://www.hubspot.com/products/service/help-desk) says "reply recommendations" and nothing about their grounding.
 
