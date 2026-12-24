@@ -33,7 +33,10 @@
     "llmsTxt": "https://startupkit.app/llms.txt",
     "mcp": "https://startupkit.app/api/v1/mcp",
     "api": null,
-    "source": null
+    "source": null,
+    "skills": [
+      "https://startupkit.app/.well-known/agent-skills/index.json"
+    ]
   },
   "social": {
     "x": "StartupKit_app"
@@ -45,6 +48,6 @@
   "provenance": "third-party",
   "jobs": [],
   "created": "2026-11-23",
-  "updated": "2026-11-23",
-  "version": 1
+  "updated": "2026-12-24",
+  "version": 2
 }

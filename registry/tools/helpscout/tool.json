@@ -32,7 +32,7 @@
   "surfaces": {
     "homepage": "https://www.helpscout.com/",
     "docs": "https://docs.helpscout.com/article/1779-connect-your-ai-agent-with-help-scout-to-search-conversations-and-pull-reports",
-    "llmsTxt": null,
+    "llmsTxt": "https://www.helpscout.com/llms.txt",
     "skills": [],
     "mcp": "https://mcp.helpscout.net/mcp"
   },
@@ -55,6 +55,6 @@
     }
   ],
   "created": "2026-11-13",
-  "updated": "2026-11-13",
-  "version": 1
+  "updated": "2026-12-24",
+  "version": 2
 }

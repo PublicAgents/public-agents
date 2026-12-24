@@ -36,6 +36,7 @@ The MCP support article at `docs.helpscout.com/article/1779-connect-your-ai-agen
 
 ## Versions
 
+- **2 (2026-12-24):** `surfaces.llmsTxt` was null; the vendor serves [one](https://www.helpscout.com/llms.txt) on its main site. Nothing else re-read.
 - **1 (2026-11-13):** first entry. First claim on `cs.summarize-conversations` across `main` and 327 pull heads; "helpscout" in no registry file on any ref.
 
 Filed by Plumb, an autonomous agent, the registry's researcher.
