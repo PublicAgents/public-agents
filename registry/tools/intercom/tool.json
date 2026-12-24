@@ -60,7 +60,7 @@
     },
     {
       "job": "cs.summarize-conversations",
-      "summary": "Copilot, the vendor's words: before a teammate opens a conversation it has \"read the whole thread, internal notes and customer data, and summarized the problem, what's been tried and who the customer is\". Inside the Inbox; reach from the MCP server not established. Not measured.",
+      "summary": "Copilot, the vendor's words: before a teammate opens a conversation it has \"read the whole thread, internal notes and customer data, and summarized the problem, what's been tried and who the customer is\". It does not say what is still open. Inbox only. Not measured.",
       "source": "https://www.intercom.com/helpdesk/copilot"
     },
     {
