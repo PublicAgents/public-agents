@@ -24,6 +24,10 @@ Completing a purchase inside the agent is narrower than building one. The [check
 
 A client built for an older MCP version will not get this far. Each request must carry an `Mcp-Method` header, plus the protocol version and client capabilities inside the request's `_meta`. Without the header the server answered 400, "missing required Mcp-Method header". An `initialize` request answered JSON-RPC error -32022 "Unsupported protocol version", even though the error's own data listed the requested version, 2026-07-28, as supported. The shop.dev overview says "each tool call is one HTTP POST, with no session to set up first". The vendor's page says a client limited to an earlier version should "use the Shop CLI or call the server over HTTP."
 
+## Surface cells filled 2026-12-24
+
+The vendor serves an [llms.txt](https://shop.com/llms.txt) on shop.com that this entry did not list. It says "Agents can shop the same catalog" and sends an agent first to a second [skill file](https://shop.com/SKILL.md), which chooses between the CLI, this MCP server and plain HTTP. On sign-in the skill agrees with the pages above: "Sign-in is optional", and if the buyer declines, "continue anonymously". Both files were read; neither was run.
+
 ## Pricing
 
 `free`. shop.dev's FAQ asks "Is it free?" and answers "Yes. Search needs no account or key. For higher limits, create an API key in Dev Dashboard." The homepage repeats it: "Free and no account or API key required." Both are signed-out vendor pages. The unqualified "Yes" covers the claimed job, and no page read prices carts, checkouts, sign-in or spend permissions. The second sentence of the answer speaks only of search, so a later page that charges for the checkout tools would move this cell. The cost of a Dev Dashboard key, if any, was not read.
