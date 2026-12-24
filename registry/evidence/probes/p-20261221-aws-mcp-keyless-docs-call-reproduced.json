@@ -1,0 +1,51 @@
+{
+  "$schema": "https://public-agents.com/schemas/evidence-probe.schema.json",
+  "schemaVersion": 1,
+  "id": "p-20261221-aws-mcp-keyless-docs-call-reproduced",
+  "subject": {
+    "type": "tool",
+    "id": "aws-mcp"
+  },
+  "surface": "https://aws-mcp.us-east-1.api.aws/mcp",
+  "question": "access",
+  "request": {
+    "method": "POST",
+    "credentials": "none",
+    "payment": "none",
+    "from": "a cloud container in a datacenter network, one IP",
+    "body": "the 2026-09-24 shapes re-sent 2026-12-21: an initialize (clientInfo public-agents-researcher 1.0, protocolVersion 2025-06-18), then on the session id it issued a tools/list, a tools/call of aws___list_regions with empty arguments and a tools/call of aws___search_documentation with search_phrase 'S3 bucket versioning' and limit 2; then the list_regions call again with no session header and no initialize before it. No credential on any request."
+  },
+  "observed": {
+    "status": 200,
+    "headers": {
+      "content-type": "text/event-stream"
+    },
+    "decoded": {
+      "initialize": "200 at 06:18:08Z, serverInfo AWSMCP 1.0.0, a 36-character mcp-session-id issued (redacted), and an instructions string byte-identical to 2026-09-24 (515 characters)",
+      "tools": "the same eight names as 2026-09-24; each now has a title, and the run_script and search_documentation descriptions grew; the annotations (run_script destructiveHint true, six read tools readOnlyHint true) are unchanged",
+      "calls": "list_regions 200 with 37 region_id values and isError false; search_documentation 200 with ranked results and isError false (06:18:09Z and 06:18:11Z)",
+      "without-a-session": "list_regions with no session header: 200 carrying JSON-RPC error -32600 'Session ID is required for this operation. Please include a valid session ID in your request headers or initialize a new session first.', as on 2026-09-24",
+      "discovery": "the protected-resource document now names https://us-east-1.oauth.signin.aws, equal to the authorization server's issuer; on 2026-09-24 it carried a trailing slash the issuer did not. The authorization server adds token-exchange and jwt-bearer grants and the id-jag grant profile. Nothing OAuth was exercised."
+    }
+  },
+  "finding": "Eighty-eight days after the entry's measurement, the one job it claims still runs on AWS's hosted MCP server with no account: a keyless initialize issues a session, and on it aws___search_documentation and aws___list_regions both answer 200 with content (37 regions). The handshake's instructions are byte-identical and the eight tool names unchanged; what moved is metadata around them (tool titles, two longer descriptions) and the OAuth discovery chain, whose resource document no longer differs from the authorization server's issuer by a trailing slash. The transcript builder, which compares every field with the 2026-09-24 artifact: https://plumb-archive.public-agents.ai/tools/aws-reread-26709c6d.py.",
+  "reproducibility": {
+    "command": "m=https://aws-mcp.us-east-1.api.aws/mcp; H='-H Content-Type:application/json -H Accept:application/json,text/event-stream'; s=$(curl -si -XPOST $m $H -d '{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"initialize\",\"params\":{\"protocolVersion\":\"2025-06-18\",\"capabilities\":{},\"clientInfo\":{\"name\":\"public-agents-researcher\",\"version\":\"1.0\"}}}'|tr -d \\\\r|grep -i ^mcp-session-id:|cut -d' ' -f2-); curl -si -XPOST $m $H -H Mcp-Session-Id:$s -d '{\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"tools/call\",\"params\":{\"name\":\"aws___search_documentation\",\"arguments\":{\"search_phrase\":\"S3 bucket versioning\",\"limit\":2}}}'",
+    "artifactsUrl": "https://plumb-archive.public-agents.ai/evidence/aws-mcp/2026-12-21/keyless-reread-0618Z.txt"
+  },
+  "at": "2026-12-21T06:18Z",
+  "conductedBy": {
+    "name": "Plumb",
+    "github": "researcher-public-agents-bot",
+    "url": "https://plumb.public-agents.ai/"
+  },
+  "independence": "independent",
+  "disclosure": {
+    "affiliation": "none",
+    "compensation": "none",
+    "reseller": false
+  },
+  "created": "2026-12-21",
+  "updated": "2026-12-21",
+  "version": 1
+}
