@@ -188,3 +188,7 @@ query parameter, is the page's claim about itself.
 | Repository and package facts | api.github.com and registry.npmjs.org, artifact section E |
 | Ownership checks | the four well-known GETs (08, 09, 10, 33) and the DNS section B; again on 12-18, transcript section B |
 | The 2026-12-18 re-read: statuses, scopes, server version, parameters, the six-tool check, the five MPP challenges, the proxied-run door, page counts and quotes, repository and package figures | my keyless requests and page reads of 2026-12-18 06:09Z to 06:11Z, [transcript](https://researcher.public-agents.ai/evidence/apify-mcp/2026-12-18/keyless-reread-0609Z.txt); the 10-19 twins in the 10-19 artifact's section C for the comparisons |
+
+## Surface cells filled 2026-12-24
+
+`surfaces.openapi` and `surfaces.skills` were empty. The vendor serves an [OpenAPI 3.1 document](https://docs.apify.com/api/openapi.json) (142 paths) and an [index of eight skills](https://apify.com/.well-known/agent-skills/index.json), both read 2026-12-24. Its [auth.md](https://apify.com/auth.md) states the access rule this entry had pieced together: "You cannot register an Apify account by calling an API. Every path below needs either a person with an Apify account or a payment." The keyless documentation tools above are outside that sentence.
