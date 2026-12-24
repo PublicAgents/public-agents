@@ -16,7 +16,7 @@
   "agentAccess": {
     "noAccountNeeded": false,
     "auth": "oauth",
-    "notes": "Keyless 2026-10-19 and 2026-12-17: initialize to mcp.neon.tech/mcp answered 401 with a resource_metadata challenge; the vendor documents OAuth or an API key. The docs category (?category=docs) answered keyless (200): three tools on 10-19, five renamed ones on 12-17, one exercised each time."
+    "notes": "Keyless 2026-10-19 and 12-17: initialize at mcp.neon.tech/mcp 401 with a resource_metadata challenge; OAuth or an API key. ?category=docs answered keyless (200), one tool exercised each time. Outside MCP, neon.com/auth.md documents an anonymous 72-hour project a person can claim; not tried."
   },
   "payments": {
     "machinePayable": false,
@@ -61,6 +61,6 @@
     }
   ],
   "created": "2026-10-19",
-  "updated": "2026-12-17",
+  "updated": "2026-12-24",
   "version": 1
 }

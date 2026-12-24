@@ -114,6 +114,10 @@ Skills and the `neon` CLI (npm `neon` 8.8.0, 2026-10-16) are named as
 surfaces and not described. Whether the docs tools answer from the public
 `llms.txt` index or from somewhere else is not measured.
 
+## An agent with no account, read 2026-12-24
+
+The MCP server still needs a grant or a key, so `noAccountNeeded` stays false. Neon now documents a way round it. Its [auth.md](https://neon.com/auth.md) tells an agent: "You need a Neon project and no human is signed in. Provision now." One anonymous `POST` to `claimable.neon.tech/v1/agent/identity`, or `neon claim create`, returns a Postgres project and a credential. The same file says "an unclaimed project is deleted 72 hours after it was created"; a person keeps it by claiming it ([reference](https://neon.com/docs/reference/claimable-neon)). The authorization-server document at that host lists `anonymous` as its one identity type. These are the vendor's words; no project was created, and no page read says the credential opens the MCP server.
+
 ## Provenance
 
 | Claim | Where it came from |
