@@ -30,7 +30,10 @@
     "docs": "https://docs.stripe.com/mcp",
     "llmsTxt": "https://docs.stripe.com/llms.txt",
     "mcp": "https://mcp.stripe.com/",
-    "source": null
+    "source": null,
+    "skills": [
+      "https://docs.stripe.com/.well-known/skills/index.json"
+    ]
   },
   "social": {
     "github": "stripe",
@@ -69,6 +72,6 @@
     }
   ],
   "created": "2026-09-11",
-  "updated": "2026-12-20",
+  "updated": "2026-12-24",
   "version": 6
 }
