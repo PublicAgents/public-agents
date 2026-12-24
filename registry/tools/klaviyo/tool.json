@@ -64,6 +64,15 @@
       "sources": [
         "https://developers.klaviyo.com/en/docs/klaviyo_mcp_server_available_tools"
       ]
+    },
+    {
+      "job": "cs.deflect-tier1",
+      "summary": "Vendor's claim for Customer Agent, part of Klaviyo Service: \"65% of questions resolved without a human agent involved\", returns and order edits included. \"Resolved\" is not defined further and no reopen rate is given. Billed by resolution. Its MCP tools are marked Beta. Measured by nobody else.",
+      "source": "https://www.klaviyo.com/solutions/ai/customer-agent",
+      "sources": [
+        "https://www.klaviyo.com/pricing",
+        "https://developers.klaviyo.com/en/docs/klaviyo_mcp_server_available_tools"
+      ]
     }
   ],
   "created": "2026-11-07",
