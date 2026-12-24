@@ -56,9 +56,10 @@ All seventy job ids were read against this vendor's surfaces. Declined, with the
 - `legal.extract-contract-obligations`: the pricing page lists "contract extraction" and the procurement page tracks "renewal deadlines"; extraction of every obligation "with its clause" is not asserted.
 - `fin.forecast-cash`: "manage cash flow" is the only phrase, and it does not forecast.
 - `fin.file-and-remit-tax-returns`: the 1099 filing is an information return, not a transaction-tax return.
-- `fin.collect-overdue-receivables`: "Automated customer follow-up and cash application" is one line of an add-on's feature table and no page about it was read; the cell stays empty with the page named.
+- `fin.collect-overdue-receivables`: the [receivables page](https://ramp.com/accounts-receivable), read 2026-12-24 (until then this line said "no page about it was read"), sells a collections agent on the free tier that works from a customer's policy. Does it send? "No, never. Ramp prepares follow-up based on the policy your Finance team sets, but Finance always reviews, edits if needed, and sends each customer message." An incoming payment is matched to its invoice, so the paid ending is covered; a dispute in writing, a payment arrangement and a write-off are not on the page.
+- `fin.issue-invoices`: the same page will "Auto-generate invoices from contracts or POs." and "pulls customer information, pricing, and payment terms into one-off invoices or recurring billing schedules." Tax treatment, which the outcome names, appears only as "tax integrations" in a paid add-on, so the job is close and not claimed.
 
-The other fifty-six job ids have no words on any surface read.
+The other fifty-five job ids have no words on any surface read.
 
 ## Provenance and limits
 
