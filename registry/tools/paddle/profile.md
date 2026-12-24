@@ -49,3 +49,7 @@ Pages on `www.paddle.com` load a client-side A/B testing script (VWO). Three fet
 | www.paddle.com/pricing | 200 | 791,598 | `80f305916318a4b6` |
 
 Re-read 2026-12-10 12:12Z to 12:13Z: the MSA answered 200 with "Last updated: 3 December 2026", and clause 10.1 changed as quoted above. Every other quotation here, the 229 and 23 rows of the countries table, and the MCP server's 401 with the same challenge and body were unchanged.
+
+## Surface cells filled 2026-12-24
+
+`surfaces.skills` was empty. The vendor serves an [index of fourteen skills](https://developer.paddle.com/.well-known/agent-skills/index.json), read 2026-12-24, on checkout, webhooks, catalog setup and subscription changes. The [catalog skill](https://developer.paddle.com/.well-known/skills/paddle-catalog-setup/SKILL.md) tells an agent to "try MCP tools first, then the Paddle CLI". No skill was run.

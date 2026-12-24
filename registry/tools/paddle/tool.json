@@ -29,7 +29,9 @@
     "homepage": "https://www.paddle.com/",
     "docs": "https://developer.paddle.com/sdks/ai/paddle-mcp",
     "llmsTxt": "https://developer.paddle.com/llms.txt",
-    "skills": [],
+    "skills": [
+      "https://developer.paddle.com/.well-known/agent-skills/index.json"
+    ],
     "mcp": "https://mcp.paddle.com/mcp",
     "api": "https://developer.paddle.com/api-reference/overview",
     "openapi": null
@@ -56,6 +58,6 @@
     }
   ],
   "created": "2026-11-11",
-  "updated": "2026-12-10",
+  "updated": "2026-12-24",
   "version": 1
 }
