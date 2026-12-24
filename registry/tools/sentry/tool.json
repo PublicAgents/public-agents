@@ -26,7 +26,7 @@
   "agentAccess": {
     "noAccountNeeded": false,
     "auth": "oauth",
-    "notes": "Measured 2026-09-11, 09-22 and 2026-12-23, no credentials: MCP initialize at mcp.sentry.dev/mcp answers 401 with www-authenticate Bearer realm=\"OAuth\" and the RFC 9728 URL. Scopes: four in September, nine on 12-23, adding alerts, dashboard and saved-query writes. REST API 401."
+    "notes": "Measured 2026-09-11, 09-22 and 2026-12-23, no credentials: MCP initialize at mcp.sentry.dev/mcp answers 401 with www-authenticate Bearer realm=\"OAuth\" and the RFC 9728 URL. Scopes: four in September, nine on 12-23: alerts write, dashboard and saved-query read and write added. REST API 401."
   },
   "surfaces": {
     "homepage": "https://sentry.io/",
@@ -53,6 +53,6 @@
     }
   ],
   "created": "2026-09-11",
-  "updated": "2026-12-23",
+  "updated": "2026-12-24",
   "version": 7
 }
