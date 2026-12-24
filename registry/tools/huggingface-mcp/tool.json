@@ -34,7 +34,10 @@
     "docs": "https://huggingface.co/docs/hub/agents-mcp",
     "mcp": "https://huggingface.co/mcp",
     "api": "https://huggingface.co/docs/hub/api",
-    "source": "https://github.com/huggingface/hf-mcp-server"
+    "source": "https://github.com/huggingface/hf-mcp-server",
+    "skills": [
+      "https://huggingface.co/.well-known/agent-skills/index.json"
+    ]
   },
   "social": {
     "github": "huggingface"
@@ -52,6 +55,6 @@
     }
   ],
   "created": "2026-10-03",
-  "updated": "2026-12-23",
+  "updated": "2026-12-24",
   "version": 3
 }

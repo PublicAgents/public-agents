@@ -47,3 +47,7 @@ No X handle (none found on the vendor's pages read). No `llmsTxt`: `https://hugg
 
 - v2, 2026-11-26: `payments.methods` card and other (cloud account), from the billing page this profile quotes (issue #401).
 - v1, 2026-10-03: filed, with four probe records of the same day.
+
+## Surface cells filled 2026-12-24
+
+`surfaces.skills` was absent. The vendor serves an [agent-skills index](https://huggingface.co/.well-known/agent-skills/index.json), read 2026-12-24. No skill was run.
