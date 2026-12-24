@@ -34,10 +34,12 @@
     "homepage": "https://monday.com/",
     "docs": "https://developer.monday.com/api-reference/docs/mondaycom-mcp",
     "llmsTxt": "https://developer.monday.com/api-reference/llms.txt",
-    "skills": [],
+    "skills": [
+      "https://monday.com/.well-known/agent-skills/index.json"
+    ],
     "mcp": "https://mcp.monday.com/mcp",
     "api": "https://developer.monday.com/api-reference/docs/authentication",
-    "openapi": null,
+    "openapi": "https://monday.com/openapi.json",
     "source": "https://github.com/mondaycom/mcp"
   },
   "social": {
@@ -53,6 +55,6 @@
   "provenance": "third-party",
   "jobs": [],
   "created": "2026-10-19",
-  "updated": "2026-12-19",
+  "updated": "2026-12-24",
   "version": 1
 }

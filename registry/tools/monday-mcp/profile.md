@@ -154,3 +154,7 @@ isolation claims are the vendor's words about itself.
 | Billing and the legal entity | the [Terms of Service](https://monday.com/l/legal/tos/), tags stripped (artifact section D) |
 | Repository and package facts | api.github.com and registry.npmjs.org, artifact section E |
 | Ownership checks | the three well-known GETs (12, 13, 14) and the DNS section B |
+
+## Surface cells filled 2026-12-24
+
+`surfaces.openapi` and `surfaces.skills` were empty. The vendor serves an [OpenAPI document](https://monday.com/openapi.json) of two paths (the GraphQL endpoint and its schema) and an [index of two skills](https://monday.com/.well-known/agent-skills/index.json), read 2026-12-24. The [signup skill](https://monday.com/.well-known/agent-skills/signup-for-agents/SKILL.md) settles whether an agent can open its own account: "The account is created by your human, in a browser, in about two minutes."
