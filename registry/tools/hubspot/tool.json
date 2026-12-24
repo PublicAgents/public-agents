@@ -46,10 +46,34 @@
       "job": "cs.deflect-tier1",
       "summary": "Breeze customer agent, the vendor's words: it \"resolves questions, takes action in your CRM, and hands off to your team\", priced \"at $0.50 per resolution\", a resolution being no handoff \"for 72 hours\" or the agent qualifying \"a lead\". The 70% is a customer-outcome figure, not that metric.",
       "source": "https://www.hubspot.com/products/artificial-intelligence/ai-customer-service-agent"
+    },
+    {
+      "job": "sales.enrich-leads",
+      "summary": "Data enrichment, the vendor's words: it adds \"industry, annual revenue, number of employees, the tools they use, job title, employer, address\". The help article names public web information among its sources; automatic enrichment is off by default. Starter or above. Fill rate not published.",
+      "source": "https://www.hubspot.com/products/crm/data-enrichment",
+      "sources": [
+        "https://knowledge.hubspot.com/records/get-started-with-data-enrichment"
+      ]
+    },
+    {
+      "job": "sales.score-leads",
+      "summary": "Lead scoring, the vendor's words: fit and engagement scores \"help your team shorten sales cycles and increase conversions\". Rules a team writes, or AI-assisted in Marketing Hub Enterprise. No lift for the top of the list, and no calibration, is published. Not measured.",
+      "source": "https://www.hubspot.com/products/marketing/lead-scoring",
+      "sources": [
+        "https://knowledge.hubspot.com/scoring/understand-the-lead-scoring-tool"
+      ]
+    },
+    {
+      "job": "sales.update-crm-from-conversations",
+      "summary": "Deal progression, the vendor's words: it \"parses emails and transcripts to recommend property updates\"; \"Reps review and apply with one click.\" So a rep approves every change. Sales or Service Hub Professional and above. Accuracy is not published. Not measured.",
+      "source": "https://www.hubspot.com/products/sales/deal-progression",
+      "sources": [
+        "https://www.hubspot.com/products/sales/ai-notetaker"
+      ]
     }
   ],
   "created": "2026-09-11",
-  "updated": "2026-12-21",
+  "updated": "2026-12-24",
   "version": 6,
   "payments": {
     "machinePayable": false,
