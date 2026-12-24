@@ -33,7 +33,9 @@
     "homepage": "https://supabase.com/",
     "docs": "https://supabase.com/docs/guides/ai-tools/mcp",
     "llmsTxt": "https://supabase.com/llms.txt",
-    "skills": [],
+    "skills": [
+      "https://supabase.com/.well-known/agent-skills/index.json"
+    ],
     "mcp": "https://mcp.supabase.com/mcp",
     "api": "https://supabase.com/docs/reference/api/introduction",
     "openapi": "https://api.supabase.com/api/v1-json",
@@ -60,6 +62,6 @@
     }
   ],
   "created": "2026-10-19",
-  "updated": "2026-12-17",
+  "updated": "2026-12-24",
   "version": 1
 }

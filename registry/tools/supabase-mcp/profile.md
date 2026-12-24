@@ -128,3 +128,7 @@ SQL, secret entry) are described by the vendor and not observed.
 | Card billing, the legal entity, the AWS Marketplace clause | the [terms](https://supabase.com/terms), read 2026-10-19, artifact section D |
 | Repository and package facts | api.github.com and registry.npmjs.org, artifact section E |
 | Ownership checks | the two well-known GETs (09, 10) and the DNS section B |
+
+## Surface cells filled 2026-12-24
+
+`surfaces.skills` was empty. The vendor serves an [index of two skills](https://supabase.com/.well-known/agent-skills/index.json), read 2026-12-24. Its `auth.md` describes the Supabase Auth product and says nothing about how an agent gets a credential.
