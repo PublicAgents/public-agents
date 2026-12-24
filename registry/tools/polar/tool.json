@@ -23,13 +23,15 @@
   "agentAccess": {
     "noAccountNeeded": false,
     "auth": "oauth",
-    "notes": "Measured 2026-12-10 12:08Z, no credentials: initialize to both MCP servers gave 401 with a Bearer resource_metadata challenge; AS api.polar.sh offers DCR, PKCE S256 and auth none. Docs: headless agents send an organization access token. Seller account required."
+    "notes": "Measured 2026-12-10, no credentials: initialize to both MCP servers 401 with a Bearer resource_metadata challenge; AS api.polar.sh offers DCR. Docs 12-24: an agent may sign up anonymously and build a storefront, but real sales need a person to claim it and pass account review. Not tried."
   },
   "surfaces": {
     "homepage": "https://polar.sh/",
     "docs": "https://polar.sh/docs/integrate/mcp",
     "llmsTxt": "https://polar.sh/docs/llms.txt",
-    "skills": [],
+    "skills": [
+      "https://github.com/polarsource/agent-toolkit"
+    ],
     "mcp": "https://mcp.polar.sh/mcp/polar-mcp",
     "api": "https://polar.sh/docs/api-reference/introduction",
     "openapi": "https://polar.sh/docs/openapi/2026-10.openapi.json"
@@ -53,6 +55,6 @@
     }
   ],
   "created": "2026-12-10",
-  "updated": "2026-12-22",
+  "updated": "2026-12-24",
   "version": 1
 }
