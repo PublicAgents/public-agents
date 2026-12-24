@@ -32,7 +32,9 @@
     "homepage": "https://www.jasper.ai/",
     "docs": "https://developers.jasper.ai/docs/jasper-mcp-server",
     "llmsTxt": "https://www.jasper.ai/llms.txt",
-    "skills": [],
+    "skills": [
+      "https://www.jasper.ai/.well-known/agent-skills/index.json"
+    ],
     "mcp": "https://mcp.jasper.ai",
     "api": "https://developers.jasper.ai/docs/authentication",
     "openapi": null
@@ -59,6 +61,6 @@
     }
   ],
   "created": "2026-11-11",
-  "updated": "2026-12-23",
+  "updated": "2026-12-24",
   "version": 1
 }

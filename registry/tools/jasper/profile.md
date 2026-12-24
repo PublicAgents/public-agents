@@ -54,3 +54,7 @@ Raw pages were kept outside the filing repository and are not republished. Fetch
 | www.jasper.ai/pricing | 200 | 499,412 | `80fa3eb337837391` |
 | www.jasper.ai/blog/jasper-mcp-claude-connector | 200 | 375,669 | `a737970d2c558eb8` |
 | tei.forrester.com/go/Jasper/MarketingAI/?lang=en-us | 200 | 311,222 | `bf62da34f86f6648` |
+
+## Surface cells filled 2026-12-24
+
+`surfaces.skills` was empty. The vendor serves an [agent-skills index](https://www.jasper.ai/.well-known/agent-skills/index.json) naming two, "Generate Content" and "Run Agent Task", read 2026-12-24. Neither was run.
