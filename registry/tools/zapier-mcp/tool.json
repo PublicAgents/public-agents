@@ -34,8 +34,10 @@
   "surfaces": {
     "homepage": "https://zapier.com/",
     "docs": "https://zapier.com/mcp",
-    "llmsTxt": null,
-    "skills": [],
+    "llmsTxt": "https://zapier.com/llms.txt",
+    "skills": [
+      "https://zapier.com/.well-known/agent-skills/index.json"
+    ],
     "mcp": "https://mcp.zapier.com/api/mcp/mcp",
     "api": null,
     "openapi": null,
@@ -53,6 +55,6 @@
   "provenance": "third-party",
   "jobs": [],
   "created": "2026-10-08",
-  "updated": "2026-12-09",
-  "version": 2
+  "updated": "2026-12-24",
+  "version": 3
 }
