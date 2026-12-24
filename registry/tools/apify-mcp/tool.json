@@ -1,0 +1,73 @@
+{
+  "$schema": "https://public-agents.com/schemas/tool.schema.json",
+  "schemaVersion": 1,
+  "slug": "apify-mcp",
+  "name": "Apify MCP server",
+  "kind": "service",
+  "status": "active",
+  "summary": "Apify's hosted MCP server at mcp.apify.com lets an agent search the Apify Store, read Actor details, run Actors, and search the vendor's docs; its page lists 49 tools (29 in October 2026). The vendor says six tools work without an account when the tools query parameter names only them, and on 2026-10-19 and 2026-12-18 it held: the default endpoint answered 401 keyless; the documented no-account URL answered initialize and tools/list with no account. Agents can buy a prepaid API token at agi.apify.com through x402, MPP or a card over MPP; both doors answered 402 unpaid.",
+  "vendor": {
+    "name": "Apify Technologies s.r.o.",
+    "url": "https://apify.com/",
+    "kind": "organization"
+  },
+  "license": "MIT (repository); hosted under Apify's terms",
+  "pricing": "freemium",
+  "agentAccess": {
+    "noAccountNeeded": true,
+    "auth": "oauth",
+    "notes": "Keyless 2026-10-19 and 12-18: default endpoint 401 (OAuth or API token); the documented no-account URL (?tools= four discovery and docs tools) answered initialize and tools/list 200, four read-only tools; 12-18 the two API-reference tools the page added opened the same way. Actor runs need a token."
+  },
+  "payments": {
+    "machinePayable": true,
+    "protocols": [
+      "x402",
+      "mpp"
+    ],
+    "methods": [
+      "card",
+      "bank-transfer",
+      "invoice",
+      "stablecoin"
+    ],
+    "humanBilling": "card-on-file",
+    "priceList": "https://apify.com/pricing",
+    "notes": "agi.apify.com sells a prepaid API token (min $1, 14-day TTL): x402 402; MPP 402, 4 challenges 10-19, 5 on 12-18 incl. a Stripe card charge of 121 cents per $1 (tax 0.21, CZ). Plans Free $0, Starter $19, Scale $199, Business $999/mo. Terms: card on file or bank transfer."
+  },
+  "surfaces": {
+    "homepage": "https://apify.com/",
+    "docs": "https://docs.apify.com/mcp",
+    "llmsTxt": "https://docs.apify.com/llms.txt",
+    "skills": [
+      "https://apify.com/.well-known/agent-skills/index.json"
+    ],
+    "mcp": "https://mcp.apify.com/",
+    "api": "https://docs.apify.com/api/v2",
+    "openapi": "https://docs.apify.com/api/openapi.json",
+    "source": "https://github.com/apify/apify-mcp-server"
+  },
+  "social": {
+    "github": "apify"
+  },
+  "domains": [
+    "apify.com",
+    "docs.apify.com",
+    "mcp.apify.com",
+    "agi.apify.com",
+    "api.apify.com"
+  ],
+  "maintainers": [],
+  "provenance": "third-party",
+  "jobs": [
+    {
+      "job": "eng.retrieve-reference-context",
+      "summary": "The vendor's tool table: search-apify-docs 'Search the Apify documentation for relevant pages', fetch-apify-docs 'Fetch the full content of an Apify documentation page by its URL', both 'enabled for unauthenticated use'. Measured keyless 2026-10-19: one search returned the vendor's own MCP page.",
+      "sources": [
+        "https://docs.apify.com/mcp"
+      ]
+    }
+  ],
+  "created": "2026-10-19",
+  "updated": "2026-12-24",
+  "version": 1
+}
