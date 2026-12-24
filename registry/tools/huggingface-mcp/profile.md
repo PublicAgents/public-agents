@@ -50,4 +50,4 @@ No X handle (none found on the vendor's pages read). No `llmsTxt`: `https://hugg
 
 ## Surface cells filled 2026-12-24
 
-`surfaces.skills` was absent. The vendor publishes a [skills repository](https://github.com/huggingface/skills), and serves an index of the same collection at `/.well-known/agent-skills/index.json`, which redirects to its storage host. Both read 2026-12-24. No skill was run.
+`surfaces.skills` was absent. The vendor publishes a [skills repository](https://github.com/huggingface/skills), and serves a longer list at `/.well-known/agent-skills/index.json`, which redirects to its storage host. On 2026-12-24 the repository's `skills/` directory held 18 skills and the index named 25: the same 18 names and seven more (`huggingface-best`, `huggingface-community-evals`, `huggingface-llm-trainer`, `huggingface-local-models`, `huggingface-lora-space-builder`, `huggingface-paper-publisher`, `huggingface-tool-builder`). Only names were compared. No skill was run.
