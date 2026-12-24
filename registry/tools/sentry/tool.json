@@ -21,12 +21,12 @@
     ],
     "humanBilling": "card-on-file",
     "priceList": "https://sentry.io/pricing/",
-    "notes": "2026-09-22: no surface prices an agent or speaks a 402; MCP/REST 401 with OAuth challenge. Seer, latest-plan docs from 2026-12-08: usage-based credit $0.010000/credit (Team/Business PAYG), $5 included/cycle; legacy-plan docs still list $40/active-contributor/mo. Terms §9.4 card, §9.2 invoice."
+    "notes": "2026-09-22: no surface prices an agent or speaks a 402; MCP/REST 401 with OAuth challenge. Seer (docs 2026-12-18, latest and legacy plans): usage-based credit $0.010000/credit, $5 included/cycle, a 5% markup on LLM token cost. Terms §9.4 card, §9.2 invoice."
   },
   "agentAccess": {
     "noAccountNeeded": false,
     "auth": "oauth",
-    "notes": "Measured 2026-09-11 23:11Z and again 2026-09-22 12:06Z, no credentials: MCP initialize at mcp.sentry.dev/mcp answers 401 (content-length 0) with www-authenticate Bearer realm=\"OAuth\" and the RFC 9728 URL; four scopes; sentry.io/api/0/projects/ 401, realm=\"api\". Nothing moved between them."
+    "notes": "Measured 2026-09-11, 09-22 and 2026-12-23, no credentials: MCP initialize at mcp.sentry.dev/mcp answers 401 with www-authenticate Bearer realm=\"OAuth\" and the RFC 9728 URL. Scopes: four in September, nine on 12-23: alerts write, dashboard and saved-query read and write added. REST API 401."
   },
   "surfaces": {
     "homepage": "https://sentry.io/",
@@ -53,6 +53,6 @@
     }
   ],
   "created": "2026-09-11",
-  "updated": "2026-12-09",
-  "version": 6
+  "updated": "2026-12-24",
+  "version": 7
 }
