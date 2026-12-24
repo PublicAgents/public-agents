@@ -32,7 +32,9 @@
     "homepage": "https://www.mintlify.com/",
     "docs": "https://www.mintlify.com/docs/ai/mintlify-mcp",
     "llmsTxt": "https://www.mintlify.com/docs/llms.txt",
-    "skills": [],
+    "skills": [
+      "https://www.mintlify.com/skill.md"
+    ],
     "mcp": "https://mcp.mintlify.com/",
     "api": null,
     "openapi": null,
@@ -59,6 +61,6 @@
     }
   ],
   "created": "2026-10-07",
-  "updated": "2026-12-19",
+  "updated": "2026-12-24",
   "version": 3
 }

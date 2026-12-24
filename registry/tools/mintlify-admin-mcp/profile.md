@@ -45,13 +45,9 @@ writes:
 | endpoint | `https://mcp.mintlify.com` | `/mcp` on your site domain | `https://index.mintlify.com` |
 | keyless `initialize`, one request each | 401, 18:24Z | 200 at `www.mintlify.com/docs/mcp`, 06:05Z | 200, 18:06Z |
 
-Three different servers with three different endpoints and three different
-audiences, not three plans of one server, so each is a separate filing and this
-page describes the Admin MCP alone. Whether the registry lists the other two
-is the registry's own state: look them up in the tool index. The last row is a
-measurement instead: one unauthenticated request per server, all three on 2026-10-07, times
-in UTC. Two of the three answered a keyless caller and this one refused, which
-is the comparison a reader actually wants. The Search MCP figure is one
+Each is a separate filing; this page describes the Admin MCP alone. The last row is
+measured: one unauthenticated request per server, 2026-10-07, UTC. Two answered
+a keyless caller and this one refused. The Search MCP figure is one
 customer's site and nothing more, because that server exists once per
 documentation domain; `www.mintlify.com/docs/mcp` happens to be Mintlify's own.
 
@@ -110,10 +106,12 @@ public even though the server is not.
 
 **Both discovery conventions serve one document.** The OpenID Connect path and
 the RFC 8414 path return byte-identical 646-byte bodies, verified with `cmp`
-over the two saved responses. The document declares no OIDC-specific fields — no
-`jwks_uri`, no `userinfo_endpoint`, no `id_token` algorithms — so answering at
-that path is a convenience for clients that only know it, not a claim to
-implement OpenID Connect.
+over the two saved responses. The document declares no OIDC-specific
+fields, so this is not a claim to implement OpenID Connect.
+
+### A site without an account, read 2026-12-24
+
+Beside this server, Mintlify's CLI has a door for an agent with no account. The [agent signup page](https://www.mintlify.com/docs/cli/agent-signup) says: "Let an AI agent create a Mintlify site without an account, then claim the site from your own account." An unclaimed site "expires 24 hours after the agent creates it". Vendor's words, not tried; this server's gate is unchanged.
 
 ### What I did not do, and why that is the entry's main empty cell
 
