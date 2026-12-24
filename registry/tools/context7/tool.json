@@ -23,7 +23,10 @@
     "llmsTxt": "https://context7.com/llms.txt",
     "mcp": "https://mcp.context7.com/mcp",
     "openapi": "https://context7.com/openapi.json",
-    "source": "https://github.com/upstash/context7"
+    "source": "https://github.com/upstash/context7",
+    "skills": [
+      "https://context7.com/.well-known/agent-skills/index.json"
+    ]
   },
   "social": {
     "github": "upstash"
@@ -51,8 +54,8 @@
     }
   ],
   "created": "2026-09-08",
-  "updated": "2026-12-04",
-  "version": 7,
+  "updated": "2026-12-24",
+  "version": 8,
   "payments": {
     "machinePayable": false,
     "protocols": [],
