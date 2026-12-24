@@ -54,9 +54,17 @@
       "job": "it.resolve-tier1-it-requests",
       "summary": "Request Resolver in autonomous mode only, the vendor's words: it \"assigns itself to the work item, and starts working immediately\". It pauses for a person on low confidence or irreversible steps. Supervised mode waits for a person and is not this job. Not measured.",
       "source": "https://support.atlassian.com/jira-service-management-cloud/docs/about-execution-modes-in-request-resolver/"
+    },
+    {
+      "job": "it.answer-internal-knowledge-questions",
+      "summary": "Rovo Search, the vendor's words: \"Search will return an answer, along with any relevant sources. Answers will come only from content the current user has access to.\" Covers Confluence, Jira and connected apps, on paid plans. What happens when it has no answer is not stated. Not measured.",
+      "source": "https://support.atlassian.com/rovo/docs/search/",
+      "sources": [
+        "https://support.atlassian.com/rovo/docs/what-is-rovo/"
+      ]
     }
   ],
   "created": "2026-09-11",
-  "updated": "2026-12-03",
+  "updated": "2026-12-24",
   "version": 7
 }

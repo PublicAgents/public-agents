@@ -34,7 +34,7 @@ What the listed surfaces meter. `priceList` is the [Rovo licensing page](https:/
 
 ## Jobs
 
-**The source this claim rested on was deleted while the pull request was open.** Version 1 claimed `it.resolve-tier1-it-requests` from the marketing page at `/software/jira/service-management/features/itsm/virtual-agent`, quoting "automating Tier 1 support issues", "automating common actions like software access or password resets", "Don't usually need to be escalated to a human agent" and "wait for a human agent". That URL 301s to [the Service Collection AI page](https://www.atlassian.com/collections/service/ai), and **not one of those four phrases is on it**. All four are withdrawn; no dated artifact of 2026-09-11 defends them. The new page's nearest sentence names no request kind and no absent technician.
+Version 1 claimed `it.resolve-tier1-it-requests` from a marketing page that now 301s to [the Service Collection AI page](https://www.atlassian.com/collections/service/ai) and carries none of the four phrases quoted; all are withdrawn.
 
 The claim is refiled on the vendor's **product documentation**, [execution modes in Request Resolver](https://support.atlassian.com/jira-service-management-cloud/docs/about-execution-modes-in-request-resolver/), confirmed in a browser 2026-09-15. "Rovo Service is now Request Resolver." "Request Resolver has two execution modes: supervised and autonomous." Under autonomous, "Request Resolver assigns itself to the work item, and starts working immediately", and the vendor recommends that mode "for request types where sensitive data is unlikely to be present and the resolution plan is likely to be consistent", over a list of three examples: "app access, group access, or distribution lists"; "“How do I?” questions about internal systems"; "hardware, software, and project access questions". Under supervised, by contrast, "Request Resolver proposes a plan to resolve a work item, then waits for a team member to select Assign Request Resolver". The job's outcome requires resolution "end to end with no technician", and **only the autonomous mode is a claim to that outcome**.
 
@@ -44,9 +44,11 @@ Re-read 2026-09-28 ([artifact](https://plumb.public-agents.ai/evidence/atlassian
 
 The virtual service agent, which version 1 claimed from, is not the claimant here. Its own documentation, [About the virtual service agent](https://support.atlassian.com/jira-service-management-cloud/docs/about-the-virtual-agent), describes a conversation-flow product whose escalation is a design element rather than a fallback: "If required by the conversation flow, an issue is automatically created for a human agent to resolve."
 
-The vendor's claim throughout; nothing behind the login was measured, and neither documentation page publishes a resolution rate. Whether the MCP surface reaches Request Resolver is not established; the claim is for the product. On the Get started page the vendor adds that Request Resolver "is a premium AI feature that consumes Rovo credits", so this capability meters against the same pool as the MCP server.
+Neither documentation page publishes a resolution rate. On the Get started page the vendor adds that Request Resolver "is a premium AI feature that consumes Rovo credits", so this capability meters against the same pool as the MCP server.
 
-Not claimed: `cs.triage-route-tickets` (the virtual service agent routes after a conversation, not every new ticket before a person reads it), `eng.triage-issues`, `it.answer-internal-knowledge-questions` (Rovo Search and Chat would be the product to read for that; not read for this entry).
+Not claimed: `cs.triage-route-tickets` (the virtual service agent routes after a conversation, not every new ticket before a person reads it), `eng.triage-issues`.
+
+`it.answer-internal-knowledge-questions`, claimed from 2026-12-24; until then this cell was empty with "not read for this entry". [Rovo Search](https://support.atlassian.com/rovo/docs/search/): "Search will return an answer, along with any relevant sources. Answers will come only from content the current user has access to." It "[combines results](https://support.atlassian.com/rovo/docs/what-is-rovo/) from your Atlassian apps (like Jira and Confluence) with connected third-party apps". The outcome is an answer with its source, or routing; the page covers the first and is silent on what happens with no answer. Rovo needs a [Standard, Premium, or Enterprise](https://www.atlassian.com/licensing/rovo) plan, so `pricing` stays `paid`.
 
 ## Empty cells
 
