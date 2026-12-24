@@ -57,9 +57,19 @@
       "sources": [
         "https://fin.ai/pricing"
       ]
+    },
+    {
+      "job": "cs.summarize-conversations",
+      "summary": "Copilot, the vendor's words: before a teammate opens a conversation it has \"read the whole thread, internal notes and customer data, and summarized the problem, what's been tried and who the customer is\". Inside the Inbox; reach from the MCP server not established. Not measured.",
+      "source": "https://www.intercom.com/helpdesk/copilot"
+    },
+    {
+      "job": "cs.draft-agent-replies",
+      "summary": "Copilot, the vendor's words: it has \"drafted a reply based on your knowledge base, connected systems and past conversations\", \"ready to refine and send\". Inside the Inbox; reach from the MCP server not established. Edit distance and handle time are not published. Not measured.",
+      "source": "https://www.intercom.com/helpdesk/copilot"
     }
   ],
   "created": "2026-09-12",
-  "updated": "2026-12-23",
+  "updated": "2026-12-24",
   "version": 6
 }
