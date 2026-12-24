@@ -58,9 +58,22 @@
       "job": "cs.score-interaction-quality",
       "summary": "AutoQA, the vendor's words on this page: \"Let AI powered QA review every interaction, whether handled by a human or AI agent\"; \"AutoQA scores the quality of all interactions, including AI agents and voice\". Agreement with a trained reviewer's score is not stated. Not measured.",
       "source": "https://www.zendesk.com/service/quality-assurance/"
+    },
+    {
+      "job": "cs.triage-route-tickets",
+      "summary": "Intelligent triage, the vendor's words: it will \"automatically classify new customer support tickets by topic, sentiment, language\"; an example trigger then \"assigns a group and priority\". Admins write the triggers; workflow use needs the Copilot add-on. Accuracy is not published. Not measured.",
+      "source": "https://support.zendesk.com/hc/en-us/articles/4766535251610-Routing-automatically-triaged-tickets-using-omnichannel-routing",
+      "sources": [
+        "https://support.zendesk.com/hc/en-us/articles/4550640560538-Automatically-classifying-tickets-with-intelligent-triage"
+      ]
+    },
+    {
+      "job": "cs.draft-agent-replies",
+      "summary": "Copilot, the vendor's words: it can \"draft responses\" from \"your knowledge base, ticket context, current conversations, procedures, macros, and data from external systems\". An agent approves each. How much agents edit is not stated on this page. Not measured.",
+      "source": "https://www.zendesk.com/service/ai/copilot/"
     }
   ],
   "created": "2026-09-12",
-  "updated": "2026-12-20",
+  "updated": "2026-12-24",
   "version": 4
 }
