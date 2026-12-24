@@ -28,9 +28,10 @@
   "surfaces": {
     "homepage": "https://linksquares.com/",
     "docs": "https://help.linksquares.com/hc/en-us/articles/20684430843031-LinkSquares-API-High-Level-Use-Cases",
-    "llmsTxt": null,
+    "llmsTxt": "https://linksquares.com/llms.txt",
     "skills": [],
-    "mcp": "https://ai-chat-service.linksquares.com/v1/mcp/external"
+    "mcp": "https://ai-chat-service.linksquares.com/v1/mcp/external",
+    "openapi": "https://linksquares.com/openapi.json"
   },
   "domains": [
     "linksquares.com",
@@ -43,7 +44,7 @@
   "jobs": [
     {
       "job": "legal.extract-contract-obligations",
-      "summary": "Contract Intelligence says it automatically extracts 120+ data points from every agreement into a searchable register. Seam: the MCP connector's 14 tools create/search/intake, exposing no obligation register (reached via the Analyze API); no page says an obligation carries its clause. Not measured.",
+      "summary": "Contract Intelligence says it automatically extracts 120+ data points from every agreement into a searchable register. The MCP connector's 14 tools expose no register. The public API schema returns extracted terms (id, name, value, kind, status) with no link to a clause. Not measured.",
       "source": "https://linksquares.com/contract-intelligence/",
       "sources": [
         "https://claude.com/marketplace/connectors/linksquares",
@@ -52,6 +53,6 @@
     }
   ],
   "created": "2026-11-14",
-  "updated": "2026-11-14",
+  "updated": "2026-12-24",
   "version": 1
 }

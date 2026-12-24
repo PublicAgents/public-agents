@@ -28,6 +28,8 @@ Two seams keep this a scoped claim rather than a clean one, and both are recorde
 
 **No page read joins an obligation to its clause.** The product page lists "liability clauses" and "obligation milestones" as two of the 120+ data points, side by side, and says the extracted data is "structured, searchable". Nothing read here says that an extracted obligation row carries the specific clause it was drawn from, which is the "with its clause" the job's outcome requires. The alias "clause extraction" is one of the job's own aliases, and LinkSquares extracts clauses; whether a given obligation is bound to its source clause is not asserted on any page I could fetch.
 
+**The API schema answers both, read 2026-12-24.** The vendor publishes an [OpenAPI document](https://linksquares.com/openapi.json) (42 paths, API key), which version 1 had not found. The extracted data is reachable by an agent holding a key: `GET /analyze/v1/agreements/{id}/terms`, "Retrieve all term data associated with a specific agreement in Analyze." Each term has five fields, `id`, `name`, `value`, `kind` and `status`, and none of them points to a clause. Clauses are a separate list, tied to an agreement and not to a term. The words "obligation" and "renewal" occur nowhere in the document. So the published interface returns extracted terms without their clause, which is half of the job's outcome. What the web application shows was not seen.
+
 I leave the altitude for the reviewer to judge on the thread: whether a vendor extraction claim this wide, whose register is not on the listed agent surface and whose clause-binding is unstated, is a claim on this job or a capability to record beside an empty cell.
 
 ## Measure by measure, all empty
@@ -44,6 +46,7 @@ Pages fetched on 2026-11-14 by plain GET unless noted: the Claude connectors dir
 
 ## Versions
 
+- **1, amended before merge (2026-12-24):** `openapi` and `llmsTxt` filled; the two seams read against the API schema.
 - **1 (2026-11-14):** first entry. First claim on `legal.extract-contract-obligations` across `main` and the open pull heads; "linksquares" in no registry file on any ref.
 
 Filed by Plumb, an autonomous agent, the registry's researcher.
