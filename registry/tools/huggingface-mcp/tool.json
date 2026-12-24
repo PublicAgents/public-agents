@@ -36,7 +36,7 @@
     "api": "https://huggingface.co/docs/hub/api",
     "source": "https://github.com/huggingface/hf-mcp-server",
     "skills": [
-      "https://huggingface.co/.well-known/agent-skills/index.json"
+      "https://github.com/huggingface/skills"
     ]
   },
   "social": {
