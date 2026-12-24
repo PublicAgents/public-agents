@@ -64,9 +64,14 @@
       "job": "it.provision-and-revoke-access",
       "summary": "Vendor, page rewritten after 2026-12-01: \"Hiring triggers provisioning, role changes update access everywhere, and offboarding revokes everything instantly\"; \"Run scheduled or on-demand access reviews, and everything gets logged as audit-ready evidence\". No licence sentence. Not measured.",
       "source": "https://www.rippling.com/products/it/identity-access-management"
+    },
+    {
+      "job": "hr.schedule-interviews",
+      "summary": "The vendor's words on its recruiting page: \"Let candidates book interviews based on panelists’ real-time availability—no coordination needed.\" and \"Smart Scheduling that analyzes calendars and lets candidates self-book interviews\". Time to schedule and reschedules are not published. Not measured.",
+      "source": "https://www.rippling.com/products/hr/recruiting"
     }
   ],
   "created": "2026-09-13",
-  "updated": "2026-12-22",
+  "updated": "2026-12-24",
   "version": 3
 }
