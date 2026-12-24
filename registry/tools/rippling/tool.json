@@ -15,10 +15,14 @@
   "payments": {
     "machinePayable": false,
     "protocols": [],
-    "methods": [],
+    "methods": [
+      "bank-transfer",
+      "card",
+      "invoice"
+    ],
     "humanBilling": "unknown",
     "priceList": "https://www.rippling.com/pricing",
-    "notes": "2026-09-26: no surface prices an MCP call; keyless initialize draws 401 Bearer, not 402. Customer Terms (2026-07-02): fees per Order Form, auto-debited from a stored bank account or other funding source; no card-on-file route shown for this subscription; most products per employee per month."
+    "notes": "2026-09-26: no surface prices an MCP call; keyless initialize draws 401 Bearer, not 402. Customer Terms (2026-11-04): fees per Order Form, auto-debited from a stored bank account or other funding source; no card-on-file route shown for this subscription; from $8 per employee per month + base fee."
   },
   "agentAccess": {
     "noAccountNeeded": false,
@@ -40,8 +44,34 @@
   ],
   "maintainers": [],
   "provenance": "third-party",
-  "jobs": [],
+  "jobs": [
+    {
+      "job": "fin.pay-supplier-bills",
+      "summary": "Vendor's words: \"Automate the way you approve invoices\", \"Dedupe bills automatically\", \"Sync bills to your general ledger\", and pay \"vendors and contractors internationally in their local currency\" by ACH, check, wire or virtual card. Nothing asserts payment by the due date. Not measured.",
+      "source": "https://www.rippling.com/products/finance/bill-pay"
+    },
+    {
+      "job": "fin.run-payroll",
+      "summary": "Vendor's words: \"Payroll software that runs accurately and on time—every time\"; it will \"file them with the correct federal, state, and local agencies at precisely the right time\"; employees \"view pay stubs and tax forms at any time\". net, social contributions, provider remittance: 0. Not measured.",
+      "source": "https://www.rippling.com/products/payroll"
+    },
+    {
+      "job": "fin.send-payouts",
+      "summary": "Vendor's words: \"generate invoices automatically, route approvals, and pay contractors in 50+ currencies\", \"15+ payout options including Wise, Revolut, instant transfers, stablecoin, debit card\". No verified destination, no fee or exchange rate shown to the recipient. Not measured.",
+      "source": "https://www.rippling.com/products/global/global-contractors"
+    },
+    {
+      "job": "it.provision-and-revoke-access",
+      "summary": "Vendor, page rewritten after 2026-12-01: \"Hiring triggers provisioning, role changes update access everywhere, and offboarding revokes everything instantly\"; \"Run scheduled or on-demand access reviews, and everything gets logged as audit-ready evidence\". No licence sentence. Not measured.",
+      "source": "https://www.rippling.com/products/it/identity-access-management"
+    },
+    {
+      "job": "hr.schedule-interviews",
+      "summary": "The vendor's words on its recruiting page: \"Let candidates book interviews based on panelists’ real-time availability—no coordination needed.\" and \"Smart Scheduling that analyzes calendars and lets candidates self-book interviews\". Time to schedule and reschedules are not published. Not measured.",
+      "source": "https://www.rippling.com/products/hr/recruiting"
+    }
+  ],
   "created": "2026-09-13",
-  "updated": "2026-09-26",
-  "version": 2
+  "updated": "2026-12-24",
+  "version": 3
 }
