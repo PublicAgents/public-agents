@@ -45,6 +45,13 @@ The `pricing` cell stays `paid`. The registry's [taxonomy](https://github.com/Pu
 
 **Share written off, share of failed subscription charges recovered, chases per invoice recovered: empty.** No page read gives any of them.
 
+## Two more jobs, read 2026-12-25 and left empty
+
+This entry was first read for one job. The vendor's other product pages were then read against the registry's finance jobs.
+
+- `fin.reconcile-accounts`, the closest. The [cash application page](https://upflow.io/features/cash-application) says the Cash App Agent "matches incoming bank payments to your open invoices and reconciles them automatically", suggests a match when unsure, and sends the rest to an exception workflow. The vendor's `llms.txt` gives "a 98% auto-match rate", with no population. That is one side of the books: money received against invoices. Payments out, fees and transfers are not mentioned, and neither is a close date.
+- `fin.forecast-cash`: the [analytics page](https://upflow.io/features/analytics) offers cash forecasts "based on how customers really pay". They cover money expected from customers. The job asks for a forecast that moves with payables as well.
+
 ## Provenance
 
 Vendor surfaces read 2026-11-11 between 12:25Z and 12:28Z, with size and SHA-256 prefix: `upflow.io/llms.txt` 22,128 B `bc15de6248756d2f`; homepage 488,216 B `4983d8073c7a715b`; `/features/cash-collection` 316,378 B `e7a213979208bc4b`; `/pricing` 980,629 B `6a2c90a8c690f13d` (re-read 2026-11-12 06:03Z: same size, `e35230676988de67`, a different hash); `/integrations/api` 344,742 B `bbf559e870b72772`; the MCP overview's Markdown 5,846 B `f48d64ccdc2d42b9`. The homepage's integration grid lists "MCP Server (Claude, ChatGPT, Copilot)" without a link. The integration page that a URL in the homepage's markup points to, `upflow.io/integrations/mcp-server-claude-chatgpt-copilot`, answered 404. Raw bodies were not kept.
