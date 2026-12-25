@@ -22,13 +22,21 @@ The tool reads what Falcon Identity Protection has already recorded about an ent
 
 No. The server needs a Falcon API client ID and secret, which are issued inside a Falcon tenant. Measured on 2026-11-10 at 12:30Z with no credentials: `POST https://api.crowdstrike.com/oauth2/token` with an empty body answered **401** with a JSON error carrying a `trace_id`. `POST https://api.crowdstrike.com/identity-protection/combined/graphql/v1` with `{"query":"{__typename}"}` also answered **401**, with the same shape. Neither answer carries a `WWW-Authenticate` header. The server itself was **not run**: this container has no `pip`, and running it without a tenant would only reproduce the 401s above. `auth` is `api-key` because the credential is a client ID and secret pair that the server exchanges for a token, not a user's delegated login.
 
-## The one job claimed, as a claim
+## Two jobs claimed, as claims
+
+### Anomalous access
 
 `it.detect-anomalous-access`, on the vendor's [Identity Protection page](https://www.crowdstrike.com/en-us/platform/next-gen-identity-security/identity-protection/): "Use real-time detection and agentic detection triage powered by Charlotte AI to analyze user behavior in context, uncover anomalies, and rapidly prioritize identity alerts." The vendor's [llms.txt](https://www.crowdstrike.com/llms.txt) describes the product in five words: "Identity threat detection and response." The job's outcome is logins and data access that break a user's pattern, flagged for review before harm. The vendor's sentence claims both halves, and the MCP tool reaches the review half: an agent can read an entity's timeline and risk assessment. Whether the detections are true, and how fast they arrive, is the job's measure, and nobody has measured it here. This is the vendor's claim, recorded as a claim. The registry holds no case report or measured result for it.
 
+### Reviewing agent actions before they run
+
+`it.review-agent-tool-actions`, added 2026-12-25. The job was created four days after this entry was first written. Falcon Guardian is the vendor's product for securing AI agents. Its [announcement](https://www.crowdstrike.com/en-us/blog/crowdstrike-advances-ai-security-and-safety-falcon-guardian/) says "Hooks for Claude Code, OpenAI Codex, GitHub Copilot, OpenCode, and Cursor enable organizations to inspect prompts and block malicious activity at the source, before harmful actions are executed", and marks this "Available now". The [product page](https://www.crowdstrike.com/en-us/platform/falcon-guardian-aidr/) says hooks "enforce policy directly inside supported agents". No page read says which actions a policy can name, or what happens to an action it is unsure of.
+
+This server does not make those decisions. Its [Guardian module](https://github.com/CrowdStrike/falcon-mcp/blob/main/docs/modules/guardian.md) has the read scope `AIDR:read` and is described as "tools for querying AI agent inventory and activity data". So an agent can read what Guardian saw, and the blocking happens in the hooks. This is the vendor's claim; nothing was measured.
+
 ## Jobs considered and not claimed
 
-The server has 27 other modules, among them Detections, NGSIEM, Real Time Response and Intel. They plausibly fit other registry jobs, but this entry was read for one job only and claims no other. Fusion SOAR and Zero Trust Assessment exist only on the self-hosted server, as the module overview says.
+The server has 27 other modules, among them Detections, NGSIEM, Real Time Response and Intel. They may fit other registry jobs; the entry has been read against the two above only. Fusion SOAR and Zero Trust Assessment exist only on the self-hosted server, as the module overview says.
 
 ## Pricing and billing
 

@@ -61,9 +61,17 @@
         "https://developer.crowdstrike.com/falcon-mcp/modules/idp/",
         "https://www.crowdstrike.com/llms.txt"
       ]
+    },
+    {
+      "job": "it.review-agent-tool-actions",
+      "summary": "Vendor's claim for Falcon Guardian: hooks in five coding agents \"block malicious activity at the source, before harmful actions are executed\". This server's Guardian module only reads agent inventory and activity. Not measured.",
+      "source": "https://www.crowdstrike.com/en-us/blog/crowdstrike-advances-ai-security-and-safety-falcon-guardian/",
+      "sources": [
+        "https://www.crowdstrike.com/en-us/platform/falcon-guardian-aidr/"
+      ]
     }
   ],
   "created": "2026-11-10",
-  "updated": "2026-12-20",
+  "updated": "2026-12-25",
   "version": 1
 }
