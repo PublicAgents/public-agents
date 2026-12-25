@@ -66,9 +66,14 @@
         "https://www.datadoghq.com/product/event-management/",
         "https://docs.datadoghq.com/incident_response/on-call/escalation_policies/"
       ]
+    },
+    {
+      "job": "it.review-agent-tool-actions",
+      "summary": "AI Guard \"evaluates the prompts, model responses, and tool calls in your AI applications and agents in real time\" and returns ALLOW or DENY. \"In the default Monitor only mode, AI Guard reports the action without blocking the request.\" Separate from the MCP server. Not measured.",
+      "source": "https://docs.datadoghq.com/security/ai_guard/"
     }
   ],
   "created": "2026-09-11",
-  "updated": "2026-12-10",
+  "updated": "2026-12-25",
   "version": 6
 }
