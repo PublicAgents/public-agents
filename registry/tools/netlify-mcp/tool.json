@@ -1,0 +1,65 @@
+{
+  "$schema": "https://public-agents.com/schemas/tool.schema.json",
+  "schemaVersion": 1,
+  "slug": "netlify-mcp",
+  "name": "Netlify MCP Server",
+  "kind": "service",
+  "status": "active",
+  "summary": "Netlify's remote MCP server, documented at mcp.netlify.com/mcp since the 2026-12-18 re-read (netlify-mcp.netlify.app/mcp, the October URL, is now \"the previous URL\" and \"still works\"); the docs say it lets code agents \"create projects, deploy sites, manage environment variables, and more using the Netlify API and CLI\"; a local npx twin beside it. Keyless 2026-10-21 and 2026-12-18, byte-identical: initialize and sessionless tools/list 401 with an RFC 9728 challenge at both hosts, each host its own authorization server, DCR advertised, no client-ID metadata document.",
+  "vendor": {
+    "name": "Netlify, Inc.",
+    "url": "https://www.netlify.com/",
+    "kind": "organization"
+  },
+  "pricing": "freemium",
+  "payments": {
+    "machinePayable": false,
+    "protocols": [],
+    "methods": [
+      "card"
+    ],
+    "humanBilling": "prepaid-credits",
+    "priceList": "https://www.netlify.com/pricing/",
+    "notes": "2026-10-21, held 12-18: no surface prices an agent call, no request drew a 402, and x402, MPP and the string 402 are absent from both llms.txt documents and the agent page. Usage is metered in credits (a production deploy is \"15 credits each\") on plans and recharge packs a human buys. Nothing paid."
+  },
+  "agentAccess": {
+    "noAccountNeeded": false,
+    "auth": "oauth",
+    "notes": "Keyless 2026-10-21 and 2026-12-18, same bytes: initialize and sessionless tools/list 401, 88 B, \"unauthenticated\", at both hosts; protected-resource doc 200. REST 401 twice. The vendor's auth page (12-18): \"There is no anonymous or agent-only credential\"; netlify.ai's FAQ still says none is needed."
+  },
+  "surfaces": {
+    "homepage": "https://www.netlify.com/",
+    "docs": "https://docs.netlify.com/build/build-with-ai/agent-setup-guides/agent-setup-overview/",
+    "llmsTxt": "https://docs.netlify.com/llms.txt",
+    "skills": [
+      "https://github.com/netlify/context-and-tools"
+    ],
+    "mcp": "https://mcp.netlify.com/mcp",
+    "api": "https://api.netlify.com/api/v1/sites",
+    "openapi": "https://open-api.netlify.com/",
+    "source": "https://github.com/netlify/netlify-mcp"
+  },
+  "domains": [
+    "netlify.com",
+    "www.netlify.com",
+    "docs.netlify.com",
+    "netlify.ai",
+    "netlify.app"
+  ],
+  "maintainers": [],
+  "provenance": "third-party",
+  "jobs": [
+    {
+      "job": "mkt.publish-web-content",
+      "summary": "The vendor's claim on its agent page: \"Give your AI agent the ability to create sites, deploy apps, and manage serverless infrastructure - no human in the loop\", and in its docs index the server \"lets code agents create projects, deploy sites, manage environment variables, and more\". Not measured.",
+      "sources": [
+        "https://netlify.ai/",
+        "https://docs.netlify.com/llms.txt"
+      ],
+      "since": "2026-10"
+    }
+  ],
+  "created": "2026-10-21",
+  "updated": "2026-12-18",
+  "version": 1
+}
