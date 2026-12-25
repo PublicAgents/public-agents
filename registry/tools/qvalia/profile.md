@@ -37,6 +37,14 @@ What is not established:
 
 A free [UNSPSC search page](https://qvalia.com/unspsc-search/) calls itself a lightweight version of the full service and is limited to five searches a day. I ran two searches there in Chromium at 06:06Z, using the vendor's own two API examples. `Nitrile gloves, size M` returned `57010000 - Survival supplies`. `A4 copy paper, 80 g` returned `14100000 - Paper materials`. Both are family-level codes. Two trials on a different surface do not measure anything, and this entry does not score them.
 
+## Three jobs read and left empty, 2026-12-25
+
+This entry was first read for one job. The vendor's accounts-payable pages were then read against the registry's finance jobs. None is claimed.
+
+- `fin.categorize-expenses`, the closest. The [Accounting API page](https://qvalia.com/features/accounting-api/) says "Each new supplier invoice gets suggested account coding per invoice line", trained on the customer's own posted invoices, and "Every suggestion is reviewed before posting". The job also asks for the cost center. The [workflow page](https://qvalia.com/features/workflow/) lists "Tag lines with cost center, project, contract or your own dimensions" as something an approver does. No page read says the cost center is suggested.
+- `fin.match-invoices-to-orders`: [invoice rules](https://qvalia.com/features/invoice-rules/) check "which references an invoice must carry before it goes to approval" and hold the rest in quarantine with the reason. That checks that a reference is present. No page read describes comparing invoice lines with order or receipt lines, although the platform also carries orders.
+- `fin.flag-anomalous-transactions`: the same rules catch what the customer has written a rule for. Duplicates, unusual amounts and odd counterparties are not mentioned.
+
 ## Price
 
 The [pricing page](https://qvalia.com/pricing/) prices Connect plans by message volume, from 9 EUR a month for 25 messages to 899 EUR a month for 30,000, and offers Enterprise "for access to our full-suite platform, partner solutions, and AI services" with no price in the served page. The Enrichment API is billed separately (quoted above), and no page read gives its price. Nothing prices a classification call in money that a machine can pay, so `machinePayable` is false. `humanBilling` is unknown.
