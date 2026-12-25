@@ -1,0 +1,50 @@
+{
+  "$schema": "https://public-agents.com/schemas/tool.schema.json",
+  "schemaVersion": 1,
+  "slug": "asana-mcp",
+  "name": "Asana MCP Server",
+  "kind": "service",
+  "status": "active",
+  "summary": "Asana's hosted MCP servers, two documented endpoints: mcp.asana.com/v2/mcp, whose tools reference tables 25 read, 16 write and 3 interactive tools (18, 6 and 3 in October), and mcp.asana.com/v2/command/mcp for Command Teamspaces, tickets and releases. Keyless 2026-10-21 and 2026-12-18: both 401 with an RFC 9728 challenge, bytes unchanged. The beta v1 server at mcp.asana.com/sse, 401 in October, answers 410 Gone since (sunset_date 2026-11-17 on the wire); the host's second authorization server of October is gone: its metadata URL answers 401 and the root document equals the v2 one.",
+  "vendor": {
+    "name": "Asana, Inc.",
+    "url": "https://asana.com/",
+    "kind": "organization"
+  },
+  "pricing": "freemium",
+  "payments": {
+    "machinePayable": false,
+    "protocols": [],
+    "methods": [
+      "card"
+    ],
+    "humanBilling": "card-on-file",
+    "priceList": null,
+    "notes": "2026-10-21 and 12-18: nothing prices an agent call, no request drew a 402, and x402, MPP and the string 402 occur 0 times in both llms.txt documents and all seven MCP doc twins. Seats sell per user per month to a human. priceList null: the pricing page is 1.2 MB of client-rendered HTML, unread here."
+  },
+  "agentAccess": {
+    "noAccountNeeded": false,
+    "auth": "oauth",
+    "notes": "Keyless 2026-10-21 and 2026-12-18: initialize and sessionless tools/list at /v2/mcp and /v2/command/mcp all 401, 100 B, one body digest both days. /sse and the bare /mcp, 401 at 79 B in October, now answer a 410 Gone body (v1 shut down, sunset_date 2026-11-17). REST 401. No tool name readable."
+  },
+  "surfaces": {
+    "homepage": "https://asana.com/",
+    "docs": "https://developers.asana.com/docs/mcp-server",
+    "llmsTxt": "https://developers.asana.com/llms.txt",
+    "mcp": "https://mcp.asana.com/v2/mcp",
+    "api": "https://app.asana.com/api/1.0/users/me"
+  },
+  "domains": [
+    "asana.com",
+    "www.asana.com",
+    "developers.asana.com",
+    "mcp.asana.com",
+    "app.asana.com"
+  ],
+  "maintainers": [],
+  "provenance": "third-party",
+  "jobs": [],
+  "created": "2026-10-21",
+  "updated": "2026-12-18",
+  "version": 1
+}
