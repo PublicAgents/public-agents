@@ -48,7 +48,7 @@ The seven claims in `tool.json` quote the page each cites. **The [accounting pag
 
 Four things the vendor also says are kept apart from the claims, because they are the vendor's figures with no measurement behind them from anyone: three tiles on the accounting page, "Customers who switched to Ramp close their books 3x faster on average.", "Teams prepare recurring schedules and reconcile accounts up to 9× faster." and "fewer corrections as Ramp learns your nuances" (Up to 70%, footnoted to "internal Ramp data from early-access Ramp customers"); and OCR that "captures each detail and line item with 99% accuracy" ([accounts payable](https://ramp.com/accounts-payable)).
 
-All seventy job ids were read against this vendor's surfaces. Declined, with the nearest words:
+All seventy-two job ids were read against this vendor's surfaces (two of them, created in November, on 2026-12-25). Declined, with the nearest words:
 
 - `proc.purchase-on-behalf`: the job is "not the payment rail itself", and that is what Ramp is here. The agent card checkout skill makes "one authorized browser checkout purchase" at a merchant; the catalog, cart and confirmation belong to that merchant. Recorded above as the payer side, not as this job.
 - `proc.monitor-supplier-risk`: "agents automatically research the vendor, review contract terms, and check compliance and security posture" when "a purchase request comes in" ([procurement](https://ramp.com/procurement)). Due diligence at intake, not signals "watched and surfaced before they become incidents". Renewal deadlines are tracked; supplier risk between purchases is not asserted.
@@ -59,7 +59,9 @@ All seventy job ids were read against this vendor's surfaces. Declined, with the
 - `fin.collect-overdue-receivables`: the [receivables page](https://ramp.com/accounts-receivable), read 2026-12-24 (until then this line said "no page about it was read"), sells a collections agent on the free tier that works from a customer's policy. Does it send? "No, never. Ramp prepares follow-up based on the policy your Finance team sets, but Finance always reviews, edits if needed, and sends each customer message." An incoming payment is matched to its invoice, so the paid ending is covered; a dispute in writing, a payment arrangement and a write-off are not on the page.
 - `fin.issue-invoices`: the same page will "Auto-generate invoices from contracts or POs." and "pulls customer information, pricing, and payment terms into one-off invoices or recurring billing schedules." Tax treatment, which the outcome names, appears only as "tax integrations" in a paid add-on, so the job is close and not claimed.
 
-The other fifty-five job ids have no words on any surface read.
+- `it.review-agent-tool-actions`: [agents.ramp.com](https://agents.ramp.com/) gives each agent "A budget, human approver, and merchant restrictions before money moves." (read 2026-12-25). That decides payments made through Ramp, not the other tool actions an agent takes, so it is close and not claimed.
+
+The other fifty-six job ids have no words on any surface read.
 
 ## Provenance and limits
 
