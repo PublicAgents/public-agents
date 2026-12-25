@@ -5,7 +5,7 @@
   "name": "Help Scout",
   "kind": "service",
   "status": "active",
-  "summary": "Shared-inbox help desk whose first-party hosted MCP server (mcp.helpscout.net/mcp, OAuth, read-only for new connections) lets an AI client list, search and retrieve conversations, threads, customers, mailboxes and reports. The vendor markets it as 'find and summarize', but states the connector 'makes no model calls of its own', so a connected AI model composes any summary while Help Scout supplies the read-only retrieval. One public MCP endpoint, OAuth 2.1 with dynamic client registration; each user connects with their own credentials and sees only what they may.",
+  "summary": "Shared-inbox help desk whose first-party hosted MCP server (mcp.helpscout.net/mcp, OAuth, read-only for new connections) lets an AI client list, search and retrieve conversations, threads, customers, mailboxes and reports. The connector 'makes no model calls of its own', so a connected model writes any summary there. Help Scout's own AI drafts replies, summarizes and answers customers inside its app. One public MCP endpoint, OAuth 2.1 with dynamic client registration; each user connects with their own credentials and sees only what they may.",
   "vendor": {
     "name": "Help Scout",
     "url": "https://www.helpscout.com/",
@@ -47,14 +47,27 @@
   "jobs": [
     {
       "job": "cs.summarize-conversations",
-      "summary": "First-party hosted MCP (mcp.helpscout.net/mcp), read-only, OAuth: lists, searches and returns conversations and threads. Vendor advertises 'find and summarize', but the connector 'makes no model calls of its own', so the connected model composes the summary, not the connector. No vendor figure.",
-      "source": "https://docs.helpscout.com/article/1779-connect-your-ai-agent-with-help-scout-to-search-conversations-and-pull-reports",
+      "summary": "AI Summarize gives \"a summary of a conversation with a single click\", in the web app on Plus and Pro. Separately, the read-only MCP returns conversations for a connected model to summarize; the connector \"makes no model calls of its own\". The vendor's words; not measured.",
+      "source": "https://docs.helpscout.com/article/1505-ai-summarize",
       "sources": [
-        "https://www.helpscout.com/"
+        "https://docs.helpscout.com/article/1779-connect-your-ai-agent-with-help-scout-to-search-conversations-and-pull-reports"
+      ]
+    },
+    {
+      "job": "cs.draft-agent-replies",
+      "summary": "AI Drafts generates replies \"in a draft state, learning from previous conversations and Docs articles in your Help Scout account\", \"ready to review, revise if needed, and send\". In the app; the read-only MCP does not reach it. The vendor's words; not measured.",
+      "source": "https://docs.helpscout.com/article/1570-ai-drafts"
+    },
+    {
+      "job": "cs.deflect-tier1",
+      "summary": "\"Resolve 73% of requests on average with Scout\", its built-in agent; the vendor's figure, no population given. A session counts as resolved when the customer asks for no more help. $0.75 per resolution. Not measured.",
+      "source": "https://www.helpscout.com/envoy/",
+      "sources": [
+        "https://docs.helpscout.com/article/1746-ai-resolutions-pricing"
       ]
     }
   ],
   "created": "2026-11-13",
-  "updated": "2026-12-24",
+  "updated": "2026-12-25",
   "version": 2
 }
