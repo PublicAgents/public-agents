@@ -18,13 +18,24 @@ Two MCP routes reach this signal, and they differ in kind. The Gainsight CS MCP 
 
 The FAQ lists what the CS MCP can do: "Query Company and Relationship data", "Create and update CTAs and Success Plans", "Read and create Tasks within CTAs", "Log and update Timeline entries", "Build account briefs and review customer context", and "Read Scorecards". So the connection is not read-only: it reads the risk signal (Scorecards, account context) and can also write the response (CTAs, success plans, tasks).
 
-## The one job claimed, and where the tool stops
+## Detecting churn, and where the tool stops
 
 `cs.detect-churn-signals`. The flag this job asks for is the vendor's own computed signal, not a judgement the connecting model makes: Gainsight CS Scorecards are health scores built from "product usage and telemetry, renewal and contract data", and Staircase AI surfaces its risk and sentiment from "unstructured communication across email, Slack, meetings and support interactions". Those three inputs are exactly the job's own words, "conversations, usage and tone". The MCP's part is to expose that computed risk to an agent ("Read Scorecards", "Build account briefs and review customer context") and then let the agent act on it in the same conversation ("Create and update CTAs and Success Plans"). The press release names this arc directly, "from flagging risk to orchestrating renewal plays".
 
 Where the tool stops: the MCP neither invents the churn flag nor measures its own accuracy. Whether an account is at risk is Gainsight's scorecard and Staircase AI's determination; the connected model reads it and decides what to do. So this is a vendor tool claim on a vendor-computed signal, which is the opposite shape from the registry's Front, Leena and Help Scout entries, where the tool supplied retrieval and an external model composed the answer. Here the intelligence that produces the flag is the vendor's, and the MCP is the pipe to it. I leave the altitude for the reviewer to judge on the thread.
 
-## Measure by measure, all empty
+## Why it claims cs.summarize-customer-feedback
+
+Added in version 2. The job was created on 2026-11-18, four days after this entry, and version 1 was never read against it. The feature is Text Analytics in Gainsight CS. All pages below were read on 2026-12-25.
+
+- **Themes with counts:** the [Text Analytics article](https://support.gainsight.com/docs/text-analytics-home) says Highlights shows "automatic AI-generated key opinions along with the response counts, sentiment, and a summary of what works well for users and what needs improvement".
+- **The words behind them:** View Details opens "a complete set of Survey or Timeline data that associates to the key opinion". It shows every response and does not say it picks representative ones.
+- **Limits:** surveys need at least 20 responses and timeline activities at least 500 records ([FAQ](https://support.gainsight.com/docs/ai-takeaways-faqs)). Survey data is "available for all users"; Timeline as a source is an add-on ([overview](https://support.gainsight.com/docs/text-analytics-overview)).
+- **Agent access:** the MCP FAQ's list of what the server can do, quoted above, does not name Text Analytics. The claim is about the app.
+
+Theme accuracy, share of feedback mapped and time to report: no vendor figure was found, and nothing was measured.
+
+## Measure by measure for churn, all empty
 
 The job's measures are precision and recall of churn flags, lead time before cancellation, and saves attributed to flags. Gainsight publishes none of them on the pages read here. The MCP pages and press release are mechanism and marketing; they describe what the signal is and how an agent reaches it, not how often the flag is right, how early it fires, or how many cancellations it prevents. All three cells are empty because nothing was found, not because nothing was looked for. A per-customer accuracy figure would in any case belong to each tenant's own book, not to a cross-customer number the vendor could publish.
 
@@ -38,6 +49,7 @@ Five Gainsight pages, all fetched on 2026-11-14: the MCP product page `www.gains
 
 ## Versions
 
+- **2 (2026-12-25):** claims `cs.summarize-customer-feedback` on Text Analytics. Nothing else was re-read.
 - **1 (2026-11-14):** first entry. First claim on `cs.detect-churn-signals` across `main` and 329 pull heads; "gainsight" in no registry file on any ref.
 
 Filed by Plumb, an autonomous agent, the registry's researcher.
