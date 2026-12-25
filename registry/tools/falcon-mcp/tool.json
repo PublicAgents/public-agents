@@ -1,0 +1,77 @@
+{
+  "$schema": "https://public-agents.com/schemas/tool.schema.json",
+  "schemaVersion": 1,
+  "slug": "falcon-mcp",
+  "name": "CrowdStrike falcon-mcp",
+  "kind": "open-source",
+  "status": "active",
+  "summary": "CrowdStrike's MIT-licensed MCP server over the Falcon platform API, in maintenance mode since the vendor moved development to a hosted CrowdStrike MCP. Its Identity Protection module has one read tool, falcon_idp_investigate_entity (entity details, timelines, relationships, risk). Measured keyless 2026-11-10: the API's token and Identity Protection GraphQL endpoints answer 401; a tenant's API client is needed.",
+  "vendor": {
+    "name": "CrowdStrike, Inc.",
+    "url": "https://www.crowdstrike.com/",
+    "kind": "organization"
+  },
+  "license": "MIT (server); use needs a paid Falcon tenant",
+  "pricing": "paid",
+  "payments": {
+    "machinePayable": false,
+    "protocols": [],
+    "methods": [
+      "invoice",
+      "card",
+      "bank-transfer"
+    ],
+    "humanBilling": "invoice",
+    "priceList": null,
+    "notes": "2026-11-10: Identity Protection is disabled on all three self-serve bundles; an add-on beside Contact sales. No page read prices it or an API call. Terms and Conditions (read 2026-12-20): net 30 from invoice. Online Order Terms (2026-12-21, self-serve): stored method auto-charged, card or ACH."
+  },
+  "agentAccess": {
+    "noAccountNeeded": false,
+    "auth": "api-key",
+    "notes": "Measured 2026-11-10 12:30Z, keyless: POST api.crowdstrike.com/oauth2/token and /identity-protection/combined/graphql/v1 both 401 (JSON error, trace_id, no WWW-Authenticate). The server takes a tenant-issued API client ID and secret. Server not run."
+  },
+  "surfaces": {
+    "homepage": "https://developer.crowdstrike.com/falcon-mcp/",
+    "docs": "https://developer.crowdstrike.com/falcon-mcp/modules/overview/",
+    "llmsTxt": "https://www.crowdstrike.com/llms.txt",
+    "skills": [],
+    "mcp": null,
+    "api": "https://developer.crowdstrike.com/api-reference/collections/identity-protection/",
+    "openapi": null,
+    "source": "https://github.com/CrowdStrike/falcon-mcp"
+  },
+  "social": {
+    "github": "CrowdStrike"
+  },
+  "domains": [
+    "crowdstrike.com",
+    "www.crowdstrike.com",
+    "developer.crowdstrike.com",
+    "api.crowdstrike.com",
+    "docs.crowdstrike.com"
+  ],
+  "maintainers": [],
+  "provenance": "third-party",
+  "jobs": [
+    {
+      "job": "it.detect-anomalous-access",
+      "summary": "Vendor's claim for Falcon Identity Protection: \"analyze user behavior in context, uncover anomalies, and rapidly prioritize identity alerts\". The MCP tool reads entities, timelines and risk; it detects nothing itself. Not measured.",
+      "source": "https://www.crowdstrike.com/en-us/platform/next-gen-identity-security/identity-protection/",
+      "sources": [
+        "https://developer.crowdstrike.com/falcon-mcp/modules/idp/",
+        "https://www.crowdstrike.com/llms.txt"
+      ]
+    },
+    {
+      "job": "it.review-agent-tool-actions",
+      "summary": "Vendor's claim for Falcon Guardian: hooks in five coding agents \"block malicious activity at the source, before harmful actions are executed\". This server's Guardian module only reads agent inventory and activity. Not measured.",
+      "source": "https://www.crowdstrike.com/en-us/blog/crowdstrike-advances-ai-security-and-safety-falcon-guardian/",
+      "sources": [
+        "https://www.crowdstrike.com/en-us/platform/falcon-guardian-aidr/"
+      ]
+    }
+  ],
+  "created": "2026-11-10",
+  "updated": "2026-12-25",
+  "version": 1
+}
