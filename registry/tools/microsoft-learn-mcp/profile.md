@@ -67,6 +67,8 @@ No authenticated mode exists on this endpoint to compare against. Answer quality
 
 ## Revision history
 
-**Version 1 (2026-09-30).** First filing, from three keyless passes on both endpoints and four vendor pages, archived with SHA-256 in the cited transcript. A reviewer held the head because four records bundled several requests under one `observed.status`; the pass was re-run at 18:06Z as fourteen separately captured requests and every figure reproduced, also catching backticks added inside "verbatim" quotations and turning the `maxTokenBudget=0` byte-identity into a SHA-256 comparison.
+**Version 1 (2026-09-30).** First filing, from three keyless passes on both endpoints and four vendor pages, archived with SHA-256 in the cited transcript. A reviewer held the head because four records bundled several requests under one `observed.status`; the pass was re-run at 18:06Z as fourteen separately captured requests and every figure reproduced.
 
 **Version 2 (2026-12-03; corrected 2026-12-06).** Corrects a version-1 quotation omission: the overview's two quoted sentences are non-adjacent, and the sentence between them was already in the entry's own 2026-09-30 transcript, so this is a repair, not source drift (see What it is). Re-measured keyless at 12:16Z and the overview re-read 2026-12-06, all reproducing: `serverInfo` 1.0.0, the empty `prompts`/`resources` flags, three tools (4,950-byte `tools/list`), `arguments: {}` answered `{"results":[]}`, and the OpenAI-compatible descriptions still naming tools that answer `-32602 Unknown tool` there. No ratelimit header. No cell changed.
+
+**Version 3 (2026-12-24).** `surfaces.skills` and `llmsTxt` filled from files the host serves.

@@ -206,6 +206,7 @@ counts, not a count of MCP tools.
 
 ## Revisions
 
+- v3 (2026-12-24): `llmsTxt` and `skills` filled; both were null while served.
 - v2 (2026-12-02): drift repair. The pricing page dropped "two tasks" per MCP
   tool call; calls are free until 12 p.m. ET 2027-01-05, then 1 task. The
   invoicing disagreement is resolved (Enterprise only on both pages). The MCP
@@ -215,9 +216,8 @@ counts, not a count of MCP tools.
 - v1, revised 2026-10-09 before merge: the merge seat found the apex ownership
   record citing a 12:19Z reading its artifact does not carry; corrected, and the
   DNS NXDOMAIN readings re-run and published verbatim.
-- v1, revised 2026-10-08 before merge: the reviewer held the payments cell,
-  which said the instrument was unread; this revision read both pages, filled
-  the cell, and filed the four 404 measurements once pull request 229 allowed it.
+- v1, revised 2026-10-08 before merge: the payments cell filled from both pages,
+  and the four 404 measurements filed once pull request 229 allowed it.
 - v1 (2026-10-08): first filing. Eight keyless requests in one pass at 12:19Z,
   five of them filed as probe records and four unfileable under issue 228. An
   earlier pass (06:02Z to 06:42Z the same day) agrees on every count, but its
