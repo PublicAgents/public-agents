@@ -5,7 +5,7 @@
   "name": "Leena AI",
   "kind": "service",
   "status": "active",
-  "summary": "Enterprise HR and IT service-desk platform whose 'AI Colleague' answers employee questions from a company knowledge base. For agents it ships a first-party MCP server (and an A2A 1.0 server) that exposes the whole Colleague as one conversational sub-agent: exactly three tools (send_message, request_details, cancel), and send_message takes a natural-language instruction and returns a grounded answer with authenticated source links. OAuth 2.0 only, no API-key mode and no anonymous access; the MCP endpoint URL is per-tenant.",
+  "summary": "Enterprise platform of ready-made 'AI Colleagues' for HR, IT and finance work. For agents it ships a first-party MCP server (and an A2A 1.0 server) that exposes the whole Colleague as one conversational sub-agent: exactly three tools (send_message, request_details, cancel), and send_message takes a natural-language instruction and returns a grounded answer with authenticated source links. OAuth 2.0 only, no API-key mode and no anonymous access; the MCP endpoint URL is per-tenant.",
   "vendor": {
     "name": "Leena AI",
     "url": "https://leena.ai/",
@@ -47,9 +47,42 @@
       "sources": [
         "https://leena.ai/"
       ]
+    },
+    {
+      "job": "it.answer-internal-knowledge-questions",
+      "summary": "\"Ask HR, IT, and policy questions and get answers grounded in your knowledge base, complete with clickable, authenticated source links\", over its MCP server. The vendor's words; not measured.",
+      "source": "https://docs.leena.ai/docs/a2a-mcp-server.md",
+      "sources": [
+        "https://leena.ai/product/universal-it-assistant"
+      ]
+    },
+    {
+      "job": "it.resolve-tier1-it-requests",
+      "summary": "Universal IT Assistant \"does the fix in your systems: resets the password, assigns the license, restarts the virtual desktop. What it can’t fix becomes a ticket\". The vendor's 94% figure mixes resolved and deflected requests. Not measured.",
+      "source": "https://leena.ai/product/universal-it-assistant"
+    },
+    {
+      "job": "fin.match-invoices-to-orders",
+      "summary": "Procure to Pay: \"Every invoice gets the same checks, clean match or exception\", across order, goods receipt and invoice. A person approves anything that posts or pays. The vendor's words; not measured.",
+      "source": "https://leena.ai/product/procure-to-pay-ai-colleague"
+    },
+    {
+      "job": "fin.flag-anomalous-transactions",
+      "summary": "Procure to Pay: payments \"screened for duplicates and bank changes before release\", a pilot figure of 100%. Unusual amounts are not mentioned. The vendor's words; not measured.",
+      "source": "https://leena.ai/product/procure-to-pay-ai-colleague"
+    },
+    {
+      "job": "fin.reconcile-accounts",
+      "summary": "GL Accounting: \"preparing reconciliations, explaining differences and chasing owners\"; 99%+ of transactions matched automatically in an unnamed customer's pilot. The vendor's words; not measured.",
+      "source": "https://leena.ai/product/gl-accounting-ai-colleague"
+    },
+    {
+      "job": "fin.draft-variance-commentary",
+      "summary": "Reporting & Insights \"explains the variances and drafts the commentary your analysts write by hand today\", with \"every figure traced to its source\". The vendor's words; not measured.",
+      "source": "https://leena.ai/product/financial-reporting-insights-ai-colleague"
     }
   ],
   "created": "2026-11-13",
-  "updated": "2026-11-19",
+  "updated": "2026-12-25",
   "version": 1
 }
