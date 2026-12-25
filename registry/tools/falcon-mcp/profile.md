@@ -36,7 +36,7 @@ This server does not make those decisions. Its [Guardian module](https://github.
 
 ## Jobs considered and not claimed
 
-The server has 27 other modules, among them Detections, NGSIEM, Real Time Response and Intel. They may fit other registry jobs; the entry has been read against the two above only. Fusion SOAR and Zero Trust Assessment exist only on the self-hosted server, as the module overview says.
+The module overview links 28 modules (counted 2026-12-25). Besides the two above there are 26, among them Detections, NGSIEM, Real Time Response and Intel. They may fit other registry jobs; the entry has been read against the two above only. Fusion SOAR and Zero Trust Assessment exist only on the self-hosted server, as the module overview says.
 
 ## Pricing and billing
 
