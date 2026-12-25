@@ -53,9 +53,32 @@
         "https://forethought.ai/case-studies/achievers",
         "https://forethought.ai/faq"
       ]
+    },
+    {
+      "job": "cs.deflect-tier1",
+      "summary": "Solve \"detects their intent and instantly resolves the issue with the right Autoflow or knowledge base article\". \"Up to 98%\" resolution rate, undefined; another page says 84% on average. The vendor's words; not measured.",
+      "source": "https://forethought.ai/platform/solve",
+      "sources": [
+        "https://forethought.ai/platform/assist"
+      ]
+    },
+    {
+      "job": "cs.draft-agent-replies",
+      "summary": "Assist: \"Generate relevant replies based on Autoflows, ticket history, and knowledge base content\", inside the helpdesk. No edit rate given. The vendor's words; not measured.",
+      "source": "https://forethought.ai/platform/assist"
+    },
+    {
+      "job": "cs.summarize-conversations",
+      "summary": "Assist: \"Quickly summarize long or complex ticket threads, so agents can get up to speed in seconds\". Whether a summary lists open items is not stated. The vendor's words; not measured.",
+      "source": "https://forethought.ai/platform/assist"
+    },
+    {
+      "job": "cs.score-interaction-quality",
+      "summary": "Agent QA: \"Automatically evaluate 100% of support tickets across chat, email, and voice\", on the vendor's metrics or your own rubric. Agreement with a trained reviewer is not stated. Not measured.",
+      "source": "https://forethought.ai/platform/agent-qa"
     }
   ],
   "created": "2026-11-12",
-  "updated": "2026-12-24",
+  "updated": "2026-12-25",
   "version": 1
 }

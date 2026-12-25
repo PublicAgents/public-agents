@@ -10,7 +10,7 @@ This is the seventeenth run of the job-first method. On 2026-11-12 a scan of `ma
 
 The [Zendesk press release of 2026-03-26](https://www.zendesk.com/newsroom/press-releases/zendesk-completes-acquisition-of-forethought/), titled "Zendesk Completes Acquisition of Forethought", says customers "will soon have access to Forethought AI Agents by Zendesk". The forethought.ai site still sells the product on its own, with its own pricing. Both API hosts read below answer with the header `x-zendesk-zorg: yes`, so the traffic already passes through Zendesk's edge. This entry lists Forethought separately because the product is still sold under its own name. If the vendor folds it into Zendesk's product, this entry should be retired into the Zendesk one.
 
-## The job
+## Triage
 
 The [job definition](https://github.com/PublicAgents/public-agents/blob/main/registry/jobs/cs/cs.triage-route-tickets.json) asks that "Every new ticket lands in the queue and priority a trained agent would have chosen, before a person reads it."
 
@@ -20,13 +20,26 @@ So Triage decides the tags and the priority, and the routing itself is the helpd
 
 The [FAQ](https://forethought.ai/faq) sets a floor: "Forethought’s AI performs effectively with a historical ticket data volume of 20,000+ and requires at least 2,000 email or chat tickets per month to operate smoothly." A team below that floor is outside what the vendor promises.
 
-## Measures
+## Measures for triage
 
 - **Routing accuracy against human labels.** The [Triage page](https://forethought.ai/platform/triage) shows "Up to", "98%", "Ticket prediction rate". The page does not define a prediction rate. It could mean the share of tickets that get any prediction (coverage), or the share predicted correctly (accuracy). "Up to" makes it a ceiling, not an average. No method, sample or date is given. A search-engine excerpt of the vendor's help center, seen while researching this entry, attributes a different figure to the help center, upwards of 95% accuracy on routing. On 2026-11-12 the help center answered 403 to curl and sent a browser to a sign-in page, so that sentence could not be read and is not quoted as the vendor's.
 - **Time to first correct assignment:** **empty.** No page read gives a figure.
 - **Re-route rate:** **empty.** The [Triage page](https://forethought.ai/platform/triage) says "fewer misrouted cases" and gives no number.
 
 One inconsistency in the vendor's own pages, recorded here as a fact about the record and not about the job. The [Achievers case study](https://forethought.ai/case-studies/achievers) says "Today, they’ve achieved a stellar 69% deflection rate", and a few lines later lists "44% deflection rate" under "With Triage and Solve, Achievers has reached:". The [Triage page](https://forethought.ai/platform/triage) shows the same customer's quotation beside "70%" and "Deflection rate". These are three figures for one customer's deflection, with no dates attached.
+
+## Four more jobs, read 2026-12-25
+
+This entry was first read for one job. The vendor's other product pages were then read against the registry's customer-support jobs. Each is the vendor's claim about its product, which the registry accepts when the entry says whether an agent can reach it ([PR #45](https://github.com/PublicAgents/public-agents/pull/45)). Nothing was measured.
+
+- **`cs.deflect-tier1`.** The [Solve page](https://forethought.ai/platform/solve) says "our Solve agent detects their intent and instantly resolves the issue with the right Autoflow or knowledge base article". It shows "up to 98%" beside "Resolution rate", with no definition, population or period. The [Assist page](https://forethought.ai/platform/assist) shows "84%" beside "Average resolution rate". The two are not reconciled.
+- **`cs.draft-agent-replies`.** Assist can "Generate relevant replies based on Autoflows, ticket history, and knowledge base content". No edit rate is given.
+- **`cs.summarize-conversations`.** Assist can "Quickly summarize long or complex ticket threads, so agents can get up to speed in seconds and focus on solving the issue." The page does not say a summary lists what is still open.
+- **`cs.score-interaction-quality`.** [Agent QA](https://forethought.ai/platform/agent-qa) can "Automatically evaluate 100% of support tickets across chat, email, and voice using AI metrics like empathy, grammar, and resolution quality, or your own metrics". Agreement with a trained reviewer is not stated.
+
+The Solve API is the only one of these with a named programmatic route, and its documentation is behind a login. The others are described inside the helpdesk or the vendor's dashboard.
+
+**Read and left empty:** `cs.summarize-customer-feedback`. The Discover product groups tickets into topics with volumes. No page read mentions quotes.
 
 ## How an agent reaches it
 
