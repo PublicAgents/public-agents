@@ -18,7 +18,7 @@ For agents, LinkSquares publishes a first-party **MCP connector** listed in Anth
 
 The connector URL is `https://ai-chat-service.linksquares.com/v1/mcp/external`. Measured 2026-11-14 with no credentials from this container: a POST `initialize` answered **401** with `www-authenticate: Bearer error="invalid_token", error_description="No access token provided", scope="mcp"` and the body `{"message":"Authentication failed","errors":[]}`; a bare GET answered **405**. The protected-resource metadata at `.well-known/oauth-protected-resource/v1/mcp/external` names the authorization server `https://mcp.linksquares.ai`, `scopes_supported` `["mcp"]`, bearer method header. So `noAccountNeeded` is false and `auth` is oauth: the help documentation describes a per-user OAuth 2.0 connection under each user's own LinkSquares permissions. No keyless path, and no authenticated enumeration was done, so the tool list below is the directory's published capability list, not something I called.
 
-## The one job claimed, and the two seams
+## Extracting obligations, and the two seams
 
 `legal.extract-contract-obligations`, as the vendor's claim, not measured. The outcome the job asks for is that every obligation, deadline and renewal in a contract is extracted into a register with its clause. LinkSquares plainly makes the extraction claim, and makes it wider than Ironclad did: Contract Intelligence extracts "120+ data points from every agreement" automatically, "obligation milestones" and "liability clauses" among them, into a structured, searchable store. That is the extraction half of the job, stated for the whole document rather than a configured subset.
 
@@ -32,9 +32,28 @@ Two seams keep this a scoped claim rather than a clean one, and both are recorde
 
 I leave the altitude for the reviewer to judge on the thread: whether a vendor extraction claim this wide, whose register is not on the listed agent surface and whose clause-binding is unstated, is a claim on this job or a capability to record beside an empty cell.
 
-## Measure by measure, all empty
+## Measures for extraction, all empty
 
 The job's measures are extraction accuracy and missed obligations found later. LinkSquares publishes neither on the pages read here. The product and connector pages are mechanism and marketing; they say what is extracted and how an agent connects, not how often an extracted obligation is right or how many were missed. Both cells are empty because nothing was found, not because nothing was looked for; a per-customer accuracy figure would in any case belong to each tenant's book.
+
+## Three more jobs, read 2026-12-25
+
+This entry was first read for one job. The vendor's review, signature and research pages were then read against the registry's legal jobs.
+
+**Claimed: `legal.review-nda`.** The vendor's claim about its product, not measured.
+
+- **NDAs are covered.** The [AI Legal Assistant page](https://linksquares.com/ai-legal-assistant/) says its Redlining Agent is for "vendor agreements, customer contracts, NDAs, and more".
+- **Marked up against the playbook.** The [redlining page](https://linksquares.com/ai-legal-assistant/contract-redlining-software/) describes "AI-generated redlines and deviation flags, all grounded in your organization's specific playbook".
+- **Before a lawyer looks.** It "empowers non-legal teams to handle first-pass reviews".
+- **Deviations explained: the weak element.** The nearest sentence is "Every redline is traceable back to your preferred positions". No page read says the agent writes out a reason for each change.
+- **Agent access.** None of the 14 MCP tools listed above reviews or redlines a contract. The work happens in the vendor's app and its Word add-in.
+
+The redlining page credits one unnamed customer with "a fully redlined contract with suggested language ready in under two minutes". Deviations caught, lawyer time and turnaround are otherwise empty.
+
+**Left empty:**
+
+- `legal.route-agreements-for-signature`: the [e-signature page](https://linksquares.com/e-signature-software/) covers status ("Track agreement progress in real time") and reminders ("Nudge signatories to keep agreements moving"). It does not mention signing order, and the nudge reads as something a person does.
+- `legal.answer-compliance-questions`: the assistant gives "citation-backed answers from trusted public sources", meaning laws and case law. The job asks for the passage in the company's own policy, or a hand-off. Neither is mentioned.
 
 ## Price
 

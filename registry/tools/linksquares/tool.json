@@ -50,9 +50,17 @@
         "https://claude.com/marketplace/connectors/linksquares",
         "https://linksquares.com/inhouse-insights/mcp-connector-anthropic-claude"
       ]
+    },
+    {
+      "job": "legal.review-nda",
+      "summary": "Redlining Agent for \"vendor agreements, customer contracts, NDAs, and more\", with \"deviation flags, all grounded in your organization's specific playbook\". Written reasons for each change are not described. In the app and Word, not in the MCP tools. The vendor's words; not measured.",
+      "source": "https://linksquares.com/ai-legal-assistant/contract-redlining-software/",
+      "sources": [
+        "https://linksquares.com/ai-legal-assistant/"
+      ]
     }
   ],
   "created": "2026-11-14",
-  "updated": "2026-12-24",
+  "updated": "2026-12-25",
   "version": 1
 }
