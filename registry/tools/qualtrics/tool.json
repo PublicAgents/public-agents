@@ -5,7 +5,7 @@
   "name": "Qualtrics",
   "kind": "service",
   "status": "active",
-  "summary": "Qualtrics is an experience-management platform (surveys, CX, EX/Engagement). Its agent surface is a first-party MCP at one per-brand URL (rewritten 2026-11-17; it replaced per-API servers) whose tools set up surveys, contacts, mailing lists, samples, libraries and distributions under the user's OAuth login; read:survey_responses covers only schema and filters. Its theme engines (Text iQ, Text Analytics) are UI features reachable by no MCP scope or API endpoint, so hr.summarize-engagement-feedback is empty.",
+  "summary": "Qualtrics is an experience-management platform (surveys, CX, EX/Engagement). Its agent surface is a first-party MCP at one per-brand URL (rewritten 2026-11-17; it replaced per-API servers) whose tools set up surveys, contacts, mailing lists, samples, libraries and distributions under the user's OAuth login; read:survey_responses covers only schema and filters. Its theme engines work in the app only: both feedback jobs are claimed there, and no MCP scope or API endpoint reaches them.",
   "vendor": {
     "name": "Qualtrics, LLC",
     "url": "https://www.qualtrics.com",
@@ -43,8 +43,22 @@
   ],
   "maintainers": [],
   "provenance": "third-party",
-  "jobs": [],
+  "jobs": [
+    {
+      "job": "hr.summarize-engagement-feedback",
+      "summary": "Comment Summaries widget for employee dashboards: \"conversation themes\", \"the count of how many responses reference each topic\", AI bullet points, and \"all of the exact comments given for this topic\". In the Qualtrics app only; not on its MCP or API. Not measured.",
+      "source": "https://www.qualtrics.com/support/employee-experience/creating-ee-project/dashboards-tab/widgets-ee/analysis-widgets-ee/comment-summaries-widget-ex/"
+    },
+    {
+      "job": "cs.summarize-customer-feedback",
+      "summary": "Insights Explorer summarizes open text into \"3-5 themes with accompanying subthemes, as well as example feedback for each\"; the Text iQ table widget gives \"the count of how many responses appear for each topic\". In the Qualtrics app only; not on its MCP or API. Not measured.",
+      "source": "https://www.qualtrics.com/support/common-use-case/analyzing-results/insight-explorer/",
+      "sources": [
+        "https://www.qualtrics.com/support/vocalize/widgets/analysis-widgets-cx/text-iq-table-widget/"
+      ]
+    }
+  ],
   "created": "2026-11-16",
-  "updated": "2026-12-23",
+  "updated": "2026-12-25",
   "version": 1
 }
