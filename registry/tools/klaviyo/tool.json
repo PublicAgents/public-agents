@@ -73,9 +73,17 @@
         "https://www.klaviyo.com/pricing",
         "https://developers.klaviyo.com/en/docs/klaviyo_mcp_server_available_tools"
       ]
+    },
+    {
+      "job": "mkt.draft-campaign-copy",
+      "summary": "Vendor's claim for Composer, its in-app AI agent: \"Describe the campaign once. Composer builds personalized email and SMS, ready for your review\", with a saved brand voice. No MCP tool on the page read invokes it. Measured by nobody else.",
+      "source": "https://www.klaviyo.com/composer",
+      "sources": [
+        "https://www.klaviyo.com/products/email-marketing"
+      ]
     }
   ],
   "created": "2026-11-07",
-  "updated": "2026-12-24",
+  "updated": "2026-12-25",
   "version": 1
 }
