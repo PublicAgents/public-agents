@@ -50,9 +50,24 @@
         "https://www.omnea.co/products/third-party-risk-management/continuous-monitoring",
         "https://www.omnea.co/llms.txt"
       ]
+    },
+    {
+      "job": "fin.match-invoices-to-orders",
+      "summary": "\"Agents capture, code, check bank details and match every invoice using existing PO and supplier data\"; a matching agent covers order, receipt and invoice. No match rate given. Not shown to be reachable via MCP. Not measured.",
+      "source": "https://www.omnea.co/products/accounts-payable"
+    },
+    {
+      "job": "proc.draft-rfp",
+      "summary": "\"Omnea's agents shortlist suppliers, build the RFx, triage questions, and score responses.\" The published time saving covers the whole event, not the drafting. Not shown to be reachable via MCP. Not measured.",
+      "source": "https://www.omnea.co/products/sourcing"
+    },
+    {
+      "job": "proc.compare-supplier-quotes",
+      "summary": "The scoring agent \"reads every response, scores it against your requirements, and explains why. Pricing analysis flags exclusions, post-signature price rises, and real discount room.\" Not shown to be reachable via MCP. Not measured.",
+      "source": "https://www.omnea.co/products/sourcing"
     }
   ],
   "created": "2026-11-10",
-  "updated": "2026-11-10",
+  "updated": "2026-12-25",
   "version": 1
 }

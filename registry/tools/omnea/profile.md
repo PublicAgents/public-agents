@@ -24,7 +24,7 @@ Measured 2026-11-10 at 06:10Z to 06:11Z, no credentials, one container:
 
 So `surfaces.mcp` is `https://mcp.omnea.co`, the resource the server names for itself. The vendor documents no endpoint path, and the server answers the same challenge at `/` and at `/mcp`.
 
-## The one job claimed, as a claim
+## Monitoring supplier risk
 
 `proc.monitor-supplier-risk`. The vendor's [llms.txt](https://www.omnea.co/llms.txt) describes its Continuous monitoring product as "Flag sanctions, adverse media and financial-health changes in real time and trigger reassessments." The [Continuous monitoring page](https://www.omnea.co/products/third-party-risk-management/continuous-monitoring) is narrower. It names "automated daily screening for sanctions, PEPs, and adverse media", it names Dow Jones as the data source, and it does not mention financial health. The [third-party risk management page](https://www.omnea.co/products/third-party-risk-management) says "Continuous Monitoring screens suppliers daily against Dow Jones sanctions, PEPs, and adverse media data" and "Contextual triage prioritises alerts using the supplier's tier and spend, so noise gets filtered before it reaches you". So the index promises real-time flags and financial-health changes, and the product pages say daily, and sanctions, PEPs and adverse media. This entry records both and claims only what the product pages say.
 
@@ -35,8 +35,18 @@ What is not established:
 
 The risk management page's figures ("70%" of risks captured at one customer, "100%" of vendors monitored, "50%" less screening time at another) are customer figures on the vendor's page. They are not measurements of this job.
 
+## Three more jobs, read 2026-12-25
+
+This entry was first read for one job. The vendor's sourcing, accounts-payable and contracting pages were then read against the registry's jobs. The FAQ answers on them open only on a click, so those were read in Chromium. Each is the vendor's claim about its product, which the registry accepts when the entry says whether an agent can reach it ([PR #45](https://github.com/PublicAgents/public-agents/pull/45)). The MCP announcement mentions none of the three, and nothing was measured.
+
+- **`fin.match-invoices-to-orders`.** The [accounts payable page](https://www.omnea.co/products/accounts-payable) says "Agents capture, code, check bank details and match every invoice using existing PO and supplier data." Its FAQ names a matching agent that "Matches PO, receipt and invoice on one data model, with amount and percentage tolerances." No match rate is given.
+- **`proc.draft-rfp`.** The [sourcing page](https://www.omnea.co/products/sourcing) says "Omnea's agents shortlist suppliers, build the RFx, triage questions, and score responses." It reports "Average RFx cycle time cut from 139 days to 31", from "Omnea platform data across sourcing customers". That is the whole event, not the drafting. The number of clarification questions is not given.
+- **`proc.compare-supplier-quotes`.** Same page: "Omnea's scoring agent reads every response, scores it against your requirements, and explains why. Pricing analysis flags exclusions, post-signature price rises, and real discount room." On quotes with different structures, its FAQ says "Omnea reads freeform inputs and extracts pricing from the documents suppliers already have."
+
 ## Jobs considered and not claimed
 
+- `legal.extract-contract-obligations`: the [contracting page](https://www.omnea.co/products/contracting) says the AI extracts key metadata, "supplier, value, governing law, renewal date", and the notice period. No page read mentions other obligations, such as deliverables or service levels.
+- `legal.review-nda`: a review agent checks clauses against a playbook and "gives each one a red, amber, or green rating with a one-sentence explanation". The document types it lists are MSAs, SOWs, DPAs and order forms, not NDAs.
 - `proc.classify-spend`, the starting hole. The MCP launch page's spend example is a ranked breakdown of spend by vendor, which is reporting over data already categorised. No page read says Omnea classifies transactions into a taxonomy.
 - `proc.purchase-on-behalf`. The index describes intake, approvals and guided buying run by people with agents assisting, and no page read describes an outside agent placing an order through the MCP server.
 
