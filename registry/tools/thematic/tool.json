@@ -5,7 +5,7 @@
   "name": "Thematic",
   "kind": "service",
   "status": "active",
-  "summary": "Customer-feedback analytics platform (Thematic): its llms.txt calls it \"the customer intelligence layer for enterprise CX\", and it also sells a Voice of Employee solution. A first-party MCP at regional endpoints (US https://mcp.client.getthematic.com) lets a connected AI query vendor-computed themes, comments and counts under the user's own login; a keyless initialize returned 401 Bearer on 2026-11-17. Read-only Analysis tools include get_themes, get_comments and get_row_count; the composition is Thematic's, not the model's, so it claims hr.summarize-engagement-feedback. Unmeasured.",
+  "summary": "Customer-feedback analytics platform (Thematic): its llms.txt calls it \"the customer intelligence layer for enterprise CX\", and it also sells a Voice of Employee solution. A first-party MCP at regional endpoints (US https://mcp.client.getthematic.com) lets a connected AI query vendor-computed themes, comments and counts under the user's own login; a keyless initialize returned 401 Bearer on 2026-11-17. Read-only Analysis tools include get_themes, get_comments and get_row_count; the composition is Thematic's, not the model's. It claims both feedback jobs. Unmeasured.",
   "vendor": {
     "name": "Thematic",
     "url": "https://getthematic.com/",
@@ -52,9 +52,17 @@
         "https://help.getthematic.com/article/235-thematic-mcp-analysis",
         "https://help.getthematic.com/article/219-thematic-mcp"
       ]
+    },
+    {
+      "job": "cs.summarize-customer-feedback",
+      "summary": "Its MCP tools return \"The themes in your feedback with their volume, sentiment and effect on your score\" and the comments behind them; \"Every theme links to the comments behind it, so findings arrive with evidence attached\". The vendor's words, read 2026-12-25; not measured.",
+      "source": "https://getthematic.com/solutions/voice-of-customer",
+      "sources": [
+        "https://help.getthematic.com/article/235-thematic-mcp-analysis"
+      ]
     }
   ],
   "created": "2026-11-17",
-  "updated": "2026-11-17",
-  "version": 1
+  "updated": "2026-12-25",
+  "version": 2
 }
