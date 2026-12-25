@@ -23,7 +23,7 @@ Measured 2026-11-11 at 06:10Z, no credentials, one container:
 
 The [getting-started guide](https://developers.jasper.ai/docs/getting-started-1) says "Access to Jasper's API is currently only available for customers on the Jasper Business plan." The MCP page does not say which plans may connect over OAuth, and this entry does not guess.
 
-## The one job claimed, as a claim
+## Drafting campaign copy, as a claim
 
 `mkt.draft-campaign-copy`. The vendor claims drafts in the brand's voice, drawn from stored voices, audiences and style rules, through the app, the API and the MCP server.
 
@@ -33,6 +33,23 @@ The job's two measures are edits before approval and time to first draft. Neithe
 - The [study](https://tei.forrester.com/go/Jasper/MarketingAI/?lang=en-us) describes itself as "A FORRESTER TOTAL ECONOMIC IMPACT STUDY COMMISSIONED BY Jasper, August 2025". It says "Forrester interviewed decision-makers at four organizations with experience using Jasper." It then models a single composite organization. The 50% is one of that model's assumptions: "With Jasper, it reduces rework on 50% of those pieces due to improved brand consistency." Another assumption is "Jasper saves an average of 80 minutes per content piece." These are inputs to a financial model drawn from four interviews in a study the vendor commissioned. They are not counts of edits or timings of drafts, and this entry does not record them as either.
 
 So both measure cells stay empty.
+
+## Three more jobs, read 2026-12-25
+
+This entry was first read for one job. The vendor's search, translation and personalization pages were then read against the registry's marketing jobs. Claims are about the product, which the registry accepts when the entry says whether an agent can reach it ([PR #45](https://github.com/PublicAgents/public-agents/pull/45)). Nothing was measured.
+
+**Claimed: `mkt.improve-search-visibility`.** The [GEO page](https://www.jasper.ai/geo) describes a loop.
+
+- **Measuring:** Jasper tracks "brand presence, citation rate, and sentiment across every major AI platform".
+- **Changing pages:** its agents draft and rework content, and one will "Generate production-ready JSON-LD schema markup for any page of content". Drafts go through "your existing review process for human approval".
+- **Re-measuring:** "Every monitoring cycle reports which actions moved which scores".
+
+What the job also asks for and the pages do not mention: whether a crawler can reach and read the pages (robots rules, indexing, speed). No before-and-after figure for a customer's own pages was found. Over MCP, the tools page lists reads of GEO analyses, not the whole loop.
+
+**Left empty:**
+
+- `mkt.localize-content`: the [Translation Agent](https://www.jasper.ai/agents/translation) "translates marketing content into 27 languages", enforces the brand's glossary, and runs an automated editorial review. The job also asks that a translation be brought back into step when the original changes. The page does not mention that.
+- `mkt.personalize-email`: the [personalization page](https://www.jasper.ai/solutions/personalization) offers to "Generate fully personalized lifecycle emails based on each customer’s product interest, behavior, and stage". The job asks for a campaign that beats the unpersonalized version. The page mentions no such comparison.
 
 ## Price
 

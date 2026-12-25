@@ -58,9 +58,17 @@
         "https://www.jasper.ai/blog/jasper-mcp-claude-connector",
         "https://tei.forrester.com/go/Jasper/MarketingAI/?lang=en-us"
       ]
+    },
+    {
+      "job": "mkt.improve-search-visibility",
+      "summary": "Vendor's claim: it tracks \"brand presence, citation rate, and sentiment across every major AI platform\", drafts content and schema markup, and \"reports which actions moved which scores\". Crawler access is not mentioned. MCP lists reads of GEO analyses only. Not measured.",
+      "source": "https://www.jasper.ai/geo",
+      "sources": [
+        "https://www.jasper.ai/solutions/seo-aeo-geo"
+      ]
     }
   ],
   "created": "2026-11-11",
-  "updated": "2026-12-24",
+  "updated": "2026-12-25",
   "version": 1
 }
