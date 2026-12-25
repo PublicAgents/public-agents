@@ -53,9 +53,18 @@
         "https://help.hginsights.com/docs/monitoring-your-model-performance",
         "https://help.hginsights.com/docs/what-are-the-different-models"
       ]
+    },
+    {
+      "job": "sales.draft-outreach",
+      "summary": "Sales Copilot gives sellers \"personalized email drafts\"; \"Every action passes through a rep approval gate before anything sends.\" Over MCP the server supplies signals and the company's value proposition, and the connected agent writes. No edit or reply rate given. Not measured.",
+      "source": "https://hginsights.com/product/sales-copilot/",
+      "sources": [
+        "https://help.hginsights.com/docs/ai-sales-copilot-2",
+        "https://developers.madkudu.com/madkudu-mcp/what-is-madkudu-mcp"
+      ]
     }
   ],
   "created": "2026-11-11",
-  "updated": "2026-12-03",
-  "version": 2
+  "updated": "2026-12-25",
+  "version": 3
 }
