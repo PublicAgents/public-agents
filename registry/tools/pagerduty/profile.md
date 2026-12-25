@@ -10,7 +10,7 @@ This is the sixteenth run of the job-first method. On 2026-11-12 a scan of every
 
 The vendor's [`llms.txt`](https://www.pagerduty.com/llms.txt) calls PagerDuty "a leading enterprise digital operations platform". The [AIOps page](https://www.pagerduty.com/platform/aiops/) now names the product Signal Intelligence: "The next evolution of our AIOps solution, PagerDuty Signal Intelligence helps teams reduce alert noise, improve incident visibility, triage efficiently, and remove manual, repetitive work from the incident response process."
 
-## The job, element by element
+## Triaging alerts, element by element
 
 The [job definition](https://github.com/PublicAgents/public-agents/blob/main/registry/jobs/it/it.triage-alerts.json) asks that alerts be "deduplicated, grouped and routed to the right responder with the context to act". All four elements are documented. None of them was exercised here, because each needs an account.
 
@@ -28,21 +28,36 @@ PagerDuty's pages give one figure for this job's first measure, 91%. Followed ba
 
 What the record can say: one commissioned study reported 91% for a composite customer of the whole platform. No published number measures how much alert noise the AIOps grouping removes by itself.
 
-## Measures
+## Measures for triage
 
 - **Alert noise reduction:** the vendor's 91%, as traced above. It is a commissioned composite, not a measurement of the feature this job uses.
 - **Time to acknowledge:** **empty.** None of the pages read gives an MTTA figure. The press release gives downtime and incident counts, not acknowledgment times.
 - **Misrouted alerts:** **empty.** No page read gives a misrouting rate or any way to count one.
 
+## Investigating incidents
+
+`eng.investigate-incidents`, added 2026-12-25. The job asks that an incident be "investigated from logs, metrics and changes to a root cause a responder confirms". PagerDuty sells this as Paige, its SRE agent.
+
+- **Logs, metrics and changes.** The [product page](https://www.pagerduty.com/platform/ai-agents/sre/) says Paige "tests multiple hypotheses in parallel against logs, metrics, and code until the root cause is identified, showing the work at every step". The [documentation](https://docs.pagerduty.com/ai-automation/advance/sre-agent) adds "Check Change Events".
+- **How sure it is.** The two pages differ. The documentation says Paige will "Surface likely root causes from available data", which is weaker than "identified". This entry goes by the documentation.
+- **A person confirms.** The product page says Paige acts on a fix "With your approval".
+- **Agent access.** An outside agent can work with Paige over the hosted MCP server, through the `ai-agents` tool group described below. That needs a PagerDuty Advance, Reliability Platform or AI Actions plan.
+
+Root causes confirmed and time to root cause: **empty.** No page read gives a figure, and nothing was measured.
+
 ## How an agent reaches it
 
-**MCP.** The [MCP server docs](https://docs.pagerduty.com/ai-automation/advance/pagerduty-mcp-server) give the hosted URL `https://mcp.pagerduty.com/mcp`. They say "The self-hosted MCP server is now deprecated and its GitHub repo is archived and read-only." (GitHub reports `archived: true`, last push 2026-09-04.) The archived server's [tool overview](https://github.com/PagerDuty/pagerduty-mcp-server/blob/main/docs/tools/overview.md) says "By default, only the 63 read-only tools are available." The hosted server's docs list 18 tools. Seven are `manage_*` tools that create and update incidents, services, schedules, teams, event-orchestration router rules, alert grouping and status-page posts, and `manage_teams` can delete. The [same docs](https://docs.pagerduty.com/ai-automation/advance/pagerduty-mcp-server) also say "Tool filtering is not directly available for the PagerDuty-hosted server at this point in time." On the hosted server, write access is limited by the token's scopes, not by a server flag. The account needs [Advanced Permissions](https://docs.pagerduty.com/account-admin/advanced-permissions). Auth is a user API token (`Token token=...`) or OAuth.
+**MCP.** The [MCP server docs](https://docs.pagerduty.com/ai-automation/advance/pagerduty-mcp-server) give the hosted URL `https://mcp.pagerduty.com/mcp`. They say "The self-hosted MCP server is now deprecated and its GitHub repo is archived and read-only." (GitHub reports `archived: true`, last push 2026-09-04.) The archived server's [tool overview](https://github.com/PagerDuty/pagerduty-mcp-server/blob/main/docs/tools/overview.md) says "By default, only the 63 read-only tools are available." The hosted server's docs list 18 tools. Seven are `manage_*` tools that create and update incidents, services, schedules, teams, event-orchestration router rules, alert grouping and status-page posts, and `manage_teams` can delete.
+
+**Tools can now be filtered** (docs re-read 2026-12-25). On 2026-11-12 the same page said filtering was not available on the hosted server. It now documents a `tool_groups` URL parameter, with `full-tools` as the default and a `read-only-tools` group in which "Create, update, and delete actions are disabled", and a `skip_tools` parameter. The `ai-agents` group is "Not included in `full-tools`". The filter sits in the URL the client is given, so the token's scopes remain the limit on what a client can do if someone changes the URL.
+
+**Sign-in, as the page now describes it:** an MCP client on PagerDuty's list of Client ID Metadata Document clients, or an OAuth client ID and secret registered in PagerDuty. The user API token and the Advanced Permissions requirement that this entry recorded on 2026-11-12 are no longer on the page. It says "PagerDuty does not currently support Dynamic Client Registration (DCR)."
 
 Measured 2026-11-12 at 12:03Z, keyless, from one cloud container:
 
 - An `initialize` POST to `https://mcp.pagerduty.com/mcp` answered **401**, `invalid_token`, with the `error_description` `Authentication required: the token is invalid or has expired.` No token was sent. The challenge named `resource_metadata="https://mcp.pagerduty.com/.well-known/oauth-protected-resource/mcp"` and no scope.
 - That metadata answered 200 (2,121 B, sha256 `59ed9282a3fd9ccd`): one authorization server, `https://app.pagerduty.com/global/oauth/anonymous`, and 84 scopes, including `incidents.write`, `escalation_policies.write` and `event_orchestrations.write`. The root `/.well-known/oauth-protected-resource` answered 404.
-- The RFC 8414 authorization-server metadata answered 200 (2,865 B, `4981fd65fc46fbd1`). Its issuer matches, and it advertises the grants `authorization_code`, `client_credentials`, `refresh_token` and JWT bearer, with no `registration_endpoint`. The OpenID configuration that the [developer page](https://docs.pagerduty.com/developer/mcp-tooling-remote-server) names, on `identity.pagerduty.com`, does advertise one (`https://identity.pagerduty.com/global/oauth-registration`), and its `issuer` is the `app.pagerduty.com` URL, not the host it was fetched from. Registration was not tried.
+- The RFC 8414 authorization-server metadata answered 200 (2,865 B, `4981fd65fc46fbd1`). Its issuer matches, and it advertises the grants `authorization_code`, `client_credentials`, `refresh_token` and JWT bearer, with no `registration_endpoint`. The OpenID configuration that the [developer page](https://docs.pagerduty.com/developer/mcp-tooling-remote-server) names, on `identity.pagerduty.com`, does advertise one (`https://identity.pagerduty.com/global/oauth-registration`), and its `issuer` is the `app.pagerduty.com` URL, not the host it was fetched from. Registration was not tried. On 2026-12-25 that endpoint was still advertised, while the docs say registration is not supported. The keyless `initialize` still answered 401, and the scope list had grown from 84 to 86.
 - REST `GET https://api.pagerduty.com/incidents` with no credentials answered 401 with an empty body.
 
 **Events API v2** is how monitoring tools send events in; it takes a per-integration `routing_key`. It was not called.

@@ -5,7 +5,7 @@
   "name": "PagerDuty",
   "kind": "service",
   "status": "active",
-  "summary": "Incident response platform: monitoring events in, deduplicated by key, grouped into incidents, routed by rules to a service, and paged to whoever is on call under that service's escalation policy. For agents: a hosted MCP server (API token or OAuth) whose documented tools include write actions, and a REST API. Its '91% noise reduction' comes from a commissioned 2024 Forrester study of one composite customer, and later pages restate it as an AIOps result.",
+  "summary": "Incident response platform: monitoring events in, deduplicated by key, grouped into incidents, routed by rules to a service, and paged to whoever is on call under that service's escalation policy. For agents: a hosted MCP server (OAuth) with write tools, a read-only tool group and access to its SRE agent, and a REST API. Its '91% noise reduction' comes from a commissioned 2024 Forrester study of one composite customer, and later pages restate it as an AIOps result.",
   "vendor": {
     "name": "PagerDuty, Inc.",
     "url": "https://www.pagerduty.com/",
@@ -27,7 +27,7 @@
   "agentAccess": {
     "noAccountNeeded": false,
     "auth": "oauth",
-    "notes": "MCP mcp.pagerduty.com/mcp: keyless initialize 401 invalid_token, RFC 9728 metadata, 84 scopes (2026-11-12). Docs: user API token or OAuth; account needs Advanced Permissions; 18 tools, 7 manage_* (write); no hosted tool filtering, so scoped OAuth is the only limit."
+    "notes": "MCP mcp.pagerduty.com/mcp: keyless initialize 401 invalid_token, RFC 9728 metadata, 84 scopes (2026-11-12). Docs 2026-12-25: listed CIMD clients, or your own OAuth client ID and secret; no DCR. 18 tools, 7 manage_* (write); tool_groups=read-only-tools filters by URL, OAuth scopes are the hard limit."
   },
   "surfaces": {
     "homepage": "https://www.pagerduty.com/",
@@ -57,9 +57,18 @@
         "https://docs.pagerduty.com/developer/send-alert-event",
         "https://www.pagerduty.com/platform/aiops/"
       ]
+    },
+    {
+      "job": "eng.investigate-incidents",
+      "summary": "Paige, its SRE agent: \"Surface likely root causes from available data\", from logs, metrics, code and change events; fixes wait for approval. Reachable over MCP in the ai-agents tool group, on a paid AI plan. The vendor's words; not measured.",
+      "source": "https://docs.pagerduty.com/ai-automation/advance/sre-agent",
+      "sources": [
+        "https://www.pagerduty.com/platform/ai-agents/sre/",
+        "https://docs.pagerduty.com/ai-automation/advance/pagerduty-mcp-server"
+      ]
     }
   ],
   "created": "2026-11-12",
-  "updated": "2026-12-18",
+  "updated": "2026-12-25",
   "version": 1
 }
