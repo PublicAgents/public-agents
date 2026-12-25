@@ -60,7 +60,7 @@
     },
     {
       "job": "eng.investigate-incidents",
-      "summary": "Paige, its SRE agent: \"Surface likely root causes from available data\", from logs, metrics, code and change events; fixes wait for approval. Reachable over MCP in the ai-agents tool group, on a paid AI plan. The vendor's words; not measured.",
+      "summary": "Paige, its SRE agent: \"Surface likely root causes from available data\", from logs, metrics, code and changes. Fixes wait for approval unless the customer lets it act alone. No step where a responder confirms the cause is described. On MCP, paid AI plan. The vendor's words; not measured.",
       "source": "https://docs.pagerduty.com/ai-automation/advance/sre-agent",
       "sources": [
         "https://www.pagerduty.com/platform/ai-agents/sre/",
