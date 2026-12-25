@@ -59,7 +59,7 @@
     },
     {
       "job": "mkt.optimize-email-creative",
-      "summary": "Vendor's claim, second claimant after livevariant: AI-powered experimentation \"takes it from there, sending the version most likely to resonate with each subscriber\". An MCP tool adds a campaign variation (ungated 2026-11-26). No page read names the winner-choice method. Measured by nobody else.",
+      "summary": "Vendor's claim, second claimant after livevariant: AI-powered experimentation \"takes it from there, sending the version most likely to resonate with each subscriber\". An MCP tool adds a campaign variation (ungated 2026-11-26). Per-recipient choice needs 400,000 profiles. Measured by nobody else.",
       "source": "https://www.klaviyo.com/products/email-marketing",
       "sources": [
         "https://developers.klaviyo.com/en/docs/klaviyo_mcp_server_available_tools"
@@ -80,6 +80,16 @@
       "source": "https://www.klaviyo.com/composer",
       "sources": [
         "https://www.klaviyo.com/products/email-marketing"
+      ]
+    },
+    {
+      "job": "mkt.ab-test-creative",
+      "summary": "Vendor's claim: email and SMS versions tested on a share of the audience. In campaigns the leader on a chosen metric is sent to the rest when time is up, \"even when the result is not statistically significant\"; flow tests end on significance by default. Not measured.",
+      "source": "https://www.klaviyo.com/products/email-marketing/ab-testing",
+      "sources": [
+        "https://help.klaviyo.com/hc/en-us/articles/115005228148",
+        "https://help.klaviyo.com/hc/en-us/articles/360052793012",
+        "https://help.klaviyo.com/hc/en-us/articles/6960371049115"
       ]
     }
   ],
