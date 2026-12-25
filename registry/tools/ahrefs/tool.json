@@ -47,16 +47,17 @@
   "jobs": [
     {
       "job": "mkt.improve-search-visibility",
-      "summary": "Vendor's claim: its MCP \"automates a wide range of SEO and marketing tasks like keyword research, competitive analysis, backlink audits, content planning, content gap analysis, on-page SEO recommendations\". No page read says it changes a page: it audits and measures; measured by nobody else.",
+      "summary": "Vendor's claim: its MCP \"automates a wide range of SEO and marketing tasks\", which on the pages read means audits and measures. Its paid Patches add-on drafts fixes with AI and publishes them to the site (titles, metas, redirects); no MCP tool listed reaches it. Measured by nobody else.",
       "source": "https://ahrefs.com/mcp",
       "sources": [
         "https://ahrefs.com/pricing",
         "https://docs.ahrefs.com/mcp/docs/tool-categories",
-        "https://ahrefs.com/blog/mcp-use-cases/"
+        "https://ahrefs.com/blog/mcp-use-cases/",
+        "https://ahrefs.com/patches"
       ]
     }
   ],
   "created": "2026-11-06",
-  "updated": "2026-12-17",
+  "updated": "2026-12-25",
   "version": 1
 }
