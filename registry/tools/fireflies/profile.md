@@ -40,7 +40,7 @@ The two claims in `tool.json` quote the page each cites. Vendor figures kept apa
 
 The sales page's own sentence for the first claim: "Fireflies for Sales preps you before meetings, updates your CRM, drafts follow-ups and flags deal risk, so you can focus on selling." Summaries come "using the framework of your choice" from "BANT, MEDDIC, SPICED, Discovery, Demo, Renewal, and more."; action items are, on the [notetaker page](https://fireflies.ai/notetaker), "Tasks, owners, and follow-ups pulled out automatically." The job's second measure, time saved per call, has no figure on any page read.
 
-All seventy job ids were read against this vendor's surfaces. Declined, with the nearest words:
+All seventy-two job ids were read against this vendor's surfaces (two of them, created in November, on 2026-12-25). Declined, with the nearest words:
 
 - `sales.score-leads`: "Qualify every deal, with your calls scored against BANT, MEDDIC, and SPICED." scores a call; the job ranks leads so that working the top of the list converts more. Voice Agents "qualify leads, capture BANT, and route the right ones to your reps", which is routing at the call, not a ranked list. Not asserted.
 - `sales.draft-outreach`: "As soon as you finish the call, a follow-up email draft is waiting for you to review and send." A follow-up is not the job's first message to a prospect.
@@ -51,7 +51,9 @@ All seventy job ids were read against this vendor's surfaces. Declined, with the
 - `mkt.monitor-brand-mentions`: "Track competitor mentions and customer sentiment with Fireflies AI Assistant." is inside the team's own meetings, not the web or social.
 - `hr.screen-applications`: "Screen candidates better and collaborate seamlessly with Fireflies AI Assistant." is interview notes and voice-agent screens, not applications scored against stated requirements.
 
-The other sixty job ids have no words on any surface read.
+- `cs.summarize-customer-feedback`: the [Feedback Tracker](https://fireflies.ai/skills/customer-success/feedback-tracker-ai-app) will "Automatically collect and categorize product feedback from calls. Sort feature requests and bug reports into clear, actionable lists." (read 2026-12-25). Representative quotes and counts for each theme are not asserted.
+
+The other sixty-one job ids have no words on any surface read.
 
 ## Provenance and limits
 
