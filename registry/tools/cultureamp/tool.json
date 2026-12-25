@@ -5,7 +5,7 @@
   "name": "Culture Amp",
   "kind": "service",
   "status": "active",
-  "summary": "Employee-experience platform (engagement surveys, performance, 1-on-1s). For agents: a first-party hosted MCP server (mcp.cultureamp.com/mcp) lets an AI assistant read engagement survey results and trends, read and write 1-on-1 agendas and, where turned on in stages, retrieve past feedback and draft reviews, feedback and goals, under the user's own Culture Amp sign-in. Account-bound: keyless initialize answers 401 Bearer, and an administrator must first activate MCP for the organization. The connection excludes open-text survey comments.",
+  "summary": "Employee-experience platform (engagement surveys, performance, 1-on-1s). For agents: a first-party hosted MCP server (mcp.cultureamp.com/mcp) lets an AI assistant read engagement survey results and trends, read and write 1-on-1 agendas and, where turned on in stages, retrieve past feedback and draft reviews, feedback and goals, under the user's own Culture Amp sign-in. Account-bound: keyless initialize answers 401 Bearer, and an administrator must first activate MCP for the organization. Comment summaries run in the app; the connection excludes open-text comments.",
   "vendor": {
     "name": "Culture Amp Pty Ltd",
     "url": "https://www.cultureamp.com/",
@@ -44,8 +44,17 @@
   ],
   "maintainers": [],
   "provenance": "third-party",
-  "jobs": [],
+  "jobs": [
+    {
+      "job": "hr.summarize-engagement-feedback",
+      "summary": "AI comment summaries in the app: \"See topic level summaries by question where available\", \"See representative comments for each summary\"; text analytics shows \"the total number of comments associated with that topic\". Not reachable over MCP, which excludes open-text comments. Not measured.",
+      "source": "https://support.cultureamp.com/en/articles/8540095-ai-comment-summaries-in-engagement-results",
+      "sources": [
+        "https://support.cultureamp.com/en/articles/7048702-text-analytics-in-comments-reporting"
+      ]
+    }
+  ],
   "created": "2026-11-15",
-  "updated": "2026-12-23",
+  "updated": "2026-12-25",
   "version": 1
 }
