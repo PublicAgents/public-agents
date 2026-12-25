@@ -42,7 +42,7 @@ Version 1 was read for one job. These were read against the registry's other cus
 
 **Read and left empty.**
 
-- `cs.triage-route-tickets`: the [ticketing page](https://front.com/product/ticketing-system) says "Route tickets by topic automatically with AI". It does not say the AI sets a priority, which the job also asks for.
+- `cs.triage-route-tickets`: the [ticketing page](https://front.com/product/ticketing-system) says "Route tickets by topic automatically with AI". The job also asks for a priority. The nearest sentence is in that page's FAQ: Front simplifies ticket management "by automatically categorizing, prioritizing, and routing messages", through "intelligent automation and built-in collaboration". It does not say what sets the priority, or that AI does.
 - `cs.summarize-customer-feedback`: [Topics](https://help.front.com/en/articles/3329344) groups contact reasons and lists them "by volume of conversations". No page read mentions quotes.
 - `cs.detect-churn-signals`: the [Copilot page](https://front.com/product/copilot-ai-assistant) says "Spot churn risk and expansion signals as they emerge". It does not say what the signal is computed from.
 
