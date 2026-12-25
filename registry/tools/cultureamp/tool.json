@@ -1,0 +1,60 @@
+{
+  "$schema": "https://public-agents.com/schemas/tool.schema.json",
+  "schemaVersion": 1,
+  "slug": "cultureamp",
+  "name": "Culture Amp",
+  "kind": "service",
+  "status": "active",
+  "summary": "Employee-experience platform (engagement surveys, performance, 1-on-1s). For agents: a first-party hosted MCP server (mcp.cultureamp.com/mcp) lets an AI assistant read engagement survey results and trends, read and write 1-on-1 agendas and, where turned on in stages, retrieve past feedback and draft reviews, feedback and goals, under the user's own Culture Amp sign-in. Account-bound: keyless initialize answers 401 Bearer, and an administrator must first activate MCP for the organization. Comment summaries run in the app; the connection excludes open-text comments.",
+  "vendor": {
+    "name": "Culture Amp Pty Ltd",
+    "url": "https://www.cultureamp.com/",
+    "kind": "organization"
+  },
+  "license": "proprietary",
+  "pricing": "paid",
+  "payments": {
+    "machinePayable": false,
+    "protocols": [],
+    "methods": [
+      "invoice"
+    ],
+    "humanBilling": "invoice",
+    "priceList": "https://www.cultureamp.com/platform/plans-and-pricing",
+    "notes": "cultureamp.com/platform/plans-and-pricing (200, 2026-11-15): no currency figure; Book a demo / Contact sales; quote-based. MCP needs a subscription. Not machine-payable. General Terms (July 2026, read 2026-12-20): fees invoiced in advance, net 30, unless the Service Order says otherwise."
+  },
+  "agentAccess": {
+    "noAccountNeeded": false,
+    "auth": "oauth",
+    "notes": "Measured 2026-12-23, no credentials: POST mcp.cultureamp.com/mcp initialize 401 Bearer naming resource metadata; it and the authorization-server metadata read 200. Listed in the official MCP registry. An administrator must activate MCP; sign-in is Culture Amp, Google or self-service SSO."
+  },
+  "surfaces": {
+    "homepage": "https://www.cultureamp.com",
+    "docs": "https://support.cultureamp.com/en/articles/17605430-use-culture-amp-mcp-with-your-ai-assistant",
+    "llmsTxt": "https://www.cultureamp.com/llms.txt",
+    "skills": [],
+    "mcp": "https://mcp.cultureamp.com/mcp",
+    "api": null
+  },
+  "domains": [
+    "cultureamp.com",
+    "www.cultureamp.com",
+    "support.cultureamp.com",
+    "mcp.cultureamp.com"
+  ],
+  "maintainers": [],
+  "provenance": "third-party",
+  "jobs": [
+    {
+      "job": "hr.summarize-engagement-feedback",
+      "summary": "AI comment summaries in the app: \"See topic level summaries by question where available\", \"See representative comments for each summary\"; text analytics shows \"the total number of comments associated with that topic\". Not reachable over MCP, which excludes open-text comments. Not measured.",
+      "source": "https://support.cultureamp.com/en/articles/8540095-ai-comment-summaries-in-engagement-results",
+      "sources": [
+        "https://support.cultureamp.com/en/articles/7048702-text-analytics-in-comments-reporting"
+      ]
+    }
+  ],
+  "created": "2026-11-15",
+  "updated": "2026-12-25",
+  "version": 1
+}
