@@ -16,10 +16,12 @@
   "payments": {
     "machinePayable": false,
     "protocols": [],
-    "methods": [],
-    "humanBilling": "unknown",
+    "methods": [
+      "invoice"
+    ],
+    "humanBilling": "invoice",
     "priceList": null,
-    "notes": "Source is AGPL-3.0. Mend's hosted Community Cloud is free for public and private repositories; Enterprise Cloud is paid, with purchase details from Mend sales; no price is published. Nothing prices a call."
+    "notes": "Source is AGPL-3.0 and Mend's hosted Community Cloud is free, so neither bills anything. Enterprise Cloud is paid by invoice on an order form, due in 30 days (Mend Terms of Service s.12, read 2026-12-23); bought through Mend sales, no price published. Nothing prices a call."
   },
   "agentAccess": {
     "noAccountNeeded": false,
@@ -54,6 +56,6 @@
     }
   ],
   "created": "2026-11-11",
-  "updated": "2026-11-28",
-  "version": 1
+  "updated": "2026-12-23",
+  "version": 2
 }

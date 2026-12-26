@@ -32,6 +32,8 @@ For the job claimed here, the agent surface is beside the point: the issue repli
 
 The [pricing page](https://dosu.dev/pricing), read 2026-11-11 and re-read 2026-12-13 (rendered): the figures are unchanged. Free, "200 credits per month", "Public repositories only"; Pro, now labelled "FREE TRIAL", "$16 /month ($192 billed upfront)" with "4000 credits per month"; Enterprise "Custom". The 2026-12-13 read adds a fourth plan under a "Dosu for OSS Maintainers" heading, "Maintainers Pro" ("Custom", "TALK TO US"). The plan features are the knowledge-base product, self-documenting PRs, doc generation and doc sync, with the MCP server listed as included on every tier; the page's FAQ covers the GitHub app and "auto-labeling or stale issue management" but prices no single call. The [open-source page](https://dosu.dev/oss) offers partner plans for foundations.
 
+How Pro is paid for stays `unknown`, now as a finding: the [Terms of Service](https://dosu.dev/legal/terms) ("Last Updated: 2025-08-04"), searched for billing words 2026-12-23, have no clause on paying Dosu and name no invoice, card or payment processor.
+
 ## The one job claimed, measure by measure
 
 `eng.triage-issues`. Every figure in this section is the vendor's, about its customers.

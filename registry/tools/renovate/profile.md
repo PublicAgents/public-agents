@@ -26,6 +26,8 @@ No MCP server operated by the project or by Mend was found. On 2026-11-28 the of
 
 The [hosted apps page](https://docs.renovatebot.com/mend-hosted/overview/) describes the Community Cloud as "A generous free tier, available for all across an unlimited number of public and private repositories." It says of Enterprise Cloud: "Contact Mend at sales@mend.io for purchase details." No price is published for Enterprise. The source code is free under AGPL-3.0.
 
+How the paid edition is billed was `unknown` in version 1, which had not read Mend's [Terms of Service](https://www.mend.io/terms-of-service/) ("Last Updated: March 2025"). Section 12, read 2026-12-23: "We will issue invoices upon execution of the relevant order form and the fees due thereunder shall be payable within 30 (thirty) days of receipt by you of the applicable invoice." The same terms name Renovate's automated update process in their warranty exclusions, so they reach this product. `humanBilling` is therefore `invoice`, for Enterprise Cloud only. Self-hosting and the Community Cloud bill nothing.
+
 ## Fetch manifest
 
 Raw pages were kept outside the filing repository and are not republished. Fetched 2026-11-11 06:1xZ with a browser user agent; status, bytes, first 16 hex of SHA-256:

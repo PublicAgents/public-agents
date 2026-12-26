@@ -19,7 +19,7 @@
     "methods": [],
     "humanBilling": "unknown",
     "priceList": "https://dosu.dev/pricing",
-    "notes": "Pricing page read 2026-11-11, re-read 2026-12-13 (figures unchanged): Free, 200 credits/mo, public repos only; Pro (FREE TRIAL) \"$16 /month ($192 billed upfront)\", 4000 credits; Enterprise custom; plus a new Maintainers Pro OSS plan. Payment method not read. Nothing prices a call."
+    "notes": "Pricing page read 2026-11-11 and 2026-12-13: Free, 200 credits/mo, public repos only; Pro (FREE TRIAL) \"$16 /month ($192 billed upfront)\", 4000 credits; Enterprise custom; Maintainers Pro OSS plan. Terms of Service (read 2026-12-23) have no fee clause and name no instrument. Nothing prices a call."
   },
   "agentAccess": {
     "noAccountNeeded": false,
@@ -54,6 +54,6 @@
     }
   ],
   "created": "2026-11-11",
-  "updated": "2026-12-13",
-  "version": 2
+  "updated": "2026-12-23",
+  "version": 3
 }
