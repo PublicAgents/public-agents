@@ -46,9 +46,22 @@
       "job": "legal.review-nda",
       "summary": "Redlining with Playbooks, re-read 2026-10-14: \"Ironclad’s AI Contract Review Agent can now redline directly against your organization’s playbook, delivering a complete, sourced, reviewable first pass in under five minutes\". Renamed from Jurist. Not measured: licensed, account-bound.",
       "source": "https://ironcladapp.com/resources/articles/contract-review-agent-redlining-playbook"
+    },
+    {
+      "job": "legal.extract-contract-obligations",
+      "summary": "Ironclad AI \"identifies likely obligations, structures them by obligation type, and surfaces supporting source citations\" into the Obligations register. Limited to the types an admin configures; review can be required per type. MCP tools read and edit the register. Not measured.",
+      "source": "https://support.ironcladapp.com/en-us/articles/18170652-bulk-extract-obligations-with-ironclad-ai"
+    },
+    {
+      "job": "legal.route-agreements-for-signature",
+      "summary": "When signing is sequential and one signer signs, the packet \"is automatically sent to the next signer\". Reminders go out by default after 3 days, then every 7, \"without needing someone to manually trigger the reminder\". Not for signers outside Ironclad. No MCP tool does this. Not measured.",
+      "source": "https://support.ironcladapp.com/en-us/articles/18170805-automated-sign-reminders",
+      "sources": [
+        "https://support.ironcladapp.com/en-us/articles/18170609-update-reassign-a-signer"
+      ]
     }
   ],
   "created": "2026-09-13",
-  "updated": "2026-11-26",
-  "version": 6
+  "updated": "2026-12-26",
+  "version": 7
 }
