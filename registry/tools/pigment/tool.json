@@ -57,7 +57,7 @@
     },
     {
       "job": "scm.reorder-inventory",
-      "summary": "Vendor's claim for its Analyst Agent: \"Tracks service levels, coverage, and inventory health; recommends transfers, markdowns, or order adjustments.\" No page read shows a proposal with a quantity and a date. One customer cut stock 30%; its service level is not given. Not measured.",
+      "summary": "Vendor's claim for its Analyst Agent: \"Tracks service levels, coverage, and inventory health; recommends transfers, markdowns, or order adjustments.\" No page read shows a quantity and a date. One customer cut stock 30% with an app it built in Pigment; that page names no agent. Not measured.",
       "source": "https://www.pigment.com/ai/analyst-agent",
       "sources": [
         "https://www.pigment.com/use-case/supply-planning",
