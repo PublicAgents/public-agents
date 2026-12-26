@@ -45,16 +45,16 @@ This entry was first read for one job. The vendor's other pages were then read a
 
 Neither page gives a reply rate or says how much a rep changes a draft.
 
-**Left empty: `sales.enrich-leads`.** The parts exist in separate features, and no page read describes one that completes every new lead.
+**Left empty: `sales.enrich-leads`.** Company data is filled in automatically. Role and contact details are not, on the pages read.
 
-- The [Salesforce package](https://help.hginsights.com/docs/crm-enrichment-salesforce-package) writes firmographic records on Accounts and Leads. The page does not mention job role or contact details.
-- [Contact Discovery](https://help.hginsights.com/docs/contact-discovery) reveals email and phone for people a rep picks, charged per contact.
-- Both draw on HG's own data or on commercial providers, while the job says "from public sources".
+- **Automatic, company only.** With auto sync on, the [Salesforce package](https://help.hginsights.com/docs/crm-enrichment-salesforce-package) runs unattended: "every night (5 AM UTC), HG matches and enriches new and updated records". By default that is every matched Account and Lead. It writes firmographic, technology and spend data. The page does not mention job role or contact details. An earlier version of this entry said no feature completes every new lead, without saying that this part does run on every one.
+- **Role and contact details, on request.** [Contact Discovery](https://help.hginsights.com/docs/contact-discovery) reveals email and phone for people a rep picks, charged per contact. [Smart Contact Enrichment](https://hginsights.com/solutions-use-case/smart-contact-enrichment/) can also "build audiences in bulk", filtered by role and seniority. Both find people to add. Neither is said to complete a lead that has just arrived.
+- All of these draw on HG's own data or on commercial providers, while the job says "from public sources".
 
 ## Provenance
 
 Read 2026-11-11 between 18:05Z and 18:09Z, size and SHA-256 prefix: developers `llms.txt` 5,608 B `153aa665bedaa15d`; `readme.md` 5,413 B `dc3dde4044a1d1ae`; MCP overview `.md` 3,450 B `2cea0dd1db727007`; tools page `.md` 4,038 B `711dea0d0b5d2684`; quickstart `.md` 4,735 B `c0206dc5f5b30a6f`; credits `.md` 4,275 B `bb353d676d988180`; authentication `.md` 2,490 B `31ff649c50a9819e`; Claude guide `.md` 4,497 B `07020411ac2d6336`; customer fit article 483,230 B `65956b23c3d5372a`; model performance article 452,323 B `d863c69925fce3a3`; models article 441,438 B `e9ed90df1159257d`; Gusto blog post 201,528 B `cd12e10d1492a4d5`; Chartio story 152,158 B `7b945ec82dd50981`; MCP `tools/list` response 35,689 B `1cd27791a32406b4`. The HG Insights pages answered 200 to a browser user agent and 403 to a bare `Mozilla/5.0`.
 
-Version 3 (2026-12-25): `sales.draft-outreach` claimed; `sales.enrich-leads` read and left empty.
+Version 3 (2026-12-26): `sales.draft-outreach` claimed; `sales.enrich-leads` read and left empty.
 
 Version 2 (2026-12-03): `payments.methods` from the HG Insights terms §3.2; the credits page re-read, unchanged.
