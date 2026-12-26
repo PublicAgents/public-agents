@@ -43,8 +43,9 @@ This entry was first read for one job. The vendor's search, translation and pers
 - **Measuring:** Jasper tracks "brand presence, citation rate, and sentiment across every major AI platform".
 - **Changing pages:** its agents draft and rework content, and one will "Generate production-ready JSON-LD schema markup for any page of content". Drafts go through "your existing review process for human approval".
 - **Re-measuring:** "Every monitoring cycle reports which actions moved which scores".
+- **Crawler access and speed:** diagnosed, one page at a time. The [AI Readiness Score agent](https://www.jasper.ai/agents/ai-readiness-score), on the Pro and Business plans, scores a URL on seven dimensions, among them "technical performance (crawlability, page speed)", with "recommendations for improvement". An earlier version of this entry said the pages did not mention this. That was wrong.
 
-What the job also asks for and the pages do not mention: whether a crawler can reach and read the pages (robots rules, indexing, speed). No before-and-after figure for a customer's own pages was found. Over MCP, the tools page lists reads of GEO analyses, not the whole loop.
+What is still missing: no page read says Jasper changes robots rules, indexing or speed. It reports them, and someone else fixes them. No before-and-after figure for a customer's own pages was found. Over MCP, the tools page lists reads of GEO analyses, not the whole loop.
 
 **Left empty:**
 

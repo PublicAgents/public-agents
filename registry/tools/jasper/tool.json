@@ -61,14 +61,15 @@
     },
     {
       "job": "mkt.improve-search-visibility",
-      "summary": "Vendor's claim: it tracks \"brand presence, citation rate, and sentiment across every major AI platform\", drafts content and schema markup, and \"reports which actions moved which scores\". Crawler access is not mentioned. MCP lists reads of GEO analyses only. Not measured.",
+      "summary": "Vendor's claim: it tracks \"brand presence, citation rate, and sentiment across every major AI platform\", drafts content and schema markup, and \"reports which actions moved which scores\". An agent scores crawlability and speed; no page says it fixes them. MCP: GEO reads only. Not measured.",
       "source": "https://www.jasper.ai/geo",
       "sources": [
-        "https://www.jasper.ai/solutions/seo-aeo-geo"
+        "https://www.jasper.ai/solutions/seo-aeo-geo",
+        "https://www.jasper.ai/agents/ai-readiness-score"
       ]
     }
   ],
   "created": "2026-11-11",
-  "updated": "2026-12-25",
+  "updated": "2026-12-26",
   "version": 1
 }
