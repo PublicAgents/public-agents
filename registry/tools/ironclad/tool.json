@@ -54,7 +54,7 @@
     },
     {
       "job": "legal.route-agreements-for-signature",
-      "summary": "When one signer signs, the packet \"is automatically sent to the next signer\". Reminders go out by default after 3 days, then every 7, \"without needing someone to manually trigger the reminder\". Not for signers outside Ironclad. No MCP tool does this. Not measured.",
+      "summary": "When signing is sequential and one signer signs, the packet \"is automatically sent to the next signer\". Reminders go out by default after 3 days, then every 7, \"without needing someone to manually trigger the reminder\". Not for signers outside Ironclad. No MCP tool does this. Not measured.",
       "source": "https://support.ironcladapp.com/en-us/articles/18170805-automated-sign-reminders",
       "sources": [
         "https://support.ironcladapp.com/en-us/articles/18170609-update-reassign-a-signer"

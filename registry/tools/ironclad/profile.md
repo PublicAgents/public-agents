@@ -15,7 +15,7 @@ For agents calling in, Ironclad publishes a first-party MCP server, documented a
 
 Shortened in version 7; the full text is in [version 6](https://github.com/PublicAgents/public-agents/blob/b25b62959093dd1378548e22959ff9a1952f6ee6/registry/tools/ironclad/profile.md).
 
-- Version 1 put two sentences about supported clients in quotation marks that the cited article did not carry on 2026-09-14. No dated copy had been kept, so both were removed.
+- Version 1 put two sentences, one about supported clients and one about Dynamic Client Registration, in quotation marks that the cited article did not carry on 2026-09-14. No dated copy had been kept, so both were removed.
 - What stands is a measurement from those two days, without credentials. The authorization server named by the MCP host, `https://ironcladapp.com`, publishes metadata with **no `registration_endpoint`**, so a client cannot use Dynamic Client Registration. The same document sets `client_id_metadata_document_supported` to `true`: a public client's `client_id` can be an HTTPS URL it publishes itself. Version 2 had wrongly concluded that a client id must come from somewhere else.
 - The document also lists the `client_credentials` grant. None of this was exercised, because obtaining a client id creates state on someone else's system. `noAccountNeeded` stays `false`.
 
@@ -59,6 +59,8 @@ Three claimed, all in the vendor's words, none measured. The second and third we
 
 - **Order and status.** When the first signer signs, "their signature status is updated to Signed and the packet is automatically sent to the next signer" ([signer article](https://support.ironcladapp.com/en-us/articles/18170609-update-reassign-a-signer)).
 - **Chasing.** Signers "are reminded to sign an outstanding agreement without needing someone to manually trigger the reminder", by default after 3 days and then every 7 ([reminders article](https://support.ironcladapp.com/en-us/articles/18170805-automated-sign-reminders)). With DocuSign, Adobe Sign or Dropbox Sign, reminders are set in that provider's account.
+- **Order is a setting.** The hand-over to the next signer applies when signing is sequential. A coordinator can remove the order "so that signers are parallel or sequential" ([reorder article](https://support.ironcladapp.com/en-us/articles/18170629-reorder-signers)).
+- **After an edit, a person sends.** Once signers are updated or reassigned, "you must manually send the signature packet out for signatures" (the signer article above).
 - **Exception.** Ironclad sends no request to a signer marked as [signing outside Ironclad](https://support.ironcladapp.com/en-us/articles/18170666-manage-signers-that-sign-outside-of-ironclad); a person handles that one.
 - **Agent access.** No MCP tool listed above sends or tracks a signature.
 
