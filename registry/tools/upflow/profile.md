@@ -49,7 +49,7 @@ The `pricing` cell stays `paid`. The registry's [taxonomy](https://github.com/Pu
 
 This entry was first read for one job. The vendor's other product pages were then read against the registry's finance jobs.
 
-- `fin.reconcile-accounts`, the closest. The [cash application page](https://upflow.io/features/cash-application) says the Cash App Agent "matches incoming bank payments to your open invoices and reconciles them automatically", suggests a match when unsure, and sends the rest to an exception workflow. The vendor's `llms.txt` gives "a 98% auto-match rate", with no population. That is one side of the books: money received against invoices. Payments out, fees and transfers are not mentioned, and neither is a close date.
+- `fin.reconcile-accounts`, the closest. The [cash application page](https://upflow.io/features/cash-application) says the Cash App Agent "matches incoming bank payments to your open invoices and reconciles them for you", suggests a match when unsure, and sends the rest to an exception workflow. The vendor's `llms.txt` gives "a 98% auto-match rate", with no population. That is one side of the books: money received against invoices. Payments out, fees and transfers are not mentioned, and neither is a close date.
 - `fin.forecast-cash`: the [analytics page](https://upflow.io/features/analytics) offers cash forecasts "based on how customers really pay". They cover money expected from customers. The job asks for a forecast that moves with payables as well.
 
 ## Provenance
