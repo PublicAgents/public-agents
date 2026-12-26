@@ -67,9 +67,17 @@
       "job": "cs.draft-agent-replies",
       "summary": "Copilot, the vendor's words: it has \"drafted a reply based on your knowledge base, connected systems and past conversations\", \"ready to refine and send\". Inside the Inbox; reach from the MCP server not established. Edit distance and handle time are not published. Not measured.",
       "source": "https://www.intercom.com/helpdesk/copilot"
+    },
+    {
+      "job": "cs.score-interaction-quality",
+      "summary": "Monitors with scorecards, the vendor's words: AI can \"automatically evaluate every matched conversation against defined criteria\", for Fin and human teammates. The customer writes the criteria. Agreement with a trained reviewer is not published. Pro add-on. Not measured.",
+      "source": "https://www.intercom.com/help/en/articles/13584513-monitors-explained",
+      "sources": [
+        "https://www.intercom.com/help/en/articles/14840301-getting-started-with-human-teammate-qa-in-monitors"
+      ]
     }
   ],
   "created": "2026-09-12",
-  "updated": "2026-12-24",
+  "updated": "2026-12-26",
   "version": 6
 }
