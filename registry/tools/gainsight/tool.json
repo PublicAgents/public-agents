@@ -50,9 +50,17 @@
         "https://support.gainsight.com/gainsight_nxt/AI_Assistants/MCP_Integration/FAQ/Gainsight_CS_MCP_FAQ",
         "https://www.gainsight.com/press/gainsight-opens-its-platform-with-mcp-bringing-customer-retention-into-the-agentic-era/"
       ]
+    },
+    {
+      "job": "cs.summarize-customer-feedback",
+      "summary": "Text Analytics shows \"automatic AI-generated key opinions along with the response counts, sentiment, and a summary\"; a detail view lists every survey response behind each one. In the Gainsight CS app; the MCP FAQ does not name it. The vendor's words; not measured.",
+      "source": "https://support.gainsight.com/docs/text-analytics-home",
+      "sources": [
+        "https://support.gainsight.com/docs/ai-takeaways-faqs"
+      ]
     }
   ],
   "created": "2026-11-14",
-  "updated": "2026-11-14",
-  "version": 1
+  "updated": "2026-12-25",
+  "version": 2
 }

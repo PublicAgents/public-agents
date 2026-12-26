@@ -5,7 +5,7 @@
   "name": "Front",
   "kind": "service",
   "status": "active",
-  "summary": "Customer communication platform built on shared inboxes across email, SMS and chat. For agents: a hosted MCP server at mcp.frontapp.com/mcp (OAuth 2.1 + PKCE, no Dynamic Client Registration) reachable either as a human teammate (official Claude/ChatGPT directory, or a custom confidential OAuth app) or as the AI agent's own identity (a client-credentials token). Its create_draft tool queues a reply for human review without sending, beside read tools for the conversation. Front's own AI-agents guide puts the reply-writing in an externally hosted assistant, not Front.",
+  "summary": "Customer communication platform built on shared inboxes across email, SMS and chat. For agents: a hosted MCP server at mcp.frontapp.com/mcp (OAuth 2.1 + PKCE, no Dynamic Client Registration) reachable either as a human teammate (official Claude/ChatGPT directory, or a custom confidential OAuth app) or as the AI agent's own identity (a client-credentials token). Its create_draft tool queues a reply for human review without sending, beside read tools for the conversation. Front's own AI (Copilot, Autopilot, Smart QA, summaries) works inside its app.",
   "vendor": {
     "name": "FrontApp, Inc.",
     "url": "https://front.com/",
@@ -47,14 +47,36 @@
   "jobs": [
     {
       "job": "cs.draft-agent-replies",
-      "summary": "create_draft: \"Creates a draft reply on an existing conversation, or a new outbound conversation. Does not send.\" The AI-agents guide puts the reply-writing in an agent \"hosted external to Front\". Edit distance, handle time and CSAT: no vendor figure.",
-      "source": "https://dev.frontapp.com/docs/mcp-server.md",
+      "summary": "Front's Copilot can \"Generate replies from past conversations, knowledge base articles, and external sources\", and a teammate reviews them before sending. An outside agent can queue its own draft with the MCP tool create_draft. The vendor's words; edit distance, handle time and CSAT not measured.",
+      "source": "https://help.front.com/en/articles/4848832",
       "sources": [
+        "https://dev.frontapp.com/docs/mcp-server.md",
         "https://dev.frontapp.com/docs/ai-agents.md"
+      ]
+    },
+    {
+      "job": "cs.deflect-tier1",
+      "summary": "\"Autopilot resolves up to 70% of requests\", the vendor's figure with no population or period. Its price table counts a conversation as resolved when no teammate follows up within 24 hours (72 for email). Not measured.",
+      "source": "https://front.com/product/autopilot-customer-service-automation",
+      "sources": [
+        "https://help.front.com/en/articles/4890624"
+      ]
+    },
+    {
+      "job": "cs.summarize-conversations",
+      "summary": "Front \"generates conversation summaries that automatically update\": \"a list of inquiries, takeaways and related knowledge\", with the status of each request. In the Front app. The vendor's words; not measured.",
+      "source": "https://help.front.com/en/articles/1164608"
+    },
+    {
+      "job": "cs.score-interaction-quality",
+      "summary": "Smart QA \"automatically scores conversations\" on a scorecard, \"without the need for manual ticket-by-ticket reviews\". Agreement with a trained reviewer is not stated. The vendor's words; not measured.",
+      "source": "https://help.front.com/en/articles/2799360",
+      "sources": [
+        "https://front.com/product/smart-qa-automated-quality-assurance"
       ]
     }
   ],
   "created": "2026-11-13",
-  "updated": "2026-11-13",
-  "version": 1
+  "updated": "2026-12-26",
+  "version": 2
 }
