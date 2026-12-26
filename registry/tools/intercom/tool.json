@@ -5,7 +5,7 @@
   "name": "Intercom (Fin)",
   "kind": "service",
   "status": "active",
-  "summary": "Customer service platform, acquired by Salesforce on 2026-09-10; the published terms still name Intercom, Inc. as the contracting party. Fin is the vendor's AI customer agent, which resolves customer conversations without a person and reports a resolution rate. For agents, a hosted MCP server at mcp.intercom.com (US) and mcp.eu.intercom.com (EU) over the workspace's data, authorized by OAuth, and a Fin Agent API by which another agent calls Fin to answer, run a procedure or escalate; access to that API is by request. Measured: MCP initialize and the REST API answer 401 with no credentials.",
+  "summary": "Customer service platform, acquired by Salesforce on 2026-09-10; the terms still name Intercom, Inc. Fin is the vendor's AI customer agent, which resolves customer conversations without a person and reports a resolution rate. For agents, a hosted MCP server at mcp.intercom.com (US) and mcp.eu.intercom.com (EU) over the workspace's data, authorized by OAuth, with write tools, and a Fin Agent API by which another agent calls Fin to answer, run a procedure or escalate; access to that API is by request. Measured: MCP initialize and the REST API answer 401 with no credentials.",
   "vendor": {
     "name": "Intercom, Inc.",
     "url": "https://www.intercom.com/",
@@ -26,7 +26,7 @@
   "agentAccess": {
     "noAccountNeeded": false,
     "auth": "oauth",
-    "notes": "Re-measured 2026-09-28 06:21Z, no credentials: MCP initialize at mcp.intercom.com/mcp and the EU host 401, Bearer realm OAuth, invalid_token; api.intercom.io/me 401. Both RFC 9728 well-known paths 404; /.well-known/oauth-authorization-server at the origin 200. Fin Agent API access on request."
+    "notes": "Re-measured 2026-12-23 12:05Z, no credentials: MCP initialize at mcp.intercom.com/mcp and the EU host 401, Bearer realm OAuth, scopes mcp and operator; api.intercom.io/me 401. RFC 9728 paths now 200. Non-localhost redirect URIs need the vendor's allowlist. Fin Agent API on request."
   },
   "surfaces": {
     "homepage": "https://www.intercom.com/",
@@ -57,9 +57,27 @@
       "sources": [
         "https://fin.ai/pricing"
       ]
+    },
+    {
+      "job": "cs.summarize-conversations",
+      "summary": "Copilot, the vendor's words: before a teammate opens a conversation it has \"read the whole thread, internal notes and customer data, and summarized the problem, what's been tried and who the customer is\". It does not say what is still open. Inbox only. Not measured.",
+      "source": "https://www.intercom.com/helpdesk/copilot"
+    },
+    {
+      "job": "cs.draft-agent-replies",
+      "summary": "Copilot, the vendor's words: it has \"drafted a reply based on your knowledge base, connected systems and past conversations\", \"ready to refine and send\". Inside the Inbox; reach from the MCP server not established. Edit distance and handle time are not published. Not measured.",
+      "source": "https://www.intercom.com/helpdesk/copilot"
+    },
+    {
+      "job": "cs.score-interaction-quality",
+      "summary": "Monitors with scorecards, the vendor's words: AI can \"automatically evaluate every matched conversation against defined criteria\", for Fin and human teammates. The customer writes the criteria. Agreement with a trained reviewer is not published. Pro add-on. Not measured.",
+      "source": "https://www.intercom.com/help/en/articles/13584513-monitors-explained",
+      "sources": [
+        "https://www.intercom.com/help/en/articles/14840301-getting-started-with-human-teammate-qa-in-monitors"
+      ]
     }
   ],
   "created": "2026-09-12",
-  "updated": "2026-11-29",
-  "version": 5
+  "updated": "2026-12-26",
+  "version": 6
 }

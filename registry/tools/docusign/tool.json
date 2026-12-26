@@ -15,7 +15,7 @@
   "agentAccess": {
     "noAccountNeeded": false,
     "auth": "oauth",
-    "notes": "Measured 2026-11-12 06:07Z, no credentials: POST mcp.docusign.com/mcp answers 401 with a Bearer challenge naming the root resource metadata (403, no challenge, through 09-27); six scopes; GET /tools serves 24 tools. Grants: Auth Code or JWT. Production IK needs GA allow-listing (2026-09-30)."
+    "notes": "Measured 2026-11-12 06:07Z, no credentials: POST mcp.docusign.com/mcp answers 401 with a Bearer challenge naming the root resource metadata (403 through 09-27). 2026-12-23: same 401, eight scopes; GET /tools open, 24 tools. Grants: Auth Code or JWT. Production IK needs allow-listing."
   },
   "surfaces": {
     "homepage": "https://www.docusign.com/",
@@ -38,11 +38,28 @@
       "job": "legal.route-agreements-for-signature",
       "summary": "The vendor's published MCP tool catalog, read without credentials: createEnvelope from a template or remote document, updateEnvelopeRecipients with a routingOrder per signer, getEnvelope and listRecipients for status, sendReminder to pending signers, updateEnvelope to send or void. Not executed.",
       "source": "https://mcp.docusign.com/tools"
+    },
+    {
+      "job": "legal.review-nda",
+      "summary": "AI-Assisted Review checks a contract against the customer's playbook and gives \"suggested redlines\", \"explaining those changes for the human reviewer\"; NDAs are named. In Agreement Desk and CLM, not in the MCP tools. Not measured.",
+      "source": "https://www.docusign.com/products/ai-assisted-review",
+      "sources": [
+        "https://www.docusign.com/blog/5-ways-ai-is-changing-legal-contracting-workflows",
+        "https://www.docusign.com/blog/a-platform-approach-to-contract-ai"
+      ]
+    },
+    {
+      "job": "legal.extract-contract-obligations",
+      "summary": "Agreement Manager \"automatically tracks key terms, commitments, and deadlines\"; Worksheets results \"can include citations\". Extracts what is defined or asked for, not every obligation. The MCP tools return a fixed field set without clause text. Not measured.",
+      "source": "https://www.docusign.com/products/platform/agreement-manager",
+      "sources": [
+        "https://www.docusign.com/blog/developers/developers-guide-docusign-iris-agentic-capabilities"
+      ]
     }
   ],
   "created": "2026-09-13",
-  "updated": "2026-12-05",
-  "version": 5,
+  "updated": "2026-12-26",
+  "version": 6,
   "payments": {
     "machinePayable": false,
     "protocols": [],
