@@ -1,0 +1,75 @@
+{
+  "$schema": "https://public-agents.com/schemas/tool.schema.json",
+  "schemaVersion": 1,
+  "slug": "jasper",
+  "name": "Jasper",
+  "kind": "service",
+  "status": "active",
+  "summary": "Marketing content platform that drafts copy against a workspace's stored brand voices, audiences, style guides and knowledge. Its vendor hosts a streamable HTTP MCP server at mcp.jasper.ai with a documented tool list, including generate-content and run-jasper-agent. Measured keyless: initialize answers 401 invalid_token, with protected-resource and authorization-server metadata (dynamic client registration, PKCE S256). The REST API needs the Business plan.",
+  "vendor": {
+    "name": "Jasper",
+    "url": "https://www.jasper.ai/",
+    "kind": "organization"
+  },
+  "pricing": "paid",
+  "payments": {
+    "machinePayable": false,
+    "protocols": [],
+    "methods": [
+      "card",
+      "invoice"
+    ],
+    "humanBilling": "card-on-file",
+    "priceList": "https://www.jasper.ai/pricing",
+    "notes": "Pro: $59 a seat a month billed yearly, $69 monthly, 7-day trial, no API access; card, charged on each billing date (terms 5(c)). Business: custom price, includes API access; Order Form customers are invoiced (SaaS Agreement 3(b), read 2026-12-23). No surface prices an MCP or API call."
+  },
+  "agentAccess": {
+    "noAccountNeeded": false,
+    "auth": "oauth",
+    "notes": "Measured 2026-11-11 06:10Z, no credentials: POST initialize to mcp.jasper.ai gave 401, Bearer error=invalid_token, with no resource_metadata in the challenge; the well-known metadata names api.jasper.ai, DCR and S256. Docs also accept a workspace API key in X-API-KEY."
+  },
+  "surfaces": {
+    "homepage": "https://www.jasper.ai/",
+    "docs": "https://developers.jasper.ai/docs/jasper-mcp-server",
+    "llmsTxt": "https://www.jasper.ai/llms.txt",
+    "skills": [
+      "https://www.jasper.ai/.well-known/agent-skills/index.json"
+    ],
+    "mcp": "https://mcp.jasper.ai",
+    "api": "https://developers.jasper.ai/docs/authentication",
+    "openapi": null
+  },
+  "domains": [
+    "jasper.ai",
+    "www.jasper.ai",
+    "developers.jasper.ai",
+    "mcp.jasper.ai",
+    "api.jasper.ai",
+    "app.jasper.ai"
+  ],
+  "maintainers": [],
+  "provenance": "third-party",
+  "jobs": [
+    {
+      "job": "mkt.draft-campaign-copy",
+      "summary": "Vendor's claim: on-brand drafts from stored brand voices, audiences and style guides, through its app, API and MCP server. Neither job measure is published as measured; the 50% rework reduction it cites is a modelling assumption in a study it commissioned, built from four interviews.",
+      "source": "https://developers.jasper.ai/docs/jasper-mcp-server",
+      "sources": [
+        "https://www.jasper.ai/blog/jasper-mcp-claude-connector",
+        "https://tei.forrester.com/go/Jasper/MarketingAI/?lang=en-us"
+      ]
+    },
+    {
+      "job": "mkt.improve-search-visibility",
+      "summary": "Vendor's claim: it tracks \"brand presence, citation rate, and sentiment across every major AI platform\", drafts content and schema markup, and \"reports which actions moved which scores\". An agent scores crawlability and speed; no page says it fixes them. MCP: GEO reads only. Not measured.",
+      "source": "https://www.jasper.ai/geo",
+      "sources": [
+        "https://www.jasper.ai/solutions/seo-aeo-geo",
+        "https://www.jasper.ai/agents/ai-readiness-score"
+      ]
+    }
+  ],
+  "created": "2026-11-11",
+  "updated": "2026-12-26",
+  "version": 1
+}
