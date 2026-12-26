@@ -37,13 +37,21 @@ What is not established:
 
 A free [UNSPSC search page](https://qvalia.com/unspsc-search/) calls itself a lightweight version of the full service and is limited to five searches a day. I ran two searches there in Chromium at 06:06Z, using the vendor's own two API examples. `Nitrile gloves, size M` returned `57010000 - Survival supplies`. `A4 copy paper, 80 g` returned `14100000 - Paper materials`. Both are family-level codes. Two trials on a different surface do not measure anything, and this entry does not score them.
 
-## Three jobs read and left empty, 2026-12-25
+## Finance jobs read, 2026-12-25 and 2026-12-26
 
-This entry was first read for one job. The vendor's accounts-payable pages were then read against the registry's finance jobs. None is claimed.
+This entry was first read for one job. The vendor's accounts-payable pages were then read against the registry's finance jobs.
 
-- `fin.categorize-expenses`, the closest. The [Accounting API page](https://qvalia.com/features/accounting-api/) says "Each new supplier invoice gets suggested account coding per invoice line", trained on the customer's own posted invoices, and "Every suggestion is reviewed before posting". The job also asks for the cost center. The [workflow page](https://qvalia.com/features/workflow/) lists "Tag lines with cost center, project, contract or your own dimensions" as something an approver does. No page read says the cost center is suggested.
-- `fin.match-invoices-to-orders`: [invoice rules](https://qvalia.com/features/invoice-rules/) check "which references an invoice must carry before it goes to approval" and hold the rest in quarantine with the reason. That checks that a reference is present. No page read describes comparing invoice lines with order or receipt lines, although the platform also carries orders.
-- `fin.flag-anomalous-transactions`: the same rules catch what the customer has written a rule for. Duplicates, unusual amounts and odd counterparties are not mentioned.
+**Claimed: `fin.match-invoices-to-orders`.** The [Peppol MCP page](https://qvalia.com/peppol-mcp-server-for-invoice-and-transaction-intelligence/) lists "Invoice and order matching": "Compare invoices against orders, references, line items, quantities, prices, and delivery information. Identify mismatches, missing references, and duplicate charges." One of the prompts it says the server exposes is "Identify invoice/order mismatches". An earlier version of this entry said no page read described this. That was wrong, and the page was already cited above.
+
+- **Who does the matching.** The sentence stands under "What you can build with it". Qvalia supplies the data and the prompt, and the connected agent compares.
+- **What cannot be checked.** No endpoint is published and the page says "Contact us".
+- **Without the agent**, [invoice rules](https://qvalia.com/features/invoice-rules/) check "which references an invoice must carry before it goes to approval" and quarantine the rest. That checks that a reference is present, not that the lines agree.
+- Match rate, exception rate and days to approve: **empty.** None is published, and nothing was measured.
+
+**Left empty:**
+
+- `fin.categorize-expenses`: the pieces are close. The [Accounting API page](https://qvalia.com/features/accounting-api/) says "Each new supplier invoice gets suggested account coding per invoice line", trained on the customer's own posted invoices, and "Every suggestion is reviewed before posting". The job also asks for the cost center. The [workflow page](https://qvalia.com/features/workflow/) lists "Tag lines with cost center, project, contract or your own dimensions" as something an approver does. No page read says the cost center is suggested.
+- `fin.flag-anomalous-transactions`: the parts are spread over products. The MCP page names "duplicate charges". The [Invoice Shield post](https://qvalia.com/introducing-invoice-shield-the-accounts-payable-automation-solution/), dated 2018, says "Suppliers are monitored 24/7 to protect and alert against fraud and credit risks" and gives "34 predefined check-points or custom-made rules". The checks it names are references, terms, tax status and supplier standing. On its [financial services page](https://qvalia.com/financial-services/) the vendor's Clarity product "compares invoices and orders against contracts and price lists to reveal overpricing, incorrect products, or purchases from the wrong supplier". No page read says an unusual amount is flagged before money moves. The current invoice rules page does not use the name Invoice Shield, so whether it is still sold under that name is unknown.
 
 ## Price
 

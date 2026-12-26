@@ -51,9 +51,17 @@
         "https://api.qvalia.io/api-documentation/apis/enrichment-api/enrichment-api",
         "https://qvalia.com/features/unspsc-classification/"
       ]
+    },
+    {
+      "job": "fin.match-invoices-to-orders",
+      "summary": "Vendor's claim for its MCP server: \"Compare invoices against orders, references, line items, quantities, prices, and delivery information.\" The connected agent does the comparing, from Qvalia's data and prompt. No endpoint is published and no match rate given. Not measured.",
+      "source": "https://qvalia.com/peppol-mcp-server-for-invoice-and-transaction-intelligence/",
+      "sources": [
+        "https://qvalia.com/features/invoice-rules/"
+      ]
     }
   ],
   "created": "2026-11-11",
-  "updated": "2026-12-25",
+  "updated": "2026-12-26",
   "version": 1
 }
