@@ -45,14 +45,14 @@ This entry was first read for one job. The vendor's review, signature and resear
 - **NDAs are covered.** The [AI Legal Assistant page](https://linksquares.com/ai-legal-assistant/) says its Redlining Agent is for "vendor agreements, customer contracts, NDAs, and more".
 - **Marked up against the playbook.** The [redlining page](https://linksquares.com/ai-legal-assistant/contract-redlining-software/) describes "AI-generated redlines and deviation flags, all grounded in your organization's specific playbook".
 - **Before a lawyer looks.** It "empowers non-legal teams to handle first-pass reviews".
-- **Deviations explained: the weak element.** The nearest sentence is "Every redline is traceable back to your preferred positions". No page read says the agent writes out a reason for each change.
+- **Deviations explained.** A vendor [article on agentic AI](https://linksquares.com/inhouse-insights/agentic-ai-vs-rpa/) says LinkAI "cross-references clauses against your legal playbook, inserts pre-approved fallback language directly into Microsoft Word, and provides rationales for every proposed edit". The [Word add-in demo](https://linksquares.com/demo-library/ai-redlining-word-add-in/) shows it on a vendor agreement, not an NDA: "a full deviation analysis" against the playbook, then comments that the AI writes "fresh with every new change". Those comments address the counterparty. An earlier version of this entry said written reasons were not described. That was wrong.
 - **Agent access.** None of the 14 MCP tools listed above reviews or redlines a contract. The work happens in the vendor's app and its Word add-in.
 
 The redlining page credits one unnamed customer with "a fully redlined contract with suggested language ready in under two minutes". Deviations caught, lawyer time and turnaround are otherwise empty.
 
 **Left empty:**
 
-- `legal.route-agreements-for-signature`: the [e-signature page](https://linksquares.com/e-signature-software/) covers status ("Track agreement progress in real time") and reminders ("Nudge signatories to keep agreements moving"). It does not mention signing order, and the nudge reads as something a person does.
+- `legal.route-agreements-for-signature`: signing order and status are covered. A sender can "determine the specific signing order" ([LinkSquares Sign article](https://linksquares.com/inhouse-insights/accelerate-contract-execution-with-linksquares-sign/)) and "Track agreement progress in real time" ([e-signature page](https://linksquares.com/e-signature-software/)). The missing part is chasing without a person. The nearest words are "Nudge signatories to keep agreements moving", which reads as something the sender does.
 - `legal.answer-compliance-questions`: the assistant gives "citation-backed answers from trusted public sources", meaning laws and case law. The job asks for the passage in the company's own policy, or a hand-off. Neither is mentioned.
 
 ## Price
