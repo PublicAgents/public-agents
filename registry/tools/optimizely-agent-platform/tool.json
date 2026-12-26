@@ -1,0 +1,78 @@
+{
+  "$schema": "https://public-agents.com/schemas/tool.schema.json",
+  "schemaVersion": 1,
+  "slug": "optimizely-agent-platform",
+  "name": "Optimizely Agent Platform (Mark)",
+  "kind": "service",
+  "status": "active",
+  "summary": "Optimizely's platform for building and running marketing agents, called Mark in its documentation and Opal before that. It ships a directory of ready-made agents, seven scheduled \"Virtual Teammates\" and a workflow builder. Agents work in Optimizely's CMS, Campaign and experimentation products and in connected tools. Paid through allocated credits with no public price. An SDK that lets outside code run its agents is in private beta; its API answered 401 without a token.",
+  "vendor": {
+    "name": "Optimizely",
+    "url": "https://www.optimizely.com/",
+    "kind": "organization"
+  },
+  "pricing": "paid",
+  "payments": {
+    "machinePayable": false,
+    "protocols": [],
+    "methods": [],
+    "humanBilling": "unknown",
+    "priceList": null,
+    "notes": "Read 2026-12-26: usage is in Mark credits, which \"are allocated\" by an account representative. The docs give average credits per agent run (2 to 200) and no price per credit. The plans page shows no price. How credits are invoiced is on no page read."
+  },
+  "agentAccess": {
+    "noAccountNeeded": false,
+    "auth": "api-key",
+    "notes": "Measured 2026-12-26, no credentials: a GET on the SDK's API host answered 401 \"No token provided\". Agent SDK is in private beta; a personal access token is made in the browser by an administrator, agent builder or teammate manager, and lasts one year. Browser login by Opti ID also exists."
+  },
+  "surfaces": {
+    "homepage": "https://www.optimizely.com/products/ai",
+    "docs": "https://docs.optimizely.com/agent-platform/docs",
+    "llmsTxt": "https://docs.optimizely.com/agent-platform/docs/llms.txt",
+    "mcp": null,
+    "api": "https://docs.optimizely.com/agent-platform/docs/mark-agent-sdk-overview",
+    "source": null
+  },
+  "domains": [
+    "optimizely.com",
+    "www.optimizely.com",
+    "docs.optimizely.com"
+  ],
+  "maintainers": [],
+  "provenance": "third-party",
+  "jobs": [
+    {
+      "job": "mkt.improve-search-visibility",
+      "summary": "One agent audits \"AI crawler accessibility, Core Web Vitals, schema markup\"; others write schema markup and page metadata into Optimizely's CMS. No page read shows a before-and-after measurement. Not measured.",
+      "source": "https://docs.optimizely.com/agent-platform/docs/geo-auditor-agent",
+      "sources": [
+        "https://docs.optimizely.com/agent-platform/docs/geo-schema-optimization-agent",
+        "https://docs.optimizely.com/agent-platform/docs/seo-metadata-implementation-agent"
+      ]
+    },
+    {
+      "job": "mkt.optimize-landing-page",
+      "summary": "The CRO Manager finds friction on target pages, builds test variations, flags \"statistically significant results\" and says whether a test won or lost. A person launches each test. Needs Optimizely Web Experimentation. Not measured.",
+      "source": "https://docs.optimizely.com/agent-platform/docs/cro-manager"
+    },
+    {
+      "job": "mkt.localize-content",
+      "summary": "The Content Translation agent translates text, files and URLs, \"preserves brand terminology and adapts cultural references\". It returns text; no documentation read says translations are updated when the original changes. Not measured.",
+      "source": "https://docs.optimizely.com/agent-platform/docs/content-translation-agent",
+      "sources": [
+        "https://docs.optimizely.com/agent-platform/docs/email-content-translation-agent"
+      ]
+    },
+    {
+      "job": "mkt.draft-campaign-copy",
+      "summary": "Agents draft marketing emails from an overview, audience and call to action, and email body copy in a \"preferred brand voice\". No page read reports how much editing drafts need. Not measured.",
+      "source": "https://docs.optimizely.com/agent-platform/docs/email-creation-agent",
+      "sources": [
+        "https://docs.optimizely.com/agent-platform/docs/agent-platform-credits"
+      ]
+    }
+  ],
+  "created": "2026-12-26",
+  "updated": "2026-12-26",
+  "version": 1
+}
