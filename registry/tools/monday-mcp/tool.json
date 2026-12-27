@@ -106,11 +106,14 @@
     },
     {
       "job": "mkt.draft-campaign-copy",
-      "summary": "monday campaigns generates an email campaign from a described audience, tone and action, with the brand's logo, colors and images. No page read reports how much editing drafts need. Not measured.",
-      "source": "https://support.monday.com/hc/en-us/articles/29979276507282-AI-generated-campaigns"
+      "summary": "monday campaigns generates an email campaign from a described audience, tone and action, with the brand's logo, colors and images; its AI \"scans one primary URL to understand products, competitors, and brand voice\". No page read reports how much editing drafts need. Not measured.",
+      "source": "https://support.monday.com/hc/en-us/articles/29979276507282-AI-generated-campaigns",
+      "sources": [
+        "https://support.monday.com/hc/en-us/articles/26118153259538-Get-started-with-monday-campaigns"
+      ]
     }
   ],
   "created": "2026-10-19",
-  "updated": "2026-12-26",
+  "updated": "2026-12-27",
   "version": 1
 }
