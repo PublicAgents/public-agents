@@ -47,9 +47,17 @@
       "job": "mkt.ab-test-creative",
       "summary": "A/B, multivariate and multi-page web tests and flag-gated server-side experiments on the vendor's stats engine; over the hosted MCP server an agent creates and updates flags, experiments and audiences and gets results; since 2026-11-16 the docs let it send variation payloads, applied unvalidated.",
       "source": "https://docs.optimizely.com/experimentation-strategy/docs/optimizely-experimentation-mcp-server-overview"
+    },
+    {
+      "job": "mkt.optimize-landing-page",
+      "summary": "Vendor's claim: Web Experimentation tests variations of landing pages, by state or audience, and declares a winner at a project-wide significance setting, 90% by default. A person designs the test. The vendor's words; not measured.",
+      "source": "https://docs.optimizely.com/web-experimentation/docs/landing-page-experiment-walkthrough",
+      "sources": [
+        "https://docs.optimizely.com/experimentation-strategy/docs/confidence-intervals-and-improvement-intervals"
+      ]
     }
   ],
   "created": "2026-09-09",
-  "updated": "2026-12-22",
+  "updated": "2026-12-27",
   "version": 7
 }
