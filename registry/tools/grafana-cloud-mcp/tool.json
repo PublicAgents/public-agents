@@ -58,9 +58,21 @@
         "https://grafana.com/docs/grafana-cloud/platform/grafana-assistant/platform/investigation/",
         "https://grafana.com/docs/grafana-cloud/ai-tools/mcp-servers/cloud-mcp/"
       ]
+    },
+    {
+      "job": "it.triage-alerts",
+      "summary": "Vendor's claim for Grafana IRM: alerts sharing a grouping ID join one group, routes pick an escalation chain, and the chain notifies whoever is on call. The Assistant can investigate each new group and post a triage summary (public preview). MCP can list and resolve groups. Not measured.",
+      "source": "https://grafana.com/docs/grafana-cloud/observe-and-act/respond-to-incidents/escalation-and-routing/alert-grouping/",
+      "sources": [
+        "https://grafana.com/docs/grafana-cloud/observe-and-act/respond-to-incidents/escalation-and-routing/routing-rules/",
+        "https://grafana.com/docs/grafana-cloud/observe-and-act/respond-to-incidents/escalation-and-routing/escalation-chains/",
+        "https://grafana.com/docs/grafana-cloud/ai-tools/mcp-servers/cloud-mcp/tools/",
+        "https://grafana.com/docs/grafana-cloud/platform/grafana-assistant/configure/irm-webhooks/",
+        "https://grafana.com/docs/grafana-cloud/platform/workflows/reference/blueprints/ai-alert-triage/"
+      ]
     }
   ],
   "created": "2026-10-05",
-  "updated": "2026-12-19",
-  "version": 2
+  "updated": "2026-12-27",
+  "version": 3
 }

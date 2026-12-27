@@ -54,9 +54,17 @@
         "https://chattermill.com/platform/mcp",
         "https://chattermill.com/llms.txt"
       ]
+    },
+    {
+      "job": "mkt.monitor-brand-mentions",
+      "summary": "Vendor's claim: collects comments, posts and reviews from Facebook, Instagram, X, YouTube, TikTok, Reddit and others, and runs \"sentiment analysis and theme detection\" on them. Reports can be scheduled daily by the customer. News and the open web are not named. Not measured.",
+      "source": "https://chattermill.com/solutions/social-media-sentiment-analysis",
+      "sources": [
+        "https://chattermill.com/platform/workflows-automations"
+      ]
     }
   ],
   "created": "2026-11-18",
-  "updated": "2026-12-21",
-  "version": 2
+  "updated": "2026-12-27",
+  "version": 3
 }

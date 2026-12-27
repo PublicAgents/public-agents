@@ -47,9 +47,17 @@
       "job": "legal.answer-compliance-questions",
       "summary": "The vendor states its MCP Server lets an assistant search the customer's current published DocTract Policies for the employee and answer from the relevant excerpts, each cited by name, number and link, and is told to say when no Policy matches. No measured accuracy/citation figure is published.",
       "source": "https://www.doctract.com/policy-insights/doctract-mcp-server-ai-assistant-policy-answers"
+    },
+    {
+      "job": "hr.answer-policy-questions",
+      "summary": "Vendor's claim: an employee asks in plain English, in DocTract or in an assistant connected by its MCP Server, and gets an answer from the organization's current policies with the source linked; leave is the vendor's own example. No page read routes an unanswered question. Not measured.",
+      "source": "https://www.doctract.com/doctract-ai",
+      "sources": [
+        "https://www.doctract.com/"
+      ]
     }
   ],
   "created": "2026-11-24",
-  "updated": "2026-11-24",
-  "version": 1
+  "updated": "2026-12-27",
+  "version": 2
 }
