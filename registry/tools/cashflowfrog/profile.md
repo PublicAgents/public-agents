@@ -28,8 +28,11 @@ A third-party directory, [PulseMCP](https://www.pulsemcp.com/servers/cash-flow-f
 
 What is not established:
 
-- either of the job's measures, forecast error at 4 and 13 weeks and update latency. No page read publishes an error figure, a latency, or how often data syncs;
+- forecast error at 4 and 13 weeks, the first of the job's measures. No page read publishes an error figure;
+- the measured update latency, the second. **Corrected 2026-12-27:** versions 1 and 2 said no page read gives how often data syncs. The [Zoho Books page](https://cashflowfrog.com/integrations/zoho-books/) does: "We auto-sync once a day and you can refresh on demand inside the app";
 - which operations the MCP server exposes, because the tool list sits behind a token.
+
+`fin.collect-overdue-receivables` is left empty on the vendor's own word. Asked whether it chases invoices, its [AI page](https://cashflowfrog.com/ai/) answers "No" and says "It does not send reminders, run collections, or move money."
 
 ## Price
 

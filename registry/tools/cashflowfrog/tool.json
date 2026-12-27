@@ -47,15 +47,16 @@
   "jobs": [
     {
       "job": "fin.forecast-cash",
-      "summary": "Vendor's claim: weekly, monthly and yearly forecasts up to 36 months from accounting and bank data, plan-versus-actual comparison, and an MCP connector through which an assistant reads and updates the forecast. Neither job measure (error at 4 and 13 weeks, update latency) is published.",
+      "summary": "Vendor's claim: weekly, monthly and yearly forecasts up to 36 months from accounting and bank data, synced once a day or on demand, with plan-versus-actual comparison and an MCP connector that reads and updates the forecast. No forecast error at 4 or 13 weeks is published. Not measured.",
       "source": "https://cashflowfrog.com/llms.txt",
       "sources": [
         "https://cashflowfrog.com/integrations/ai-connector-mcp/",
-        "https://cashflowfrog.com/features/planned-vs-actual/"
+        "https://cashflowfrog.com/features/planned-vs-actual/",
+        "https://cashflowfrog.com/integrations/zoho-books/"
       ]
     }
   ],
   "created": "2026-11-10",
-  "updated": "2026-11-26",
-  "version": 2
+  "updated": "2026-12-27",
+  "version": 3
 }

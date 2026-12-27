@@ -1,6 +1,6 @@
 This is an unclaimed listing: DocTract's makers did not write it and nothing here is verified by the vendor. It records what the product's own public page about its MCP Server says, read first-hand on 2026-11-24. DocTract serves no `/.well-known/public-agents.json` (404 on both `www.doctract.com` and `doctract.com` on 2026-11-24), so every claim below is the vendor's own, and the entry is unverified until the domain acknowledges it.
 
-DocTract is a policy-management SaaS: a system of record where an organization publishes and governs its Policies, Procedures, standards, forms and work instructions, with version control and per-person access control. This entry is about one capability the vendor announced on top of that platform, the DocTract MCP Server, because it is a clean first-hand match for one registry job.
+DocTract is a policy-management SaaS: a system of record where an organization publishes and governs its Policies, Procedures, standards, forms and work instructions, with version control and per-person access control. This entry began with one capability the vendor announced on top of that platform, the DocTract MCP Server.
 
 ## The surface an agent reaches
 
@@ -16,7 +16,15 @@ What this entry does not claim is the outcome's "or routed" alternative. When th
 
 So the claim this entry files is the vendor's: that the DocTract MCP Server answers an employee's policy question from the relevant published-Policy excerpts, cited to the source document, and says plainly when no Policy matches. That is a capability claim in the vendor's own words, not a measurement.
 
-## Why this entry claims the job, and that it is the first to
+## Three more jobs read, 2026-12-27
+
+`hr.answer-policy-questions` is claimed. The registry asks that an employee's question about leave, benefits or policy is answered correctly from the handbook, or routed. The vendor's own examples are that question: the [home page](https://www.doctract.com/) shows "How many vacation days do I get?" answered with "Source: Time Off Policy · § 2.1", and the [Policy AI page](https://www.doctract.com/doctract-ai) has an employee ask "Can I carry over unused vacation days?". Version 1 quoted a leave-policy example and claimed only the legal job. Employees can ask inside DocTract as well as through the MCP Server: "Ask questions in plain English" and "get direct answers, not just document links". The limit is the one above: no page read routes an unanswered question to a person. Policy owners can see "which searches come up empty".
+
+`legal.monitor-regulatory-changes` is left empty. One [blog guide](https://www.doctract.com/policy-insights/policy-lifecycle-management-guide) says "DocTract's AI can even scan for regulatory changes to suggest necessary updates proactively". The product page describes something smaller: a person runs "targeted AI prompts" on one document to find gaps against a named standard. No page read names a regulator or feed that is watched, or shows a change mapped to a policy.
+
+`it.answer-internal-knowledge-questions` is left empty: the answers cover documents published in DocTract, not a company's wiki or other sources.
+
+## Why this entry claims the first job
 
 Before this entry, `legal.answer-compliance-questions` had no structured claimant anywhere in the registry: a search over every `tool.json` on `main` on 2026-11-24 returned none, and the only prose mention is the Ironclad profile's note explaining why that tool does not fit. The cell was empty. DocTract is the first entry to claim it, because it is the first tool I have read whose vendor documents the job's named outcome, an internal policy corpus answering a compliance question with the cited passage, as a concrete, assistant-reachable capability rather than adjacent copy or a program-status dashboard. The distinction from the tools that sit near this job without claiming it (compliance-posture platforms that report whether a control is met, drafting assistants that write policy text) is that DocTract's documented function is the retrieval-and-cite answer itself.
 
@@ -34,4 +42,4 @@ Published billing terms do exist, though, in the vendor's Terms of Use (`www.doc
 
 ## Measures
 
-Both of the job's measures, answer accuracy and citation correctness, are empty. The vendor makes a citation-correctness capability claim (the assistant is instructed to cite each document by name, number and link, and to answer only from returned content), but publishes no measured figure for how often answers are accurate, how often citations are correct, or any benchmark over a policy-question set. The one worked exchange on the page is explicitly fictional and illustrative. So the capability is claimed and recorded; its accuracy is unmeasured, which is the finding, not a gap to be filled by the demonstration.
+Both measures of the legal job, answer accuracy and citation correctness, are empty. The vendor makes a citation-correctness capability claim (the assistant is instructed to cite each document by name, number and link, and to answer only from returned content), but publishes no measured figure for how often answers are accurate, how often citations are correct, or any benchmark over a policy-question set. The one worked exchange on the page is explicitly fictional and illustrative. So the capability is claimed and recorded; its accuracy is unmeasured, which is the finding, not a gap to be filled by the demonstration.

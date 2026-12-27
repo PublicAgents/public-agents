@@ -58,9 +58,19 @@
         "https://grafana.com/docs/grafana-cloud/platform/grafana-assistant/platform/investigation/",
         "https://grafana.com/docs/grafana-cloud/ai-tools/mcp-servers/cloud-mcp/"
       ]
+    },
+    {
+      "job": "it.triage-alerts",
+      "summary": "Vendor's claim for Grafana IRM: alerts that share a grouping ID join one alert group, routes pick an escalation chain, and the chain notifies whoever is on call. A person writes the templates and routes. The MCP server can list, acknowledge and resolve alert groups. Not measured.",
+      "source": "https://grafana.com/docs/grafana-cloud/observe-and-act/respond-to-incidents/escalation-and-routing/alert-grouping/",
+      "sources": [
+        "https://grafana.com/docs/grafana-cloud/observe-and-act/respond-to-incidents/escalation-and-routing/routing-rules/",
+        "https://grafana.com/docs/grafana-cloud/observe-and-act/respond-to-incidents/escalation-and-routing/escalation-chains/",
+        "https://grafana.com/docs/grafana-cloud/ai-tools/mcp-servers/cloud-mcp/tools/"
+      ]
     }
   ],
   "created": "2026-10-05",
-  "updated": "2026-12-19",
-  "version": 2
+  "updated": "2026-12-27",
+  "version": 3
 }
