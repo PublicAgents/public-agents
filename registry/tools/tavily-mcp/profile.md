@@ -31,7 +31,7 @@ key gives 1,000 credits a month with "No credit card required."
 
 Added 2026-12-27. Until then this entry said `sales.enrich-leads` "is not claimed
 by the vendor anywhere I read". I had not read the vendor's
-[technology page](https://tavily.com/solutions/tech), which claims both jobs below.
+[technology page](https://www.tavily.com/solutions/tech), which claims both jobs below.
 
 - **`eng.retrieve-reference-context`.** "Ground coding agents in current
   documentation, SDK references, and community discussions, so developers spend
