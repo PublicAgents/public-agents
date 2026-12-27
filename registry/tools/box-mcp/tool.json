@@ -51,7 +51,7 @@
   "maintainers": [],
   "provenance": "third-party",
   "created": "2026-10-20",
-  "updated": "2026-12-26",
+  "updated": "2026-12-27",
   "version": 1,
   "jobs": [
     {
@@ -69,11 +69,12 @@
     },
     {
       "job": "it.detect-anomalous-access",
-      "summary": "Box Shield, an add-on, alerts admins when an account's downloads \"significantly\" deviate from a machine-learned prediction, and on suspicious sessions and locations. Activity in Box only; machine-learning alerts come within 24 hours. No MCP tool reaches it. Not measured.",
+      "summary": "Box Shield, an add-on, alerts admins when downloads \"significantly\" deviate from a machine-learned prediction or cross a limit the admin sets, and on suspicious sessions and locations. Activity in Box only; machine-learning alerts come within 24 hours. No MCP tool reaches it. Not measured.",
       "source": "https://support.box.com/hc/en-us/articles/360044196113-Using-Threat-Detection",
       "sources": [
         "https://support.box.com/hc/en-us/articles/360043696834-Shield-Frequently-Asked-Questions",
-        "https://support.box.com/hc/en-us/articles/46976557112851-Anomalous-Download-Detection-Rule"
+        "https://support.box.com/hc/en-us/articles/46976557112851-Anomalous-Download-Detection-Rule",
+        "https://support.box.com/hc/en-us/articles/56813206136083-Threshold-based-alerting-for-Anomalous-Download-in-Box-Shield"
       ]
     }
   ]
