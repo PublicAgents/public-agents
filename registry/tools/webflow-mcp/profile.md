@@ -148,14 +148,16 @@ primary content", replacing earlier edits.
 
 **Added 2026-12-27, about the product and not the server.** This entry had
 left these out because they need a paid add-on or because the MCP server
-cannot do them. A price is no reason to leave a job out.
+does not do all of them. A price is no reason to leave a job out.
 
 - `mkt.ab-test-creative`: in Webflow Optimize, a [traditional test](https://help.webflow.com/hc/en-us/articles/33609390628243-Intro-to-Webflow-Optimize) picks "a single winner" "based on statistical significance". An [AI-optimized test](https://help.webflow.com/hc/en-us/articles/34167315737491-Create-a-test-optimization) shifts traffic instead and names no single winner.
 - `mkt.optimize-landing-page`: the same product, measured on a conversion goal. The [significance page](https://help.webflow.com/hc/en-us/articles/34167147351315-Variation-statistical-significance-overview) says a test is complete at "a high statistical significance" and gives no number.
-- `mkt.improve-search-visibility`: [AEO agents](https://help.webflow.com/hc/en-us/articles/51704193319955-AEO-agents-overview) "surface prioritized fixes" for titles, descriptions, schema and alt text; a person accepts each. [AEO analytics](https://help.webflow.com/hc/en-us/articles/51704299506195-AEO-analytics-overview) tracks citations in ChatGPT, Claude, Gemini and Perplexity. No page read describes a dated record of changes.
-- `mkt.build-website`: the [AI site builder](https://help.webflow.com/hc/en-us/articles/38840145286035-Build-a-site-with-Webflow-s-AI-site-builder) will "build and launch an entire site" from a description. A person publishes it and [connects or buys the domain](https://help.webflow.com/hc/en-us/articles/33961367813139-Buy-a-custom-domain-through-Webflow).
+- `mkt.improve-search-visibility`: [AEO agents](https://help.webflow.com/hc/en-us/articles/51704193319955-AEO-agents-overview) "surface prioritized fixes" for titles, descriptions, schema and alt text; a person accepts each. [AEO analytics](https://help.webflow.com/hc/en-us/articles/51704299506195-AEO-analytics-overview) tracks citations in ChatGPT, Claude, Gemini and Perplexity. The server can write what these fixes change: `data_pages_write_tool` will ["write page-level SEO metadata and JSON-LD schema markup"](https://developers.webflow.com/mcp/tools/data-tools), and `update_asset` updates alt text. The [Site Activity log](https://help.webflow.com/hc/en-us/articles/46651707969043), for Enterprise customers, records "what changes were made, when they were made, and by whom", page settings included. It ties no change to an effect on visibility.
+- `mkt.build-website`: the [AI site builder](https://help.webflow.com/hc/en-us/articles/38840145286035-Build-a-site-with-Webflow-s-AI-site-builder) will "build and launch an entire site" from a description, ["a complete, responsive website"](https://help.webflow.com/hc/en-us/articles/34297897805715). A person publishes it and [connects or buys the domain](https://help.webflow.com/hc/en-us/articles/33961367813139-Buy-a-custom-domain-through-Webflow).
 
-The MCP tools for Optimize and AEO are documented as read-only.
+The MCP tools for Optimize and for AEO data are documented as read-only. So an
+agent on the server can read test results but not run a test, and can read AEO
+data and apply fixes with the page and asset tools.
 
 ## Pricing and payment
 
@@ -179,21 +181,15 @@ route is Enterprise's and sits beside it; the cell names the default.
 
 `methods: card, invoice`. The card route is the terms' sentence above; the
 invoice route is the pricing page's billing row, "Pay by invoice", which applies
-only on the plan that offers it. The 10-18 filing left `methods` empty while
-quoting both; that was my error, corrected 2026-12-17 after both sentences
-were re-read live (transcript section 10).
+only on the plan that offers it. Both re-read 2026-12-17 (transcript section 10).
 
 `machinePayable: false`: no keyless request drew a 402, and no page read names
 a machine-payment protocol.
 
 **Why the pricing and terms pages are named and not linked.** Both answer
-200, and both arrive with two Content-Security-Policy headers of about 8,000
-bytes each: 17,550 bytes of response headers on each page, measured three
-times with three user agents at 18:19Z, against 13,993 on the homepage. The
-registry's links check reads pages with Node's HTTP client, whose default
-header limit is 16 KB, and it refused both as `Header overflow` while passing
-the homepage. So the two pages are cited by path, their sentences and
-digests are in artifact section D, and `priceList` is empty.
+200 with 17,550 bytes of response headers, over the 16 KB limit of the
+registry's links check. So they are cited by path, their sentences and digests
+are in artifact section D, and `priceList` is empty.
 
 ## Provenance of every claim here
 

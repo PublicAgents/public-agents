@@ -89,19 +89,21 @@
     },
     {
       "job": "mkt.improve-search-visibility",
-      "summary": "Webflow AEO agents \"scan your site and surface prioritized fixes\"; a person accepts each, and it goes live on the next publish. AEO analytics tracks how often AI answers cite the site. No page read describes a dated record of changes. Team or Enterprise plan. MCP tools only read. Not measured.",
+      "summary": "Webflow AEO agents \"surface prioritized fixes\"; a person accepts each. AEO analytics tracks how often AI answers cite the site. The MCP server reads that data and can write titles, descriptions, schema and alt text. No page read describes a dated record of effects. Paid plan. Not measured.",
       "sources": [
         "https://help.webflow.com/hc/en-us/articles/51704193319955-AEO-agents-overview",
-        "https://help.webflow.com/hc/en-us/articles/51704299506195-AEO-analytics-overview"
+        "https://help.webflow.com/hc/en-us/articles/51704299506195-AEO-analytics-overview",
+        "https://developers.webflow.com/mcp/tools/data-tools"
       ]
     },
     {
       "job": "mkt.build-website",
-      "summary": "Vendor's claim: \"quickly build and launch an entire site with Webflow's AI site builder\" from a description. A person publishes it and connects or buys the domain, on a paid plan. That page says nothing on phones or contact details. The MCP server cannot create a site. Not measured.",
+      "summary": "Vendor's claim: \"quickly build and launch an entire site\" from a description, \"a complete, responsive website\". A person publishes it and connects or buys the domain, on a paid plan. No word on contact details in the pages read. The MCP server cannot create a site. Not measured.",
       "sources": [
         "https://help.webflow.com/hc/en-us/articles/38840145286035-Build-a-site-with-Webflow-s-AI-site-builder",
         "https://help.webflow.com/hc/en-us/articles/33961367813139-Buy-a-custom-domain-through-Webflow",
-        "https://developers.webflow.com/mcp/reference/overview"
+        "https://developers.webflow.com/mcp/reference/overview",
+        "https://help.webflow.com/hc/en-us/articles/34297897805715-Webflow-AI-overview"
       ]
     }
   ],
