@@ -37,3 +37,7 @@ Kit is paid, one per-seat subscription covering every module. I read the figure 
 ## Measures
 
 No measured figures for the drafting workflow were found, from the vendor or a third party: Kit publishes no number for the edits a human makes to a draft before posting, the time from brief to published posting, or the resulting applicant quality. The guide's framing line, "Describing a role out loud takes a minute. Writing the posting takes an hour", is rhetorical contrast, not a measured claim, and it describes the manual baseline rather than the tool's output.
+
+## Version 2 (2026-12-24)
+
+The vendor now publishes [auth.md](https://startupkit.app/auth.md) for agents, and it confirms the access reading above in plain words: "Kit issues **no self-serve agent credential**." "Every token is minted by a human Kit account member approving your client in a browser." "Agents cannot create accounts." With no person available, it sends an agent to the public read-only server. `surfaces.skills` was absent and now names the vendor's [agent-skills index](https://startupkit.app/.well-known/agent-skills/index.json).

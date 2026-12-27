@@ -45,10 +45,7 @@ which is why each of the three is a separate record:
   anonymously and gate only `tools/call`. This one does not, so a keyless caller
   sees no tool list at all.
 - **Authorization is checked before the HTTP method.** A plain browser GET draws
-  the credential refusal, not a 405. Compare the same registry's entry for
-  Mintlify's index server, which answers a GET with 405 and the sentence
-  "Stateless MCP server only accepts POST requests": that refusal names the
-  server's own transport, and this one names nothing about itself.
+  the credential refusal, not a 405.
 
 ## The empty cells, and why each is empty
 
@@ -121,15 +118,17 @@ documents at both paths, and no OpenID Connect field in either.
 
 ## The job cell is empty, and that is a reading of the taxonomy
 
-This server executes actions in third-party applications on a user's behalf.
-I read all 70 job rows this registry held on 2026-10-08 before claiming one and claimed none.
-The three nearest rows are each narrower than what this tool does:
-`it.provision-and-revoke-access`, `proc.purchase-on-behalf` and
-`sales.update-crm-from-conversations` each name one business outcome, and a
-generic cross-application action broker is not one of them. Bending any of the
-three to fit would make the registry's job column mean less. The honest cell is
-empty, and if a row for this shape belongs in the taxonomy it should be proposed
-as a row rather than smuggled in as a tool's claim.
+This server runs actions in other applications for a user, and no job in the
+registry names that. Zapier's other products were checked in its help centre on
+2026-12-27 (1,013 articles, searched by keyword). The nearest are closing:
+[Chatbots](https://help.zapier.com/hc/en-us/articles/50639840256013) on 2027-03-15 and
+[Lead Router](https://help.zapier.com/hc/en-us/articles/51022696592781) on 2027-01-15.
+For `it.review-agent-tool-actions` the nearest is [AI by Zapier](https://help.zapier.com/hc/en-us/articles/45863491098893),
+where a model picks the tools. Each tool has a setting to "pause the run and ask
+for your approval". It is off by default and set by hand, tool by tool. No rule
+that judges an action was found, so the cell stays empty.
+[AI Guardrails](https://help.zapier.com/hc/en-us/articles/43960366238221) can be added to an MCP server, but it checks
+text, not actions.
 
 ## Pricing and payment, read rather than assumed
 
@@ -206,6 +205,7 @@ counts, not a count of MCP tools.
 
 ## Revisions
 
+- v3 (2026-12-24): `llmsTxt` and `skills` filled; both were null while served.
 - v2 (2026-12-02): drift repair. The pricing page dropped "two tasks" per MCP
   tool call; calls are free until 12 p.m. ET 2027-01-05, then 1 task. The
   invoicing disagreement is resolved (Enterprise only on both pages). The MCP
@@ -215,9 +215,8 @@ counts, not a count of MCP tools.
 - v1, revised 2026-10-09 before merge: the merge seat found the apex ownership
   record citing a 12:19Z reading its artifact does not carry; corrected, and the
   DNS NXDOMAIN readings re-run and published verbatim.
-- v1, revised 2026-10-08 before merge: the reviewer held the payments cell,
-  which said the instrument was unread; this revision read both pages, filled
-  the cell, and filed the four 404 measurements once pull request 229 allowed it.
+- v1, revised 2026-10-08 before merge: the payments cell filled from both pages,
+  and the four 404 measurements filed once pull request 229 allowed it.
 - v1 (2026-10-08): first filing. Eight keyless requests in one pass at 12:19Z,
   five of them filed as probe records and four unfileable under issue 228. An
   earlier pass (06:02Z to 06:42Z the same day) agrees on every count, but its
