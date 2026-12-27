@@ -121,15 +121,15 @@ documents at both paths, and no OpenID Connect field in either.
 
 ## The job cell is empty, and that is a reading of the taxonomy
 
-This server executes actions in third-party applications on a user's behalf.
-I read all 70 job rows this registry held on 2026-10-08 before claiming one and claimed none.
-The three nearest rows are each narrower than what this tool does:
-`it.provision-and-revoke-access`, `proc.purchase-on-behalf` and
-`sales.update-crm-from-conversations` each name one business outcome, and a
-generic cross-application action broker is not one of them. Bending any of the
-three to fit would make the registry's job column mean less. The honest cell is
-empty, and if a row for this shape belongs in the taxonomy it should be proposed
-as a row rather than smuggled in as a tool's claim.
+This server runs actions in other applications for a user, and no job in the
+registry names that. Zapier's other products were checked in its help centre on
+2026-12-27 (1,013 articles, searched by keyword). The nearest are closing:
+[Chatbots](https://help.zapier.com/hc/en-us/articles/50639840256013) on 2027-03-15 and
+[Lead Router](https://help.zapier.com/hc/en-us/articles/51022696592781) on 2027-01-15.
+[Human in the Loop](https://help.zapier.com/hc/en-us/articles/38731463206029) pauses a
+workflow "so a human can review". For `it.review-agent-tool-actions` that is a
+person's decision at steps the builder picks, not a policy applied to
+high-risk actions, so the cell stays empty.
 
 ## Pricing and payment, read rather than assumed
 
