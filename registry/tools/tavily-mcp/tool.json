@@ -53,8 +53,22 @@
   ],
   "maintainers": [],
   "provenance": "third-party",
-  "jobs": [],
+  "jobs": [
+    {
+      "job": "eng.retrieve-reference-context",
+      "summary": "Vendor's words: 'Ground coding agents in current documentation, SDK references, and community discussions'. It says 'latest', not the version a project uses. Search is among the keyless tools. Not measured.",
+      "source": "https://tavily.com/solutions/tech"
+    },
+    {
+      "job": "sales.enrich-leads",
+      "summary": "Vendor's words: 'Retrieve current firmographics, ownership details, and public company information to fill CRM gaps'. No page read names a contact's role or details. Not measured.",
+      "source": "https://tavily.com/solutions/tech",
+      "sources": [
+        "https://docs.tavily.com/examples/use-cases/data-enrichment"
+      ]
+    }
+  ],
   "created": "2026-10-19",
-  "updated": "2026-12-18",
+  "updated": "2026-12-27",
   "version": 1
 }

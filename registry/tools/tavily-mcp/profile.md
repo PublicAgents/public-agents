@@ -27,13 +27,25 @@ in." The page's own bounds: "Keyless access is free and rate-limited", no
 numbers given; `/crawl`, `/map` and `/research` "require an API key"; a free
 key gives 1,000 credits a month with "No credit card required."
 
-## No job claimed
+## Jobs claimed (the vendor's words; not measured)
 
-The taxonomy has no row for web search on an agent's behalf. The nearest,
-`eng.retrieve-reference-context`, is retrieval of documentation and source
-pinned to a version, which is not what this server does; `sales.enrich-leads`
-is not claimed by the vendor anywhere I read. The entry lists the tools and
-claims nothing.
+Added 2026-12-27. Until then this entry said `sales.enrich-leads` "is not claimed
+by the vendor anywhere I read". I had not read the vendor's
+[technology page](https://tavily.com/solutions/tech), which claims both jobs below.
+
+- **`eng.retrieve-reference-context`.** "Ground coding agents in current
+  documentation, SDK references, and community discussions, so developers spend
+  less time correcting outdated suggestions." The page says "latest", not the
+  version a project uses. Search is among the keyless tools.
+- **`sales.enrich-leads`, in part.** "Retrieve current firmographics, ownership
+  details, and public company information to fill CRM gaps and support more
+  accurate account prioritization." No page read names a contact's role or
+  details, which the job also asks for. A [demo app](https://docs.tavily.com/examples/use-cases/data-enrichment) fills
+  "tables of up to 20 rows and 20 columns" with source links.
+
+**Read and left empty:** `proc.monitor-supplier-risk`. A
+[demo app](https://docs.tavily.com/examples/use-cases/supply-chain-risk)
+researches one supplier when asked; nothing read says it keeps watching.
 
 ## What a keyless caller can measure, 2026-10-19 06:29Z
 
