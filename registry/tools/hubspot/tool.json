@@ -126,7 +126,7 @@
     },
     {
       "job": "fin.issue-invoices",
-      "summary": "Vendor's claim: subscriptions \"send invoices to customers on their subscription billing date\", and paid quotes and payment links can create one too. A one-off invoice is made by a person, and no page read covers billing by usage. The MCP server's access to invoices is read-only. Not measured.",
+      "summary": "Vendor's claim: subscriptions \"send invoices to customers on their subscription billing date\". Payments also create invoices, not sent automatically, and a workflow can draft one from a deal or quote. No page read covers billing by usage. MCP access to invoices is read-only. Not measured.",
       "source": "https://knowledge.hubspot.com/invoices/create-invoices",
       "sources": [
         "https://knowledge.hubspot.com/payments/collect-payments"
@@ -143,7 +143,7 @@
     },
     {
       "job": "fin.determine-transaction-tax",
-      "summary": "Vendor's claim: automated sales tax will \"calculate and collect the correct tax based on your buyer's location\", by address and product category. It runs on Stripe Tax, needs Revenue Hub Professional, and covers only places where the business has recorded a registration. Not measured.",
+      "summary": "Vendor's claim: sales tax, by Stripe Tax: will \"calculate and collect the correct tax based on your buyer's location\". \"Available for businesses based in the U.S. and Canada\", though it also gives others a Stripe route. Needs Revenue Hub Professional and recorded registrations. Not measured.",
       "source": "https://knowledge.hubspot.com/payments/set-up-automated-tax-and-tax-rates"
     }
   ],
