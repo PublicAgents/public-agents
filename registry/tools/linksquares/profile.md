@@ -52,7 +52,7 @@ The redlining page credits one unnamed customer with "a fully redlined contract 
 
 **Left empty:**
 
-- `legal.route-agreements-for-signature`: signing order and status are covered. A sender can "determine the specific signing order" ([LinkSquares Sign article](https://linksquares.com/inhouse-insights/accelerate-contract-execution-with-linksquares-sign/)) and "Track agreement progress in real time" ([e-signature page](https://linksquares.com/e-signature-software/)). The missing part is chasing without a person. The nearest words are "Nudge signatories to keep agreements moving", which reads as something the sender does.
+- `legal.route-agreements-for-signature`: signing order and status are covered. A sender can "determine the specific signing order" ([LinkSquares Sign article](https://linksquares.com/inhouse-insights/accelerate-contract-execution-with-linksquares-sign/)) and "Track agreement progress in real time" ([e-signature page](https://linksquares.com/e-signature-software/)). The missing part is chasing without a person. The nearest words are "Nudge signatories to keep agreements moving", and the [help article](https://help.linksquares.com/hc/en-us/articles/17973116746135-LinkSquares-Sign-Pending-Signature-Requests) (read 2026-12-27) shows the sender doing it: reminders go out when a user clicks "Send again", and a request expires after 30 days. No article found describes an automatic reminder.
 - `legal.answer-compliance-questions`: the assistant gives "citation-backed answers from trusted public sources", meaning laws and case law. The job asks for the passage in the company's own policy, or a hand-off. Neither is mentioned.
 
 ## Price
