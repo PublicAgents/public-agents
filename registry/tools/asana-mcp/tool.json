@@ -11,7 +11,7 @@
     "url": "https://asana.com/",
     "kind": "organization"
   },
-  "pricing": "freemium",
+  "pricing": "paid",
   "payments": {
     "machinePayable": false,
     "protocols": [],
@@ -43,8 +43,25 @@
   ],
   "maintainers": [],
   "provenance": "third-party",
-  "jobs": [],
+  "jobs": [
+    {
+      "job": "it.resolve-tier1-it-requests",
+      "summary": "Vendor's words, for Asana Service Management (Enterprise plans): 'A 24/7 AI agent resolves a majority of routine requests before they ever reach a person', password resets and access included. No MCP tool for it is documented. Not measured.",
+      "source": "https://asana.com/product/service-management",
+      "sources": [
+        "https://asana.com/inside-asana/itsm-rfp-10-questions-ask-every-ai-service-desk-vendor"
+      ]
+    },
+    {
+      "job": "hr.answer-policy-questions",
+      "summary": "Vendor's words, for Asana Service Management (Enterprise plans): 'benefits questions get answered, all without HR touching a ticket'; the agent can escalate to a person. No MCP tool for it is documented. Not measured.",
+      "source": "https://asana.com/product/service-management",
+      "sources": [
+        "https://asana.com/inside-asana/itsm-rfp-10-questions-ask-every-ai-service-desk-vendor"
+      ]
+    }
+  ],
   "created": "2026-10-21",
-  "updated": "2026-12-18",
+  "updated": "2026-12-27",
   "version": 1
 }

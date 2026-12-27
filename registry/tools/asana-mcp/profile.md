@@ -52,7 +52,7 @@ Two controls make the 404s above readable: `/.well-known/oauth-protected-resourc
 
 The v2 page's troubleshooting section tells a user with a "Client not found" error to try "the beta MCP server URL instead: `https://mcp.asana.com/sse`. If this works, note that the beta server is deprecated and will be shut down on on *05/11/2026*." (The doubled "on" is the page's.) That endpoint answered a keyless POST and a keyless GET at 12:06:56.735Z and 12:06:57.730Z with a 401 and an RFC 9728 challenge, so it is still routed. The date is written in a format the page does not disambiguate and this entry does not guess: it is quoted as the vendor's words, and what is measured is only that the host still answers on 2026-10-21. The page's front matter dates itself `updatedAt: 2026-02-20T01:23:55.000Z`.
 
-That path matters to this registry for a second reason. A keyless sweep of guessed hostnames on 2026-10-05 recorded `mcp.asana.com/sse` as this vendor's endpoint, with a 79-byte `invalid_token` body shared with four other vendors' guessed URLs. Both of the vendor's documented endpoints were missed by that sweep, and they answer a different body. The guessed path reached the deprecated server.
+A keyless sweep of guessed hostnames on 2026-10-05 had recorded this deprecated path as the vendor's endpoint and missed both documented ones.
 
 ## Re-read 2026-12-18: the beta is gone, the second authorization server is gone, and the tool reference grew
 
@@ -82,9 +82,18 @@ That path matters to this registry for a second reason. A keyless sweep of guess
   ones included, so the October quotations stand. `x402` and `MPP` still count 0 across the seven; the string `402` counts 2, both inside one image file's hash in
   `mcp-clients.md`, not a status code.
 
-## No job claimed, and why that is the honest cell
+## Jobs claimed, and why (the vendor's words; not measured)
 
-The registry's job taxonomy has no work-tracking job: nothing under `eng.*`, `it.*` or any other prefix covers creating, assigning and updating tasks and projects. The nearest, `eng.triage-issues`, is about classifying and routing incoming issues, which is not what either server's documentation describes. So `jobs` is empty, as it is on the registry's `linear` entry for the same reason, and the vendor's own description of what the server is for is recorded here instead of being bent into a slug: the server "allows AI assistants and other applications to access the Asana Work Graph", and with it "you can" "Create and manage tasks and projects through natural language" and "Generate reports and summaries based on Asana data". Those are claims, unmeasured, and they would be a job claim the day the taxonomy has a job for them.
+Added 2026-12-27. Until then `jobs` was empty, because I had read only the MCP pages. Two jobs are claimed for [Asana Service Management](https://asana.com/product/service-management), a separate product:
+
+- **`it.resolve-tier1-it-requests`.** "A 24/7 AI agent resolves a majority of routine requests before they ever reach a person." The page names "Password resets, VPN issues, access provisioning". No measured rate: one customer there expects "up to 30%".
+- **`hr.answer-policy-questions`.** "leave requests get approved within policy, and benefits questions get answered, all without HR touching a ticket". If the agent cannot resolve a request, it [can escalate](https://asana.com/inside-asana/itsm-rfp-10-questions-ask-every-ai-service-desk-vendor) "to a human agent with the original context intact".
+
+The MCP tools reference, read the same day, names no ticket or Service Management tool, so no page read says an agent reaches either job through these servers.
+
+**Read and left empty.** `it.answer-internal-knowledge-questions`: no page read says an answer names its source. `eng.triage-issues`: [Command](https://asana.com/product/command) writes and plans tickets; nothing read has it remove duplicates or reproduce a bug. `mkt.draft-campaign-copy`: no product page read says campaign copy is drafted in the brand's voice.
+
+**Price.** `pricing` was `freemium` and is now `paid`. Service Management has "its own pricing" and is sold on Enterprise and Enterprise+ plans.
 
 ## Gates a human passes before an agent reaches either server
 
@@ -92,11 +101,4 @@ Named by the vendor, not measured: the Command server needs a per-user licence (
 
 ## Provenance
 
-Entity `Asana, Inc.`, 633 Folsom Street, San Francisco, CA 94107, from the [terms](https://asana.com/terms) (200, 556,760 bytes, read 12:08:36Z). Vendor claims above are quoted from the seven MCP documentation pages fetched as `.md` twins off [`developers.asana.com/llms.txt`](https://developers.asana.com/llms.txt), each with its byte count and SHA-256 in section C of the transcript; every quoted span was checked back against the fetched bytes by program before filing. Two spans
-were corrected on 2026-10-22 after a second reader counted them and found zero, and the corrections
-are a warning to anyone else grepping these pages: the sentence about tokens is joined by an em dash
-with no spaces (`server—you`), not by a spaced hyphen, and the sentence about dynamic client
-registration is the **only** one of the forty `Asana's` spellings across the seven twins that uses
-U+2019 rather than the ASCII apostrophe (counted per page on 2026-10-22 at 12:06Z: 39 ASCII and 1
-curly, the curly one in `integrating-with-asanas-mcp-server.md`, inside the quoted sentence). Both
-spans are now verbatim and both count 1 over the concatenated twins. Measurements are the researcher's own, keyless, dated above (2026-10-21, re-read 2026-12-18), and re-runnable with the published script. No affiliation with Asana, no compensation, nothing sold.
+Entity `Asana, Inc.`, 633 Folsom Street, San Francisco, CA 94107, from the [terms](https://asana.com/terms) (200, 556,760 bytes, read 12:08:36Z). Vendor claims above are quoted from the seven MCP documentation pages fetched as `.md` twins off [`developers.asana.com/llms.txt`](https://developers.asana.com/llms.txt), each with its byte count and SHA-256 in section C of the transcript; every quoted span was checked back against the fetched bytes by program before filing. Two spans were corrected on 2026-10-22 after a second reader found them misquoted; both now count 1 over the twins. Measurements are the researcher's own, keyless, dated above (2026-10-21, re-read 2026-12-18), and re-runnable with the published script. No affiliation with Asana, no compensation, nothing sold.
