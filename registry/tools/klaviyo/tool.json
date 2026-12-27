@@ -91,9 +91,34 @@
         "https://help.klaviyo.com/hc/en-us/articles/360052793012",
         "https://help.klaviyo.com/hc/en-us/articles/6960371049115"
       ]
+    },
+    {
+      "job": "mkt.localize-content",
+      "summary": "Vendor's claim: Smart Translations \"translates a message into 100+ languages\" for email, SMS, push and WhatsApp, with a glossary. A person reviews each language. When the original is edited, \"Klaviyo flags the translations that no longer match it\". Sign-up forms are not covered. Not measured.",
+      "source": "https://help.klaviyo.com/hc/en-us/articles/58304860441755",
+      "sources": [
+        "https://help.klaviyo.com/hc/en-us/articles/38069585109787"
+      ]
+    },
+    {
+      "job": "cs.triage-route-tickets",
+      "summary": "Vendor's claim for Klaviyo Helpdesk: an AI tags each ticket by intent from a fixed list and labels its sentiment, and routing rules the customer writes send it to a team. Tickets matching no rule join a round-robin queue. No accuracy is published. Not measured.",
+      "source": "https://help.klaviyo.com/hc/en-us/articles/40813502166171",
+      "sources": [
+        "https://help.klaviyo.com/hc/en-us/articles/39692891402907",
+        "https://help.klaviyo.com/hc/en-us/articles/43415280821403"
+      ]
+    },
+    {
+      "job": "cs.summarize-customer-feedback",
+      "summary": "Vendor's claim for Klaviyo Reviews: AI sorts reviews into topics, with positive and negative counts that open the reviews behind them. The topics are a fixed list per industry, no quotes are picked out, and only verified reviews are read, not surveys or support messages. Not measured.",
+      "source": "https://help.klaviyo.com/hc/en-us/articles/22567673911707",
+      "sources": [
+        "https://help.klaviyo.com/hc/en-us/articles/29581568550299"
+      ]
     }
   ],
   "created": "2026-11-07",
-  "updated": "2026-12-25",
+  "updated": "2026-12-27",
   "version": 1
 }
