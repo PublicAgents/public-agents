@@ -45,10 +45,7 @@ which is why each of the three is a separate record:
   anonymously and gate only `tools/call`. This one does not, so a keyless caller
   sees no tool list at all.
 - **Authorization is checked before the HTTP method.** A plain browser GET draws
-  the credential refusal, not a 405. Compare the same registry's entry for
-  Mintlify's index server, which answers a GET with 405 and the sentence
-  "Stateless MCP server only accepts POST requests": that refusal names the
-  server's own transport, and this one names nothing about itself.
+  the credential refusal, not a 405.
 
 ## The empty cells, and why each is empty
 
@@ -126,10 +123,12 @@ registry names that. Zapier's other products were checked in its help centre on
 2026-12-27 (1,013 articles, searched by keyword). The nearest are closing:
 [Chatbots](https://help.zapier.com/hc/en-us/articles/50639840256013) on 2027-03-15 and
 [Lead Router](https://help.zapier.com/hc/en-us/articles/51022696592781) on 2027-01-15.
-[Human in the Loop](https://help.zapier.com/hc/en-us/articles/38731463206029) pauses a
-workflow "so a human can review". For `it.review-agent-tool-actions` that is a
-person's decision at steps the builder picks, not a policy applied to
-high-risk actions, so the cell stays empty.
+For `it.review-agent-tool-actions` the nearest is [AI by Zapier](https://help.zapier.com/hc/en-us/articles/45863491098893),
+where a model picks the tools. Each tool has a setting to "pause the run and ask
+for your approval". It is off by default and set by hand, tool by tool. No rule
+that judges an action was found, so the cell stays empty.
+[AI Guardrails](https://help.zapier.com/hc/en-us/articles/43960366238221) can be added to an MCP server, but it checks
+text, not actions.
 
 ## Pricing and payment, read rather than assumed
 
