@@ -35,10 +35,28 @@
   ],
   "maintainers": [],
   "provenance": "third-party",
-  "jobs": [],
+  "jobs": [
+    {
+      "job": "eng.retrieve-reference-context",
+      "summary": "Vendor's words: grounds coding agents 'in current docs and changelogs so generated code matches the library version you run'. The Developer Index covers issues, merged pull requests, READMEs and curated documentation. Not measured here.",
+      "source": "https://www.firecrawl.dev/use-cases/coding-agents",
+      "sources": [
+        "https://docs.firecrawl.dev/features/developer"
+      ]
+    },
+    {
+      "job": "sales.enrich-leads",
+      "summary": "Vendor's words: 'Fill missing titles, companies and contact fields in Salesforce and HubSpot'. People and emails come from other providers and need a key. Openbenchmarks scored its Agent API 95.9% on company fields only.",
+      "source": "https://www.firecrawl.dev/use-cases/lead-enrichment",
+      "sources": [
+        "https://docs.firecrawl.dev/use-cases/lead-enrichment",
+        "https://openbenchmarks.com/company-enrichment"
+      ]
+    }
+  ],
   "created": "2026-09-09",
-  "updated": "2026-12-01",
-  "version": 5,
+  "updated": "2026-12-27",
+  "version": 6,
   "payments": {
     "machinePayable": false,
     "protocols": [],
