@@ -11,7 +11,7 @@
     "url": "https://www.hubspot.com/",
     "kind": "organization"
   },
-  "pricing": "paid",
+  "pricing": "freemium",
   "agentAccess": {
     "noAccountNeeded": false,
     "auth": "oauth",
@@ -123,10 +123,32 @@
       "sources": [
         "https://knowledge.hubspot.com/seo/review-and-manage-aeo-recommendations"
       ]
+    },
+    {
+      "job": "fin.issue-invoices",
+      "summary": "Vendor's claim: subscriptions \"send invoices to customers on their subscription billing date\", and paid quotes and payment links can create one too. A one-off invoice is made by a person, and no page read covers billing by usage. The MCP server's access to invoices is read-only. Not measured.",
+      "source": "https://knowledge.hubspot.com/invoices/create-invoices",
+      "sources": [
+        "https://knowledge.hubspot.com/payments/collect-payments"
+      ]
+    },
+    {
+      "job": "fin.collect-customer-payment",
+      "summary": "Vendor's claim: HubSpot payments, or a connected Stripe account, takes one-time and recurring payments. Fees are deducted and shown per payment; refunds and disputes sit on the payment record. A person answers a dispute. The vendor's words; not measured.",
+      "source": "https://knowledge.hubspot.com/payments/collect-payments",
+      "sources": [
+        "https://knowledge.hubspot.com/payment-processing/payments-frequently-asked-questions",
+        "https://knowledge.hubspot.com/payments/manage-disputed-payments"
+      ]
+    },
+    {
+      "job": "fin.determine-transaction-tax",
+      "summary": "Vendor's claim: automated sales tax will \"calculate and collect the correct tax based on your buyer's location\", by address and product category. It runs on Stripe Tax, needs Revenue Hub Professional, and covers only places where the business has recorded a registration. Not measured.",
+      "source": "https://knowledge.hubspot.com/payments/set-up-automated-tax-and-tax-rates"
     }
   ],
   "created": "2026-09-11",
-  "updated": "2026-12-26",
+  "updated": "2026-12-27",
   "version": 6,
   "payments": {
     "machinePayable": false,
