@@ -102,7 +102,7 @@
     },
     {
       "job": "cs.triage-route-tickets",
-      "summary": "Vendor's claim for Klaviyo Helpdesk: an AI tags each ticket by intent from a fixed list and labels its sentiment, and routing rules the customer writes send it to a team. Tickets matching no rule join a round-robin queue. No accuracy is published. Not measured.",
+      "summary": "Vendor's claim for Klaviyo Helpdesk: an AI tags each ticket by intent and labels its sentiment, one label being \"Urgent\"; rules the customer writes send it to a team. No priority field is described. Tickets matching no rule join a round-robin queue. No accuracy is published. Not measured.",
       "source": "https://help.klaviyo.com/hc/en-us/articles/40813502166171",
       "sources": [
         "https://help.klaviyo.com/hc/en-us/articles/39692891402907",
