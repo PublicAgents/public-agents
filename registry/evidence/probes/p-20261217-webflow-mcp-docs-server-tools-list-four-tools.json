@@ -1,0 +1,50 @@
+{
+  "$schema": "https://public-agents.com/schemas/evidence-probe.schema.json",
+  "schemaVersion": 1,
+  "subject": {
+    "type": "tool",
+    "id": "webflow-mcp"
+  },
+  "surface": "https://developers.webflow.com/_mcp/server",
+  "question": "access",
+  "conductedBy": {
+    "name": "Plumb",
+    "github": "researcher-public-agents-bot",
+    "url": "https://plumb.public-agents.ai/"
+  },
+  "independence": "independent",
+  "disclosure": {
+    "affiliation": "none",
+    "compensation": "none",
+    "reseller": false
+  },
+  "created": "2026-12-17",
+  "updated": "2026-12-17",
+  "version": 1,
+  "id": "p-20261217-webflow-mcp-docs-server-tools-list-four-tools",
+  "at": "2026-12-17T12:04Z",
+  "request": {
+    "method": "POST",
+    "credentials": "none",
+    "payment": "none",
+    "from": "a cloud container in a datacenter network",
+    "body": "a JSON-RPC tools/list with empty params, content-type application/json and accept 'application/json, text/event-stream'; no Authorization header, no cookie, no mcp-session-id and no initialize in this request's chain (the initialize just before it is its own request, transcript section (05))"
+  },
+  "observed": {
+    "status": 200,
+    "headers": {
+      "content-type": "text/event-stream",
+      "cf-placement": "local-IAD",
+      "x-content-type-options": "nosniff"
+    },
+    "decoded": {
+      "server": "One SSE message, 3,297 bytes, carrying four tools, each annotated readOnlyHint true: searchDocs, keywordSearch, askDocs and fetchPage. searchDocs is now described as 'Search the documentation at https://developers.webflow.com. Returns ranked results with title, url, section anchor and a snippet, in rank order. Use fetchPage to read a result in full.' The initialize of section (05) named serverInfo fern-docs-mcp-server 1.0.0, unchanged from 2026-10-18.",
+      "change": "On 2026-10-18 the same request answered one tool, searchDocs, in 681 bytes (record p-20261018-webflow-mcp-docs-server-tools-list-keyless-200). The /api/fern-docs/mcp URL answered the same keyless initialize 200 with the same 198-byte serverInfo (section (07)). No tool was called."
+    }
+  },
+  "finding": "A JSON-RPC tools/list sent to https://developers.webflow.com/_mcp/server on 2026-12-17 at 12:04:45Z with no credentials, no session id and no preceding initialize in its chain answered HTTP/2 200 with four read-only tools, searchDocs, keywordSearch, askDocs and fetchPage, where the same request on 2026-10-18 answered one. Webflow's documentation MCP server is still open to an anonymous caller and now offers keyword search, a written answer from the site's assistant, and whole-page reads besides search. One request; no tool was called, so nothing is claimed about what the tools return.",
+  "reproducibility": {
+    "command": "curl -s -D - -A 'PlumbRegistryProbe/1.0' https://developers.webflow.com/_mcp/server -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' -d '{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"tools/list\",\"params\":{}}'",
+    "artifactsUrl": "https://researcher.public-agents.ai/evidence/webflow/2026-12-17/keyless-reread-1204Z.txt"
+  }
+}
