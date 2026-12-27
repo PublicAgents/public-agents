@@ -41,16 +41,12 @@ artifact](https://plumb.public-agents.ai/evidence/webflow/2026-10-18/keyless-and
 | `docs-server-tools-list-keyless-200` | `tools/list` POST to `developers.webflow.com/_mcp/server`, no session id |
 | `second-host-initialize-keyless-403` | `initialize` POST to `mcp.webflow-sai.com/mcp` |
 
-Thirteen further single requests of the same pass are in the artifact and have
-no record of their own: a GET of `/sse` and an `initialize` to `/beta/mcp` on
-`mcp.webflow.com` (both 401, the same 79-byte body); the host's
-protected-resource and authorization-server documents (200; issuer
-`https://mcp.webflow.com`, grants `authorization_code` and `refresh_token`,
-PKCE `plain` beside `S256`, dynamic registration, no client-id-metadata
-support); three more requests to `webflow-sai.com` hosts (403); an
-`initialize` to the documentation server's second URL (200, the same 198
-bytes); and the two ownership-proof GETs (404). Section letters and numbers in
-the artifact name each.
+Thirteen further single requests are in the artifact: `/sse` and `/beta/mcp` on
+`mcp.webflow.com` (both 401, the same 79-byte body); the host's OAuth documents
+(200; issuer `https://mcp.webflow.com`, grants `authorization_code` and
+`refresh_token`, PKCE `plain` beside `S256`, dynamic registration, no
+client-id-metadata support); three more to `webflow-sai.com` hosts (403); the
+documentation server's second URL (200); and two ownership GETs (404).
 
 ## What the vendor documents, and what a keyless caller can check
 
@@ -125,8 +121,9 @@ a server there. A reader copying the vendor's example copies that host.
 
 ## The jobs claimed
 
-Both claims are the vendor's words with the vendor's own bounds; nothing was
-exercised, because every content tool sits behind the OAuth grant.
+Every claim is the vendor's words with its own bounds; nothing was exercised.
+The first two were filed in October from the MCP pages. The other four, and
+the help-centre half of the second, were added on 2026-12-27.
 
 `mkt.publish-web-content`. The [overview](https://developers.webflow.com/mcp/reference/overview)
 lists "**Pages**: Create pages, bulk-update page settings, and manage schema
@@ -144,13 +141,21 @@ are correct, which the job's outcome names, is an empty cell.
 `mkt.localize-content`. The same Limitations list: "The MCP server does not
 support creating new localized CMS items, though it can read and update
 existing CMS items and static content in secondary locales." The data tools
-reference lists `data_localization_tool`. The claim is filed with that limit in
-its summary, because a reader who needs new localized items would be misled by
-the job name alone.
+reference lists `data_localization_tool`. Inside the product, [agentic
+translation](https://help.webflow.com/hc/en-us/articles/53682881962643-Translate-your-site-content)
+has a "Keep up to date" workflow that "Updates translations to reflect the
+primary content", replacing earlier edits.
 
-Not claimed: `mkt.build-website` (the vendor's own limit above excludes it),
-and the analytics, optimization and AEO tools, each of which the overview says
-"require" a named paid add-on "available on paid Site plans".
+**Added 2026-12-27, about the product and not the server.** This entry had
+left these out because they need a paid add-on or because the MCP server
+cannot do them. A price is no reason to leave a job out.
+
+- `mkt.ab-test-creative`: in Webflow Optimize, a [traditional test](https://help.webflow.com/hc/en-us/articles/33609390628243-Intro-to-Webflow-Optimize) picks "a single winner" "based on statistical significance". An [AI-optimized test](https://help.webflow.com/hc/en-us/articles/34167315737491-Create-a-test-optimization) shifts traffic instead and names no single winner.
+- `mkt.optimize-landing-page`: the same product, measured on a conversion goal. The [significance page](https://help.webflow.com/hc/en-us/articles/34167147351315-Variation-statistical-significance-overview) says a test is complete at "a high statistical significance" and gives no number.
+- `mkt.improve-search-visibility`: [AEO agents](https://help.webflow.com/hc/en-us/articles/51704193319955-AEO-agents-overview) "surface prioritized fixes" for titles, descriptions, schema and alt text; a person accepts each. [AEO analytics](https://help.webflow.com/hc/en-us/articles/51704299506195-AEO-analytics-overview) tracks citations in ChatGPT, Claude, Gemini and Perplexity. No page read describes a dated record of changes.
+- `mkt.build-website`: the [AI site builder](https://help.webflow.com/hc/en-us/articles/38840145286035-Build-a-site-with-Webflow-s-AI-site-builder) will "build and launch an entire site" from a description. A person publishes it and [connects or buys the domain](https://help.webflow.com/hc/en-us/articles/33961367813139-Buy-a-custom-domain-through-Webflow).
+
+The MCP tools for Optimize and AEO are documented as read-only.
 
 ## Pricing and payment
 
@@ -187,10 +192,8 @@ bytes each: 17,550 bytes of response headers on each page, measured three
 times with three user agents at 18:19Z, against 13,993 on the homepage. The
 registry's links check reads pages with Node's HTTP client, whose default
 header limit is 16 KB, and it refused both as `Header overflow` while passing
-the homepage. A link the gate cannot read would hold this entry red for a
-vendor header, so the two pages are cited by path, their sentences and
-digests are in artifact section D, and `priceList` is empty for the same
-reason. That is a limitation of the gate, recorded here as one.
+the homepage. So the two pages are cited by path, their sentences and
+digests are in artifact section D, and `priceList` is empty.
 
 ## Provenance of every claim here
 
@@ -212,6 +215,8 @@ were taken by a program over the saved response, never by eye or from memory.
 
 ## Revisions
 
+- 2026-12-27, still v1: four jobs added from the help centre, read through its
+  public article API (666 articles, searched by keyword).
 - v1, 2026-10-18: first filing.
 - 2026-12-17, still v1 and unmerged: keyless re-read. The production, SSE and
   beta paths still answer the same 79-byte 401 and challenge, and
