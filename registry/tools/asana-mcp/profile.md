@@ -78,20 +78,18 @@ A keyless sweep of guessed hostnames on 2026-10-05 had recorded this deprecated 
   "This list changes over time." (1; the sentence "The tool set may evolve over time" quoted above is on the integration guide, 1 there and
   0 here, re-counted 2026-12-19), and both pages direct clients to `tools/list`. Vendor words, as before; no tool was called.
 - **Documentation sizes.** Six of seven twins changed size; `connecting-mcp-clients-to-asanas-v2-server.md` is
-  byte-identical (18,577, the October digest). Every span this entry quotes still counts as it did on 2026-10-22, the U+2019 and em-dash
-  ones included, so the October quotations stand. `x402` and `MPP` still count 0 across the seven; the string `402` counts 2, both inside one image file's hash in
-  `mcp-clients.md`, not a status code.
+  byte-identical. The October quotations stand. `x402` and `MPP` still count 0 across the seven.
 
 ## Jobs claimed, and why (the vendor's words; not measured)
 
 Added 2026-12-27. Until then `jobs` was empty, because I had read only the MCP pages. Two jobs are claimed for [Asana Service Management](https://asana.com/product/service-management), a separate product:
 
-- **`it.resolve-tier1-it-requests`.** "A 24/7 AI agent resolves a majority of routine requests before they ever reach a person." The page names "Password resets, VPN issues, access provisioning". No measured rate: one customer there expects "up to 30%".
+- **`it.resolve-tier1-it-requests`.** "A 24/7 AI agent resolves a majority of routine requests before they ever reach a person." The page names "Password resets, VPN issues, access provisioning". No measured rate. Asana's [ticket page](https://asana.com/uses/ticket-management) says "Service AI resolves more than 50% of routine requests before a person gets involved", with no method; one customer expects "up to 30% of incoming tickets", another count.
 - **`hr.answer-policy-questions`.** "leave requests get approved within policy, and benefits questions get answered, all without HR touching a ticket". If the agent cannot resolve a request, it [can escalate](https://asana.com/inside-asana/itsm-rfp-10-questions-ask-every-ai-service-desk-vendor) "to a human agent with the original context intact".
 
 The MCP tools reference, read the same day, names no ticket or Service Management tool, so no page read says an agent reaches either job through these servers.
 
-**Read and left empty.** `it.answer-internal-knowledge-questions`: no page read says an answer names its source. `eng.triage-issues`: [Command](https://asana.com/product/command) writes and plans tickets; nothing read has it remove duplicates or reproduce a bug. `mkt.draft-campaign-copy`: no product page read says campaign copy is drafted in the brand's voice.
+**Read and left empty.** `it.answer-internal-knowledge-questions`: no page read says an answer names its source. `eng.triage-issues`: [Command](https://asana.com/product/command) writes and plans tickets; nothing read has it remove duplicates or reproduce a bug. `mkt.draft-campaign-copy`: close, not claimed. The [AI Teammates page](https://asana.com/product/ai/ai-teammates) offers "Rewrite this overview so it matches our brand voice" and "Write the email series for the new loyalty program launch" as separate tasks; the [retail page](https://asana.com/industry/retail) has product listings written "from product specs and brand voice".
 
 **Price.** `pricing` was `freemium` and is now `paid`. Service Management has "its own pricing" and is sold on Enterprise and Enterprise+ plans.
 
