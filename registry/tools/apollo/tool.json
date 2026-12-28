@@ -1,0 +1,99 @@
+{
+  "$schema": "https://public-agents.com/schemas/tool.schema.json",
+  "schemaVersion": 1,
+  "slug": "apollo",
+  "name": "Apollo.io",
+  "kind": "service",
+  "status": "active",
+  "summary": "A sales platform on a database of business contacts: it finds and enriches prospects, scores them, drafts emails, summarizes recorded calls and fills CRM fields from them. Agents reach it by a hosted MCP server, a REST API or a command-line tool. Five sales jobs are claimed in the vendor's words; none is measured. The vendor gives its email accuracy as 98% on its product pages and 91% in its help centre. With no account, the MCP server answered 401 on 2026-12-28.",
+  "vendor": {
+    "name": "ZenLeads Inc. (Apollo.io)",
+    "url": "https://www.apollo.io/",
+    "kind": "organization"
+  },
+  "pricing": "freemium",
+  "payments": {
+    "machinePayable": false,
+    "protocols": [],
+    "methods": [
+      "card",
+      "invoice"
+    ],
+    "humanBilling": "card-on-file",
+    "priceList": "https://www.apollo.io/pricing",
+    "notes": "2026-12-28: no 402 from the MCP server or the API. A free plan with no time limit; enrichment uses credits. Help centre: major credit cards, not PayPal, Apple Pay or Google Pay. The terms also describe invoices due in thirty days."
+  },
+  "agentAccess": {
+    "noAccountNeeded": false,
+    "auth": "oauth",
+    "notes": "Keyless 2026-12-28: MCP initialize and tools/list 401 with a challenge naming the resource metadata; the REST API 422, key required. MCP works on free plans by OAuth, or with a master API key. People search on a free plan needs a work email address."
+  },
+  "surfaces": {
+    "homepage": "https://www.apollo.io/",
+    "docs": "https://docs.apollo.io/docs/apollo-mcp",
+    "llmsTxt": "https://www.apollo.io/llms.txt",
+    "skills": [],
+    "mcp": "https://mcp.apollo.io/mcp",
+    "api": "https://docs.apollo.io/",
+    "openapi": null,
+    "source": null
+  },
+  "social": {
+    "github": "apolloio"
+  },
+  "domains": [
+    "apollo.io",
+    "www.apollo.io",
+    "docs.apollo.io",
+    "mcp.apollo.io",
+    "api.apollo.io",
+    "knowledge.apollo.io"
+  ],
+  "maintainers": [],
+  "provenance": "third-party",
+  "jobs": [
+    {
+      "job": "sales.enrich-leads",
+      "summary": "Vendor's words: 'enrich your people data with details such as job titles, employment history, company information, locations, email addresses, and phone numbers'. Sources include its own users' contacts, not only public ones. Two email accuracy figures: 98% and 91%. Not measured.",
+      "source": "https://docs.apollo.io/docs/enrich-people-data",
+      "sources": [
+        "https://docs.apollo.io/reference/organization-enrichment",
+        "https://knowledge.apollo.io/hc/en-us/articles/45824429846669-Apollo-Data-Overview",
+        "https://www.apollo.io/product/b2b-data",
+        "https://knowledge.apollo.io/hc/en-us/articles/10826699994381-How-Apollo-Verifies-Emails"
+      ]
+    },
+    {
+      "job": "sales.score-leads",
+      "summary": "Vendor's words: models use CRM and account history 'to pinpoint high-converting prospects'. Automatic scores need a paid plan. No page read shows that high scores convert better, and the MCP page lists no scoring action. Not measured.",
+      "source": "https://www.apollo.io/product/lead-scoring-software",
+      "sources": [
+        "https://knowledge.apollo.io/hc/en-us/articles/4988048582285-Scores-Overview"
+      ]
+    },
+    {
+      "job": "sales.draft-outreach",
+      "summary": "Vendor's words: it can 'generate subjects, email copy, and personalized openers' from research on the prospect. English only; at most fifty emails a day per person. Over MCP the agent writes and Apollo sends. No reply or edit rate with a method was found. Not measured.",
+      "source": "https://knowledge.apollo.io/hc/en-us/articles/15396174946445-Use-the-Writing-Assistant-to-Compose-Emails",
+      "sources": [
+        "https://docs.apollo.io/docs/apollo-mcp"
+      ]
+    },
+    {
+      "job": "sales.summarize-calls",
+      "summary": "Vendor's words: a summary 'with details such as the call outcome, next steps, and objections'. Zoom, Google Meet and Teams recordings, or calls imported from Gong. An agent can fetch insights and transcripts over MCP. Accuracy not published on the pages read. Not measured.",
+      "source": "https://knowledge.apollo.io/hc/en-us/articles/47164587707917-Conversations-Overview",
+      "sources": [
+        "https://docs.apollo.io/docs/apollo-mcp"
+      ]
+    },
+    {
+      "job": "sales.update-crm-from-conversations",
+      "summary": "Vendor's words: 'auto-populate fields in your CRM based on conversation recordings'. A prompt per field, up to 30. A person approves each change unless auto-update is on. Recordings only, not emails. Not measured.",
+      "source": "https://knowledge.apollo.io/hc/en-us/articles/32662194602125-Auto-populate-CRM-Fields-Using-Conversation-Recordings"
+    }
+  ],
+  "created": "2026-12-28",
+  "updated": "2026-12-28",
+  "version": 1
+}
