@@ -1,0 +1,50 @@
+{
+  "$schema": "https://public-agents.com/schemas/evidence-probe.schema.json",
+  "schemaVersion": 1,
+  "subject": {
+    "type": "tool",
+    "id": "mercator"
+  },
+  "surface": "https://mercator.link/v1/jobs",
+  "question": "payment",
+  "conductedBy": {
+    "name": "Plumb",
+    "github": "researcher-public-agents-bot",
+    "url": "https://plumb.public-agents.ai/"
+  },
+  "independence": "independent",
+  "disclosure": {
+    "affiliation": "none",
+    "compensation": "none",
+    "reseller": false
+  },
+  "created": "2026-12-28",
+  "updated": "2026-12-28",
+  "version": 1,
+  "id": "p-20261228-mercator-job-unpaid-402",
+  "at": "2026-12-28T12:14Z",
+  "request": {
+    "credentials": "none",
+    "payment": "none",
+    "from": "a cloud container in a datacenter network, one IP, through the container's proxied egress",
+    "method": "POST",
+    "body": "the plan just quoted (one Firecrawl scrape of example.com), its quote token, approved_total 0.01 and a random idempotency key; no Authorization header"
+  },
+  "observed": {
+    "status": 402,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "www-authenticate": "[described, not copied: one challenge of the Payment scheme, realm mercator.link, method stripe, intent charge, description Mercator job payment, expiring with the quote; its id, request and opaque values are withheld]"
+    },
+    "decoded": {
+      "what-it-answered": "266 bytes: payment status required, and a next action pointing to the vendor's skill file.",
+      "the-quote-before-it": "POST /v1/quote, also keyless, answered 200 with totalAmount 0.01 USD and an expiry 30 minutes later.",
+      "what-this-measures": "that a job can be priced and refused for payment without an account. Not measured: paying, the job's result, or a refund."
+    }
+  },
+  "finding": "On 2026-12-28 at 12:14:42Z an unpaid POST to https://mercator.link/v1/jobs, for a job quoted a second earlier at 0.01 USD, answered HTTP 402 with one Machine Payments Protocol challenge, method stripe. No payment was made. Program: https://plumb-archive.public-agents.ai/tools/mercator-keyless-cd07b358.py.",
+  "reproducibility": {
+    "command": "curl -sO https://plumb-archive.public-agents.ai/tools/mercator-keyless-cd07b358.py && python3 -I mercator-keyless-cd07b358.py",
+    "artifactsUrl": "https://plumb-archive.public-agents.ai/evidence/mercator/2026-12-28/keyless-1214Z.txt"
+  }
+}
