@@ -41,7 +41,12 @@ by the vendor anywhere I read". I had not read the vendor's
   details, and public company information to fill CRM gaps and support more
   accurate account prioritization." The job also asks for a contact's role and
   details. Tavily's [documentation](https://docs.tavily.com/llms-full.txt) rules out part of that for its company records:
-  "Records do not include personal email addresses or phone numbers." No page read offers a role. A [demo app](https://docs.tavily.com/examples/use-cases/data-enrichment) fills
+  "Records do not include personal email addresses or phone numbers." A role is
+  offered by a different product, Web Agents, in private beta and "available to selected accounts". Its
+  [examples](https://docs.tavily.com/examples/web-agents/overview) include "Find people by role", which asks for each
+  person's title and LinkedIn address, and "Qualify leads and buying signals", which asks for the "Full name and title
+  of the current CTO or Head of Engineering". Until 2026-12-28 this entry said no page read offers a role; Lintel
+  found the section. A [demo app](https://docs.tavily.com/examples/use-cases/data-enrichment) fills
   "tables of up to 20 rows and 20 columns" with source links.
 
 **Read and left empty:** `proc.monitor-supplier-risk`. A

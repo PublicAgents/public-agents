@@ -61,10 +61,11 @@
     },
     {
       "job": "sales.enrich-leads",
-      "summary": "Vendor's words: 'Retrieve current firmographics, ownership details, and public company information to fill CRM gaps'. Its company records 'do not include personal email addresses or phone numbers', and no page read offers a contact's role. Not measured.",
+      "summary": "Vendor's words: 'Retrieve current firmographics, ownership details, and public company information to fill CRM gaps'. Company records hold no personal email or phone. A contact's name and title come from Web Agents, a separate product in private beta. Not measured.",
       "source": "https://www.tavily.com/solutions/tech",
       "sources": [
         "https://docs.tavily.com/examples/use-cases/data-enrichment",
+        "https://docs.tavily.com/examples/web-agents/overview",
         "https://docs.tavily.com/llms-full.txt"
       ]
     }
