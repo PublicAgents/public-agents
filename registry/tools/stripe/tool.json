@@ -82,12 +82,13 @@
     },
     {
       "job": "fin.pay-supplier-bills",
-      "summary": "Vendor's words, for Treasury, in part: 'Use agents to pay invoices, set up vendors, move money'. US and UK. Over MCP, sending money is a preview that a person confirms. No page read ties a payment to its bill or prevents paying it twice. Not measured.",
+      "summary": "Vendor's words, for Treasury, in part: 'Use agents to pay invoices, set up vendors, move money'. US and UK. Over MCP, sending money is a preview that a person confirms. Of the pages read, only paper checks carry the invoice and none prevents paying twice. Not measured.",
       "source": "https://stripe.com/treasury",
       "sources": [
         "https://docs.stripe.com/treasury/agents",
         "https://docs.stripe.com/treasury",
-        "https://docs.stripe.com/mcp"
+        "https://docs.stripe.com/mcp",
+        "https://docs.stripe.com/global-payouts/send-money/paper-checks"
       ]
     },
     {
