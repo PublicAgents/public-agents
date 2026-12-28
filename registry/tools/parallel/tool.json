@@ -1,0 +1,94 @@
+{
+  "$schema": "https://public-agents.com/schemas/tool.schema.json",
+  "schemaVersion": 1,
+  "slug": "parallel",
+  "name": "Parallel",
+  "kind": "service",
+  "status": "active",
+  "summary": "Web search, page reading, research and monitoring sold to AI agents, over an MCP server, a REST API or a pay-per-request gateway. On 2026-12-28, with no account, the MCP server listed six tools and answered one search and one page fetch, and the gateway asked $0.01 for a search (402, x402 and MPP). Three jobs are claimed in the vendor's words: reference context for coding agents, lead enrichment, and regulatory monitoring in part. No result quality was measured here.",
+  "vendor": {
+    "name": "Parallel Web Systems Inc.",
+    "url": "https://parallel.ai/",
+    "kind": "organization"
+  },
+  "pricing": "freemium",
+  "payments": {
+    "machinePayable": true,
+    "protocols": [
+      "x402",
+      "mpp"
+    ],
+    "methods": [
+      "card",
+      "invoice",
+      "stablecoin",
+      "other"
+    ],
+    "humanBilling": "card-on-file",
+    "priceList": "https://docs.parallel.ai/getting-started/pricing",
+    "notes": "2026-12-28: an unpaid search at parallelmpp.dev drew a 402 for $0.01, payable by x402 (USDC on Base) or MPP (Tempo). Search over MCP is free without an account. Build plan: card, pay-as-you-go. Enterprise: invoice or cloud marketplace (filed as other)."
+  },
+  "agentAccess": {
+    "noAccountNeeded": true,
+    "auth": "none",
+    "notes": "Keyless 2026-12-28 at mcp.parallel.ai/mcp: initialize, tools/list (six tools), one web_search and one web_fetch, all 200. Research needs OAuth or an API key, or payment at the gateway; monitoring needs a key. The REST API answers 401 without one."
+  },
+  "surfaces": {
+    "homepage": "https://parallel.ai/",
+    "docs": "https://docs.parallel.ai/integrations/mcp/quickstart",
+    "llmsTxt": "https://parallel.ai/llms.txt",
+    "skills": [
+      "https://github.com/parallel-web/parallel-agent-skills"
+    ],
+    "mcp": "https://mcp.parallel.ai/mcp",
+    "api": "https://docs.parallel.ai/getting-started/overview",
+    "openapi": null,
+    "source": null
+  },
+  "social": {
+    "github": "parallel-web"
+  },
+  "domains": [
+    "parallel.ai",
+    "docs.parallel.ai",
+    "mcp.parallel.ai",
+    "search.parallel.ai",
+    "api.parallel.ai",
+    "parallelmpp.dev"
+  ],
+  "maintainers": [],
+  "provenance": "third-party",
+  "jobs": [
+    {
+      "job": "eng.retrieve-reference-context",
+      "summary": "Vendor's words: 'Ground coding agents in live docs, changelogs, and dev forums'. Current pages, not the version a project uses. Free over MCP without an account; one keyless search answered. Openbenchmarks: 86.4% on its private API-documentation questions, tied for first.",
+      "source": "https://parallel.ai/solutions/code",
+      "sources": [
+        "https://docs.parallel.ai/integrations/mcp/quickstart",
+        "https://openbenchmarks.com/web-search-for-coding-agents"
+      ]
+    },
+    {
+      "job": "sales.enrich-leads",
+      "summary": "Vendor's words: 'structured, cited intelligence on each one, ready for your CRM', with 'a confidence score and source for every field'. No page read says contact details are checked. Openbenchmarks: 93.5% on five company fields, third of 13; people not tested. Not measured by me.",
+      "source": "https://parallel.ai/solutions/sales",
+      "sources": [
+        "https://docs.parallel.ai/task-api/examples/task-enrichment",
+        "https://docs.parallel.ai/integrations/claude-code-marketplace",
+        "https://openbenchmarks.com/company-enrichment"
+      ]
+    },
+    {
+      "job": "legal.monitor-regulatory-changes",
+      "summary": "In part. Vendor's words: 'Stay ahead of new case law, regulatory filings, legislative changes, and docket activity'. Alerts with sources, checked every hour at most. Nothing read maps a change to the company's policies. Not measured.",
+      "source": "https://parallel.ai/solutions/legal",
+      "sources": [
+        "https://docs.parallel.ai/monitor-api/monitor-quickstart",
+        "https://docs.parallel.ai/getting-started/overview"
+      ]
+    }
+  ],
+  "created": "2026-12-28",
+  "updated": "2026-12-28",
+  "version": 1
+}
