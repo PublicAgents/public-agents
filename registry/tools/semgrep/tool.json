@@ -61,9 +61,10 @@
     },
     {
       "job": "eng.maintain-dependencies",
-      "summary": "Vendor's words, in part: Supply Chain Autofix 'opens a PR or MR that upgrades a vulnerable dependency to a fixed version', when a person or an API call asks, for JavaScript and Python. No page read has it do routine updates, tests or merges. Not measured.",
+      "summary": "Vendor's words, in part: Supply Chain Autofix 'opens a PR or MR that upgrades a vulnerable dependency to a fixed version', on request or, per the July release notes, when a policy matches. JavaScript and Python. No page read has it do routine updates, tests or merges. Not measured.",
       "source": "https://docs.semgrep.dev/semgrep-supply-chain/autofix",
       "sources": [
+        "https://docs.semgrep.dev/release-notes/2026-07-13",
         "https://semgrep.dev/products/semgrep-supply-chain/"
       ]
     }
