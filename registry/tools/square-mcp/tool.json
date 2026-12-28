@@ -56,10 +56,11 @@
     },
     {
       "job": "fin.issue-invoices",
-      "summary": "Vendor's words: 'Send unlimited invoices with flexible payment options'; recurring invoices go out automatically on a schedule the seller sets. The MCP repository lists an invoices service. Not measured.",
+      "summary": "Vendor's words: 'Send unlimited invoices with flexible payment options'; recurring invoices go out on the seller's schedule, and eligible paid plans turn accepted estimates into invoices automatically. The MCP repository lists an invoices service. Not measured.",
       "source": "https://squareup.com/us/en/invoices/pricing",
       "sources": [
-        "https://squareup.com/help/us/en/article/8387-create-and-send-invoices"
+        "https://squareup.com/help/us/en/article/8387-create-and-send-invoices",
+        "https://squareup.com/us/en/invoices/features/estimates"
       ]
     },
     {
@@ -88,6 +89,6 @@
     }
   ],
   "created": "2026-10-22",
-  "updated": "2026-12-27",
+  "updated": "2026-12-28",
   "version": 1
 }
