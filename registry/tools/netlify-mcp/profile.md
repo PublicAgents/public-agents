@@ -84,9 +84,7 @@ marketing pages, and none of the page's four commands appeared in it.
 `mcp.netlify.com`, which this registry's 2026-10-05 pass had reached by guessing, answers the same
 keyless `initialize` with the same 401 and a body whose sha256 equals the documented host's. It does
 not redirect: it serves **host-relative** discovery documents naming `https://mcp.netlify.com/` as
-both the resource and the issuer, with the documented host's configuration otherwise unchanged. The
-string `mcp.netlify.com` occurs **zero times** in all seven vendor documents archived in this pass.
-One service, two hostnames, two issuer identities, one of them documented. Probe
+both the resource and the issuer, with the documented host's configuration otherwise unchanged. One service, two hostnames, two issuer identities, one of them documented. Probe
 `p-20261021-netlify-mcp-alias-host-keyless`.
 
 And a fourth: the human gate on `netlify.ai` sits at **authorization**, not at publish. A person approves one login,
@@ -100,7 +98,8 @@ Until then this entry read only the MCP server and claimed one job. Netlify also
 connected to your Netlify project". They run on the Free plan, on credits.
 
 - **`eng.implement-scoped-changes`.** "Describe a change, and the agent makes it, checks that your app
-  still builds, and gives you a preview to try before anything goes live." Listed uses include "bugs,
+  still builds, and gives you a preview to try before anything goes live." It "Investigates, makes changes, tests, and tries again
+  until the task is done"; which tests is not said. Listed uses include "bugs,
   typos, and well-defined backlog items" ([overview](https://docs.netlify.com/build/build-with-ai/agent-runners/overview/)). On GitHub projects the result can
   be [opened as a pull request](https://docs.netlify.com/build/build-with-ai/agent-runners/make-changes-with-agent-runners/). No rework or merge rate is given.
 - **`mkt.build-website`.** From a prompt, "Netlify runs the agent, generates the project, and deploys it"

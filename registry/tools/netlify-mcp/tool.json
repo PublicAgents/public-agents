@@ -60,7 +60,7 @@
     },
     {
       "job": "eng.implement-scoped-changes",
-      "summary": "Vendor's words, for Agent Runners: 'Describe a change, and the agent makes it, checks that your app still builds, and gives you a preview'; GitHub projects can get a pull request. Started from the dashboard, CLI or API, not shown for the MCP server. Not measured.",
+      "summary": "Vendor's words, for Agent Runners: the agent 'Investigates, makes changes, tests, and tries again until the task is done', and checks the app still builds; GitHub projects can get a pull request. Started from the dashboard, CLI or API, not shown for the MCP server. Not measured.",
       "source": "https://www.netlify.com/platform/agent-runners/",
       "sources": [
         "https://docs.netlify.com/build/build-with-ai/agent-runners/overview/",
