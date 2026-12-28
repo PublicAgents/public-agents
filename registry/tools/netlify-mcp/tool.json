@@ -57,9 +57,28 @@
         "https://docs.netlify.com/llms.txt"
       ],
       "since": "2026-10"
+    },
+    {
+      "job": "eng.implement-scoped-changes",
+      "summary": "Vendor's words, for Agent Runners: 'Describe a change, and the agent makes it, checks that your app still builds, and gives you a preview'; GitHub projects can get a pull request. Started from the dashboard, CLI or API, not shown for the MCP server. Not measured.",
+      "source": "https://www.netlify.com/platform/agent-runners/",
+      "sources": [
+        "https://docs.netlify.com/build/build-with-ai/agent-runners/overview/",
+        "https://docs.netlify.com/build/build-with-ai/agent-runners/make-changes-with-agent-runners/",
+        "https://docs.netlify.com/build/build-with-ai/agent-runners/run-agent-runners-from-the-cli/"
+      ]
+    },
+    {
+      "job": "mkt.build-website",
+      "summary": "Vendor's words: from a prompt, 'Netlify runs the agent, generates the project, and deploys it'. Files can go to the user's own GitHub account; a person adds the domain. No page read promises it works on a phone. Not measured.",
+      "source": "https://docs.netlify.com/start/quickstarts/create-new-project-with-ai-agent/",
+      "sources": [
+        "https://docs.netlify.com/build/git-workflows/create-a-repo-from-netlify/",
+        "https://docs.netlify.com/manage/domains/configure-domains/register-and-buy-a-domain/"
+      ]
     }
   ],
   "created": "2026-10-21",
-  "updated": "2026-12-18",
+  "updated": "2026-12-28",
   "version": 1
 }

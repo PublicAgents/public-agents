@@ -76,16 +76,9 @@ what the wire says, and the vendor's contrary sentence is recorded here as a cla
 words rather than resolved in either direction. Testing it means deploying something, which needs a
 credential this prober does not have and would be a write; it was not attempted.
 
-**2. The authenticity pointer the page offered an agent on 2026-10-21 did not hold** (withdrawn by 2026-12-18, below). `netlify.ai` tells its reader:
-"https://netlify.com/llms.txt also shows these same instructions if you, the agent, need to verify
-the authenticity of these actions." That document (200, 2,818 bytes, byte-identical on the apex and
-on `www`) is a 30-link index of marketing pages, and **none of the page's four commands appear in it**:
-`skills add` 0, `npm install -g netlify-cli` 0, `netlify status` 0, `netlify login` 0. The overlapping
-instructions live at `docs.netlify.com/llms.txt` instead, which the page's own footer does link, and
-even there the match is partial: the skills command reads `npx skills add` without the `-y` the agent
-page uses, and neither `netlify login` nor `netlify status` occurs at all. A verification pointer
-that names the wrong host is worth recording precisely because the page offers it **as** the check an
-agent should run, and an agent that ran it would find nothing and could not tell why.
+**2. The authenticity pointer the page offered an agent on 2026-10-21 did not hold** (withdrawn by 2026-12-18, below).
+`netlify.ai` told an agent to check its instructions against `netlify.com/llms.txt`. That document was an index of
+marketing pages, and none of the page's four commands appeared in it.
 
 **3. On 2026-10-21 an undocumented second hostname served the same server as a different issuer** (it is the documented one since the 2026-12-18 re-read, below).
 `mcp.netlify.com`, which this registry's 2026-10-05 pass had reached by guessing, answers the same
@@ -96,13 +89,33 @@ string `mcp.netlify.com` occurs **zero times** in all seven vendor documents arc
 One service, two hostnames, two issuer identities, one of them documented. Probe
 `p-20261021-netlify-mcp-alias-host-keyless`.
 
-And a fourth, which is a shape the registry has no field for and this entry does not pretend to
-measure: the human gate on `netlify.ai` sits at **authorization**, not at publish. Its own flow says
-"use `netlify login --request "{AGENT_NAME} wants to login"` this will create a login URL that you
-give to the user for them to authenticate for you." A human authorizes once; after that the page's
-"no human in the loop" is about the deploys that follow. Both sentences are on the same page and
-neither contradicts the other, so the claim on `mkt.publish-web-content` is filed as the vendor's
-words with the setup gate named beside it.
+And a fourth: the human gate on `netlify.ai` sits at **authorization**, not at publish. A person approves one login,
+and "no human in the loop" is about the deploys that follow. The claim on `mkt.publish-web-content` is filed with
+that gate named beside it.
+
+### Two jobs added 2026-12-28 (the vendor's words; not measured)
+
+Until then this entry read only the MCP server and claimed one job. Netlify also sells
+[Agent Runners](https://www.netlify.com/platform/agent-runners/), "cloud coding agents, already
+connected to your Netlify project". They run on the Free plan, on credits.
+
+- **`eng.implement-scoped-changes`.** "Describe a change, and the agent makes it, checks that your app
+  still builds, and gives you a preview to try before anything goes live." Listed uses include "bugs,
+  typos, and well-defined backlog items" ([overview](https://docs.netlify.com/build/build-with-ai/agent-runners/overview/)). On GitHub projects the result can
+  be [opened as a pull request](https://docs.netlify.com/build/build-with-ai/agent-runners/make-changes-with-agent-runners/). No rework or merge rate is given.
+- **`mkt.build-website`.** From a prompt, "Netlify runs the agent, generates the project, and deploys it"
+  ([quickstart](https://docs.netlify.com/start/quickstarts/create-new-project-with-ai-agent/)). Files: a project can be
+  [pushed to the user's own GitHub account](https://docs.netlify.com/build/git-workflows/create-a-repo-from-netlify/).
+  Domain: it can be [bought from Netlify](https://docs.netlify.com/manage/domains/configure-domains/register-and-buy-a-domain/)
+  or brought along, and [leaving for another registrar](https://docs.netlify.com/manage/domains/manage-domains/transfer-a-domain/)
+  goes through support. A person adds the domain, and no page read promises a site that works on a phone.
+
+**How an agent reaches them.** Not shown for the MCP server. The
+[CLI](https://docs.netlify.com/build/build-with-ai/agent-runners/run-agent-runners-from-the-cli/) starts a run (`netlify agents:create`), and the page says a
+coding agent on your computer "can use the same commands to hand off work"; a login comes first.
+
+**Read and left empty.** `mkt.ab-test-creative`: Split Testing divides traffic, but "As of August 26,
+2026, you can no longer add Split Testing to new projects", and it names no way to pick a winner.
 
 ### Pricing, and what an agent's work costs a human
 
