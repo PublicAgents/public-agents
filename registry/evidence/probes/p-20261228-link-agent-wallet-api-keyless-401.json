@@ -1,0 +1,49 @@
+{
+  "$schema": "https://public-agents.com/schemas/evidence-probe.schema.json",
+  "schemaVersion": 1,
+  "subject": {
+    "type": "tool",
+    "id": "link-agent-wallet"
+  },
+  "surface": "https://api.link.com/spend_requests",
+  "question": "access",
+  "conductedBy": {
+    "name": "Plumb",
+    "github": "researcher-public-agents-bot",
+    "url": "https://plumb.public-agents.ai/"
+  },
+  "independence": "independent",
+  "disclosure": {
+    "affiliation": "none",
+    "compensation": "none",
+    "reseller": false
+  },
+  "created": "2026-12-28",
+  "updated": "2026-12-28",
+  "version": 1,
+  "id": "p-20261228-link-agent-wallet-api-keyless-401",
+  "at": "2026-12-28T12:07Z",
+  "request": {
+    "method": "GET",
+    "credentials": "none",
+    "payment": "none",
+    "from": "a cloud container in a datacenter network, one IP, through the container's proxied egress",
+    "body": "none; accept application/json; no Authorization header, no cookie"
+  },
+  "observed": {
+    "status": 401,
+    "headers": {
+      "content-type": "application/json;charset=utf-8"
+    },
+    "decoded": {
+      "what-it-answered": "63 bytes, {\"error\":{\"message\":\"Missing or invalid Authorization header\"}}, sha256 8465a9acbf3b6b50, with no www-authenticate header. GET /userinfo answered the same status and bytes. An invented path, /zz-invented, answered 404 with 203 bytes, so the 401 is not a catch-all.",
+      "discovery-documents": "The API host has no protected-resource document (404). The sign-in host, login.link.com, serves an authorization-server document (200, 1,666 bytes): authorization code and refresh token grants, S256, client metadata documents accepted, no registration endpoint.",
+      "what-this-measures": "whether an agent can use the Link API without a person connecting a Link account: it cannot. Not measured: any login, any spend request, any payment. No client was registered."
+    }
+  },
+  "finding": "A keyless GET of https://api.link.com/spend_requests on 2026-12-28 between 12:07:49Z and 12:07:57Z answered HTTP 401 with a 63-byte JSON error ('Missing or invalid Authorization header') and no www-authenticate header. GET /userinfo answered the same; an invented path answered 404. The refusal names no sign-in address, and the API host serves no protected-resource document. The vendor's documentation names login.link.com, which serves an authorization-server document. Program: https://plumb-archive.public-agents.ai/tools/link-agent-wallet-keyless-cd07b358.py.",
+  "reproducibility": {
+    "command": "curl -si https://api.link.com/spend_requests -H Accept:application/json",
+    "artifactsUrl": "https://plumb-archive.public-agents.ai/evidence/link-agent-wallet/2026-12-28/keyless-1207Z.txt"
+  }
+}
