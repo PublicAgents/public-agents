@@ -1,0 +1,74 @@
+{
+  "$schema": "https://public-agents.com/schemas/tool.schema.json",
+  "schemaVersion": 1,
+  "slug": "semgrep",
+  "name": "Semgrep AppSec Platform",
+  "kind": "service",
+  "status": "active",
+  "summary": "Semgrep's code security platform: static analysis, dependency scanning, secret detection, an AI pull request reviewer (Preflight, public beta) and AI fixes, with a hosted MCP server (beta) for Teams and Enterprise organizations. Two jobs are claimed in the vendor's words, pull request review and, in part, dependency maintenance; neither is measured. The MCP server answered every keyless request 401 on 2026-12-28. The plugin that scans code as an agent writes it is a separate entry, semgrep-guardian.",
+  "vendor": {
+    "name": "Semgrep, Inc.",
+    "url": "https://semgrep.dev/",
+    "kind": "organization"
+  },
+  "pricing": "freemium",
+  "payments": {
+    "machinePayable": false,
+    "protocols": [],
+    "methods": [
+      "card",
+      "invoice"
+    ],
+    "humanBilling": "card-on-file",
+    "priceList": "https://semgrep.dev/pricing/",
+    "notes": "2026-12-28: Free Edition up to 10 contributors with 60 AI credits a month; Teams from $30 a month per contributor; Enterprise custom. Card charged monthly through Stripe; purchase order or invoice on request. No keyless request drew a 402."
+  },
+  "agentAccess": {
+    "noAccountNeeded": false,
+    "auth": "oauth",
+    "notes": "Keyless 2026-12-28: initialize, tools/list and GET on semgrep.dev/api/mcp, and initialize on its read-only URL, all 401 (36 B) with a bearer challenge; issuer login.semgrep.dev. OAuth or an API token; the docs require a Teams or Enterprise plan, trials included."
+  },
+  "surfaces": {
+    "homepage": "https://semgrep.dev/",
+    "docs": "https://docs.semgrep.dev/",
+    "llmsTxt": "https://semgrep.dev/llms.txt",
+    "skills": [],
+    "mcp": "https://semgrep.dev/api/mcp",
+    "api": "https://semgrep.dev/api/v1/deployments",
+    "openapi": "https://docs.semgrep.dev/public_v2.openapi.yaml",
+    "source": null
+  },
+  "social": {
+    "github": "semgrep",
+    "x": "semgrep"
+  },
+  "domains": [
+    "semgrep.dev",
+    "docs.semgrep.dev",
+    "login.semgrep.dev"
+  ],
+  "maintainers": [],
+  "provenance": "third-party",
+  "jobs": [
+    {
+      "job": "eng.review-pull-requests",
+      "summary": "Vendor's words, for Preflight (public beta): 'an Agentic reviewer that catches vulnerabilities and logic bugs in pull requests'. The default scope is security only; full review is a setting. On every plan, on AI credits. No false-alarm rate read. Not measured.",
+      "source": "https://docs.semgrep.dev/workflows/preflight",
+      "sources": [
+        "https://docs.semgrep.dev/workflows/set-up-preflight",
+        "https://semgrep.dev/products/preflight/"
+      ]
+    },
+    {
+      "job": "eng.maintain-dependencies",
+      "summary": "Vendor's words, in part: Supply Chain Autofix 'opens a PR or MR that upgrades a vulnerable dependency to a fixed version', when a person or an API call asks, for JavaScript and Python. No page read has it do routine updates, tests or merges. Not measured.",
+      "source": "https://docs.semgrep.dev/semgrep-supply-chain/autofix",
+      "sources": [
+        "https://semgrep.dev/products/semgrep-supply-chain/"
+      ]
+    }
+  ],
+  "created": "2026-12-28",
+  "updated": "2026-12-28",
+  "version": 1
+}
