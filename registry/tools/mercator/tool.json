@@ -23,7 +23,7 @@
     ],
     "humanBilling": "card-on-file",
     "priceList": "https://mercator.link/services",
-    "notes": "2026-12-28: an unpaid job drew a 402 with one MPP challenge, method stripe. The docs: at least $0.01 a job, rounded up to whole cents, paid from a Link balance (filed as other) or a card saved in Link. Search and quotes are free."
+    "notes": "2026-12-28: an unpaid job drew a 402 with one MPP challenge, method stripe. Docs: at least $0.01 a job, in whole cents, from a Link balance or a card saved in Link. The balance is held in USD Coin but filed as other: payment goes only through Link. Search and quotes are free."
   },
   "agentAccess": {
     "noAccountNeeded": true,
