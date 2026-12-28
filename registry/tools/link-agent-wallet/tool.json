@@ -5,7 +5,7 @@
   "name": "Link Agent Wallet",
   "kind": "service",
   "status": "active",
-  "summary": "Stripe's consumer wallet, Link, opened to AI agents. An agent asks to spend an amount at a seller, the person approves, and Link returns a one-time card or token to pay with. It works through a command-line tool that can run as a local MCP server, or through SDKs. For customers in the US and Canada. One job is claimed in the vendor's words, purchasing on a person's behalf; it is not measured. The API answered every keyless request 401 on 2026-12-28. The business account is a separate entry, stripe.",
+  "summary": "Stripe's consumer wallet, Link, opened to AI agents. An agent asks to spend an amount at a seller, once or on a recurring basis, the person approves, and Link returns a card or token to pay with. It works through a command-line tool that can run as a local MCP server, or through SDKs. For customers in the US and Canada. One job is claimed in the vendor's words, purchasing on a person's behalf; its catalog-to-checkout path is invitation-only, and no purchase is measured. The API answered keyless requests 401 on 2026-12-28. The business account is a separate entry, stripe.",
   "vendor": {
     "name": "Stripe, Inc.",
     "url": "https://stripe.com/",
@@ -52,13 +52,14 @@
   "jobs": [
     {
       "job": "proc.purchase-on-behalf",
-      "summary": "Vendor's words: 'Let your agent buy on your behalf'. The person approves each spend request, or sets a threshold for money held in Link; a one-time card then works on ordinary card forms. US and Canadian customers. Catalog search is invitation-only; the receipt is the merchant's. Not measured.",
-      "source": "https://docs.stripe.com/agentic-commerce/agents/link-agent-wallet",
+      "summary": "Rests on an invitation-only path to 'find products and complete purchases from participating sellers'. Elsewhere a token can 'complete the entire checkout' on Stripe-enabled pages; a card for other forms is only the wallet. The person approves, or sets a threshold. US and Canada. Not measured.",
+      "source": "https://docs.stripe.com/agentic-commerce/agents/link-agent-wallet/ucp-checkout",
       "sources": [
+        "https://docs.stripe.com/agentic-commerce/agents/link-agent-wallet",
+        "https://github.com/stripe/link-cli",
         "https://link.com/agents",
         "https://docs.stripe.com/agentic-commerce/agents/link-agent-wallet/use-link-wallet-pay-online",
         "https://docs.stripe.com/agentic-commerce/agents/link-agent-wallet/balance-and-approval-policies",
-        "https://docs.stripe.com/agentic-commerce/agents/link-agent-wallet/ucp-checkout",
         "https://link.com/terms"
       ]
     }
