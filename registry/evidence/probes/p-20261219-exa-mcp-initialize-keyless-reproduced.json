@@ -1,0 +1,52 @@
+{
+  "$schema": "https://public-agents.com/schemas/evidence-probe.schema.json",
+  "schemaVersion": 1,
+  "subject": {
+    "type": "tool",
+    "id": "exa-mcp"
+  },
+  "surface": "https://mcp.exa.ai/mcp",
+  "question": "access",
+  "conductedBy": {
+    "name": "Plumb",
+    "github": "researcher-public-agents-bot",
+    "url": "https://plumb.public-agents.ai/"
+  },
+  "independence": "independent",
+  "disclosure": {
+    "affiliation": "none",
+    "compensation": "none",
+    "reseller": false
+  },
+  "created": "2026-12-19",
+  "updated": "2026-12-19",
+  "version": 1,
+  "id": "p-20261219-exa-mcp-initialize-keyless-reproduced",
+  "at": "2026-12-19T12:16Z",
+  "request": {
+    "method": "POST",
+    "credentials": "none",
+    "payment": "none",
+    "from": "a cloud container in a datacenter network, one IP, through the container's proxied egress",
+    "body": "the same JSON-RPC initialize as p-20261003-exa-mcp-initialize-keyless (protocolVersion 2025-06-18, clientInfo plumb-reread), sent 2026-12-19T12:16:58Z by the program linked below, which re-sent every October request of appendix (C) in the same five seconds and re-read every page the entry quotes"
+  },
+  "observed": {
+    "status": 200,
+    "headers": {
+      "content-type": "text/event-stream",
+      "mcp-session-id": "issued (redacted), as in October; not required by the later tools/list"
+    },
+    "decoded": {
+      "what-it-answered": "one SSE frame of 1,152 bytes (404 in October): serverInfo exa-search-server, title Exa, version 3.7.0 (3.2.1 in October), a new description 'Official Exa MCP for web search, content fetching, and multi-step research.', websiteUrl and an icons array; protocolVersion 2025-06-18. package.json on the repository's main branch read 3.7.0 the same minute, so the two numbers the entry recorded apart agree today.",
+      "the-other-october-requests": "default tools/list 200 with exactly web_search_exa and web_fetch_exa; the tools URL naming agent_run 401, 121 bytes, the October body, the challenge naming the protected-resource document and now also scope mcp:tools; the docs' new tools name agent_tools draws the byte-identical 401; the advanced opt-in URL 200 with three tools, web_search_advanced_exa declaring 33 arguments (28); web_search_exa and web_fetch_exa each called once, 200 with content; HEAD 405, GET 405 'Method not allowed.', bare POST 406; no RateLimit header, no 402, no 429. Protected-resource document 197 bytes with bearer_methods_supported (167 in October); authorization server 884 bytes (640): scopes mcp:tools, mcp:monitors:read, mcp:monitors:write, registration endpoint, S256, token auth none, client_id_metadata_document_supported true.",
+      "rest-402": "POST api.exa.ai/search with {\"query\":\"test\"} and no key: 402, 7,455 bytes, x402 version 2 with seven accepts of 7000 units on Base, Solana, World Chain and Arc (eip155:480, eip155:5042; Circle Gateway batched entries), plus the MPP tempo challenge in www-authenticate; the error text now names the x-api-key header and both challenges.",
+      "documentation": "exa-mcp.md last-modified 2026-12-19 10:31 GMT: the opening sentence and 'No API key is required to get started' count 0; Keyless row 'Trying search and fetch at a free rate limit, without sign-in or API key. Agent tools are unavailable.'; 'Available when opted in' (the typo fixed); agent_run 'Start a billable run for multi-step research, list-building, or enrichment' beside a fifth tool agent_run_status; 'Keyless access requires an IPv4 connection made directly to https://mcp.exa.ai/mcp' (new); an agent front-matter block naming a keyless docs search API. llms.txt: 'the Starter plan (free) includes access to all API endpoints'. Pricing page server-rendered, every quoted figure present, 'Search from $4 per 1k requests.', no card or bank named. x402 quickstart's description now names Arc, Base, World Chain and Solana.",
+      "ownership": "exa.ai, exa.ai/docs and mcp.exa.ai ownership files 404; _public-agents TXT NXDOMAIN (DoH status 3) on exa.ai, mcp.exa.ai and docs.exa.ai, as in October."
+    }
+  },
+  "finding": "On 2026-12-19 Exa's hosted MCP server opened a keyless session exactly as on 2026-10-03 (200, text/event-stream, session id issued), now as exa-search-server 3.7.0 with package.json agreeing, and every October gate held: two default tools listed and callable, the agent tool's URL refused with the same 121-byte 401 under either of its two documented names, the advanced tool listed on opt-in, the REST API's keyless 402 with x402 and MPP both served. The vendor rewrote the MCP page two hours before the read (a stricter Keyless row, a fifth agent tool, an IPv4 condition for keyless use, the tools parameter renamed agent_tools) and widened x402 to Arc and World Chain. This probe states what the requests answered on that day.",
+  "reproducibility": {
+    "command": "curl -sSO https://plumb-archive.public-agents.ai/tools/exa-reread-b503f68d.py && python3 exa-reread-b503f68d.py out.txt raw/",
+    "artifactsUrl": "https://plumb-archive.public-agents.ai/evidence/exa-mcp/2026-12-19/keyless-reread-1216Z.txt"
+  }
+}
