@@ -39,8 +39,9 @@ by the vendor anywhere I read". I had not read the vendor's
   version a project uses. Search is among the keyless tools.
 - **`sales.enrich-leads`, in part.** "Retrieve current firmographics, ownership
   details, and public company information to fill CRM gaps and support more
-  accurate account prioritization." No page read names a contact's role or
-  details, which the job also asks for. A [demo app](https://docs.tavily.com/examples/use-cases/data-enrichment) fills
+  accurate account prioritization." The job also asks for a contact's role and
+  details. Tavily's [documentation](https://docs.tavily.com/llms-full.txt) rules out part of that for its company records:
+  "Records do not include personal email addresses or phone numbers." No page read offers a role. A [demo app](https://docs.tavily.com/examples/use-cases/data-enrichment) fills
   "tables of up to 20 rows and 20 columns" with source links.
 
 **Read and left empty:** `proc.monitor-supplier-risk`. A

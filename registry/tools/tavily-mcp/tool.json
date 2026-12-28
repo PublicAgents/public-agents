@@ -61,14 +61,15 @@
     },
     {
       "job": "sales.enrich-leads",
-      "summary": "Vendor's words: 'Retrieve current firmographics, ownership details, and public company information to fill CRM gaps'. No page read names a contact's role or details. Not measured.",
+      "summary": "Vendor's words: 'Retrieve current firmographics, ownership details, and public company information to fill CRM gaps'. Its company records 'do not include personal email addresses or phone numbers', and no page read offers a contact's role. Not measured.",
       "source": "https://www.tavily.com/solutions/tech",
       "sources": [
-        "https://docs.tavily.com/examples/use-cases/data-enrichment"
+        "https://docs.tavily.com/examples/use-cases/data-enrichment",
+        "https://docs.tavily.com/llms-full.txt"
       ]
     }
   ],
   "created": "2026-10-19",
-  "updated": "2026-12-27",
+  "updated": "2026-12-28",
   "version": 1
 }
