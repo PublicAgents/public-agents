@@ -1,0 +1,68 @@
+{
+  "$schema": "https://public-agents.com/schemas/tool.schema.json",
+  "schemaVersion": 1,
+  "slug": "mercator",
+  "name": "Mercator",
+  "kind": "service",
+  "status": "active",
+  "summary": "An experiment by Tempo Labs: one place where an AI agent finds paid APIs, gets a price and pays per job from the user's Link wallet, over REST or MCP. On 2026-12-28, with no account, its MCP server listed 11 tools, a quote for a real job came back at $0.01, and the unpaid job request drew a 402 with a Machine Payments Protocol challenge. One job is claimed in the vendor's words, purchasing on a person's behalf, for API calls only. No job was paid for, so no result is measured.",
+  "vendor": {
+    "name": "Tempo Labs",
+    "url": "https://tempo.com/",
+    "kind": "organization"
+  },
+  "pricing": "paid",
+  "payments": {
+    "machinePayable": true,
+    "protocols": [
+      "mpp"
+    ],
+    "methods": [
+      "card",
+      "other"
+    ],
+    "humanBilling": "card-on-file",
+    "priceList": "https://mercator.link/services",
+    "notes": "2026-12-28: an unpaid job drew a 402 with one MPP challenge, method stripe. The docs: at least $0.01 a job, rounded up to whole cents, paid from a Link balance (filed as other) or a card saved in Link. Search and quotes are free."
+  },
+  "agentAccess": {
+    "noAccountNeeded": true,
+    "auth": "none",
+    "notes": "Keyless 2026-12-28: initialize and tools/list 200 at /mcp (11 tools); search, service details and a quote 200. Running a job takes an MPP payment, or OAuth to a person's Link wallet; /mcp/auth answers 401."
+  },
+  "surfaces": {
+    "homepage": "https://mercator.link/",
+    "docs": "https://mercator.link/docs",
+    "llmsTxt": "https://mercator.link/llms.txt",
+    "skills": [
+      "https://mercator.link/skill.md"
+    ],
+    "mcp": "https://mercator.link/mcp",
+    "api": "https://mercator.link/docs",
+    "openapi": "https://mercator.link/openapi.json",
+    "source": null
+  },
+  "social": {
+    "github": "tempoxyz",
+    "x": "tempo"
+  },
+  "domains": [
+    "mercator.link"
+  ],
+  "maintainers": [],
+  "provenance": "third-party",
+  "jobs": [
+    {
+      "job": "proc.purchase-on-behalf",
+      "summary": "API calls only. Vendor's words: agents 'discover external services, compare current terms, compose multi-step work, and purchase results' within a limit the person approves. Search and a quote were measured keyless; the unpaid job drew a 402. No purchase was measured.",
+      "source": "https://mercator.link/about.md",
+      "sources": [
+        "https://mercator.link/docs",
+        "https://mercator.link/skill.md"
+      ]
+    }
+  ],
+  "created": "2026-12-28",
+  "updated": "2026-12-28",
+  "version": 1
+}
