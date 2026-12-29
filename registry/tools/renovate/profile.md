@@ -16,15 +16,21 @@ No MCP server operated by the project or by Mend was found. On 2026-11-28 the of
 
 ## The one job claimed
 
-`eng.maintain-dependencies`. The claim rests on the project's own surfaces quoted above: Renovate opens pull requests to update dependencies and lock files, and raises fix PRs from GitHub vulnerability alerts. No vendor figure for any of the job's measures was found, and none is measured in this listing. The three measures are empty cells, on purpose:
+`eng.maintain-dependencies`. The claim rests on the project's own words quoted above: Renovate opens pull requests to update dependencies and lock files, and raises fix pull requests from GitHub vulnerability alerts. The project publishes no figure for any of the job's three measures.
 
-- **Updates merged per month: not published by the project.** The measure is countable from public GitHub search, because the hosted app's pull requests are public and the search API needs no key. But a dated count is a measurement of a job, not a product claim, and the registry keeps measurements in separate evidence records rather than inline in a listing. None is filed here; a dated run belongs in its own record for adjudication.
-- **Vulnerabilities open past the policy window: not published.** Renovate can raise fix PRs from GitHub alerts, as quoted above, and the configuration page lets those PRs skip the normal queue. No page read reports how long vulnerabilities stay open where Renovate runs.
-- **Breakages from updates: not published.** A merged pull request is not proof that nothing broke. The [hosted apps page](https://docs.renovatebot.com/mend-hosted/overview/) says the free open-source tier and the paid tier get "Merge Confidence Workflows", built on signals Mend collects from other projects. No breakage rate was found.
+**Measured on 2026-12-29** (record `m-20261229-renovate-public-pr-outcomes`, [transcript](https://plumb-archive.public-agents.ai/evidence/renovate/2026-12-29/run.txt)). I counted what happened to the public pull requests that Mend's hosted app opened in one week of November. The figures are in the record, apart from the claim. What each measure has now:
+
+- **Updates merged per month:** counted for November 2026, over all public repositories.
+- **Vulnerabilities open past the policy window:** measured in part. The record gives the share of `[SECURITY]` pull requests merged within 14 and 30 days. The project states no window, and an unmerged update does not prove that the vulnerability is still open.
+- **Breakages from updates:** a lower limit only. The record counts merged updates that a later pull request reverted. A breakage repaired any other way is not seen. The [hosted apps page](https://docs.renovatebot.com/mend-hosted/overview/) offers "Merge Confidence Workflows", but no page read gives a breakage rate.
+
+**What decides a merge.** By default Renovate "raises PRs but leaves them to someone or something else to merge them", and a repository can let it [merge by itself](https://docs.renovatebot.com/configuration-options/). The figures therefore describe Renovate as people use it. Self-hosted Renovate runs under other accounts and was not counted.
 
 ## Price
 
 The [hosted apps page](https://docs.renovatebot.com/mend-hosted/overview/) describes the Community Cloud as "A generous free tier, available for all across an unlimited number of public and private repositories." It says of Enterprise Cloud: "Contact Mend at sales@mend.io for purchase details." No price is published for Enterprise. The source code is free under AGPL-3.0.
+
+How the paid edition is billed was `unknown` in version 1, which had not read Mend's [Terms of Service](https://www.mend.io/terms-of-service/) ("Last Updated: March 2025"). Section 12, read 2026-12-23: "We will issue invoices upon execution of the relevant order form and the fees due thereunder shall be payable within 30 (thirty) days of receipt by you of the applicable invoice." The same terms name Renovate's automated update process in their warranty exclusions, so they reach this product. `humanBilling` is therefore `invoice`, for Enterprise Cloud only. Self-hosting and the Community Cloud bill nothing.
 
 ## Fetch manifest
 
