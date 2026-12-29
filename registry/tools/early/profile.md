@@ -14,7 +14,7 @@ The job's outcome: "Tests are added that fail on the defect and pass on the fix,
 
 **The vendor's words.** Early "implements a fix, adds tests for the affected behavior, and opens a draft pull request after authorized initiation" ([announcement](https://www.startearly.ai/post/introducing-fix-prs/)). It covers "eligible" findings only, and the vendor does not say which those are.
 
-**Measured** (record `m-20261229-early-fix-pr-tests`, [transcript](https://plumb-archive.public-agents.ai/evidence/early/2026-12-29/run.txt)). Early's bot has four public pull requests with fixes, all on its copy of Pydantic AI. In at least three, the text says the new tests had never been run. I ran them:
+**Measured** (record `m-20261229-early-fix-pr-tests`, [transcript](https://plumb-archive.public-agents.ai/evidence/early/2026-12-29/run.txt)). Early's bot has five public pull requests with a fix. Four carry tests, all on its copy of Pydantic AI, and those four are the sample. In at least three of them, the text says the new tests had never been run. I ran them:
 
 | Pull request | On the unfixed code | On the fix, 20 runs |
 | --- | --- | --- |
@@ -27,7 +27,7 @@ Each failure was caused by the defect described, not by the setup. In #4 the tes
 
 **What this does not show.** The vendor chose these four to publish, they come from one project, and I ran them in one environment. They say nothing about how often its findings are wrong or how its other tests do. In #3 and #4 the bot also rewrote an existing test that had expected the old behaviour, so a reviewer has to agree that the old behaviour was wrong.
 
-**A fix without a test.** The vendor's [PHP case](https://www.startearly.ai/case-files/php-src/fatal-error-backtrace/) says "Compilation/runtime verification pending · No new test added".
+**The fifth fix has no test.** The bot's [pull request on a copy of PHP](https://github.com/Early-AI-Community/php-src/pull/2) says "Test added: no" and "nothing was compiled or tested". It gives a reason: PHP code cannot trigger the defect reliably. By its own account it does not meet the job, and it is outside the sample above. The vendor's [PHP case](https://www.startearly.ai/case-files/php-src/fatal-error-backtrace/) says "Compilation/runtime verification pending · No new test added".
 
 ## What Pydantic did with the findings
 

@@ -5,7 +5,7 @@
   "name": "Early Release Guard",
   "kind": "service",
   "status": "active",
-  "summary": "Looks for bugs in a customer's GitHub projects and, when an authorized person asks, opens a draft pull request with a fix and tests. One job is claimed, writing tests. Its four public pull requests were measured: each has a test that failed on the unfixed code and passed on the fix. The vendor chose those four, and they come from one project. Its rate of false findings is not known. No price is published.",
+  "summary": "Looks for bugs in a customer's GitHub projects and, when an authorized person asks, opens a draft pull request with a fix and tests. One job is claimed, writing tests. Four of its bot's five public fix pull requests carry tests, and those four were measured: each has a test that failed on the unfixed code and passed on the fix. The vendor chose those four, and they come from one project. Its rate of false findings is not known. No price is published.",
   "vendor": {
     "name": "Early Technologies",
     "url": "https://www.startearly.ai/",
@@ -25,7 +25,7 @@
   "agentAccess": {
     "noAccountNeeded": false,
     "auth": "other",
-    "notes": "The product was not run. Access is by demo or pilot, setup connects the customer's GitHub, and an authorized person starts each fix. No MCP server or public API is described on the pages read. The four public pull requests can be read and run by anyone."
+    "notes": "The product was not run. Access is by demo or pilot, setup connects the customer's GitHub, and an authorized person starts each fix. No MCP server or public API is described on the pages read. The public pull requests can be read and run by anyone."
   },
   "surfaces": {
     "homepage": "https://www.startearly.ai/release-guard/",
@@ -47,7 +47,7 @@
   "jobs": [
     {
       "job": "eng.write-tests",
-      "summary": "Vendor's words: it 'implements a fix, adds tests for the affected behavior, and opens a draft pull request'. Measured on its four public examples: each has a test that failed on the unfixed code and passed on the fix. The vendor chose the examples, and one published fix for PHP has no test.",
+      "summary": "Vendor's words: it 'implements a fix, adds tests for the affected behavior'. Measured on the four of its bot's five public fixes that carry tests: each has a test that failed on the unfixed code and passed on the fix. The fifth, for PHP, has no test. The vendor chose what to publish.",
       "source": "https://www.startearly.ai/post/introducing-fix-prs/",
       "sources": [
         "https://www.startearly.ai/release-guard/",
