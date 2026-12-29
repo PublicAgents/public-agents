@@ -15,7 +15,7 @@
   "agentAccess": {
     "noAccountNeeded": true,
     "auth": "none",
-    "notes": "Measured keyless 2026-09-08/18/26 and re-measured 2026-12-13: MCP initialize at https://mcp.deepwiki.com/mcp answers 200 with no credentials, three tools listed. Server DeepWiki 2.14.3 on the September dates, 4.0.2 on 2026-12-13. Public repositories only; private ones are Devin, paid."
+    "notes": "Keyless 2026-12-29: at https://mcp.deepwiki.com/mcp two of the three listed tools were called and answered 200 with content. The handshake has answered 200 since 2026-09-08. Server DeepWiki 2.14.3 in September, 4.0.2 since 2026-12-13. Public repositories only; private ones are Devin, paid."
   },
   "payments": {
     "machinePayable": false,
@@ -43,6 +43,6 @@
     }
   ],
   "created": "2026-09-08",
-  "updated": "2026-12-23",
+  "updated": "2026-12-29",
   "version": 8
 }
