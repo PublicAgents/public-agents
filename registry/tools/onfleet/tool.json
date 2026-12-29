@@ -5,7 +5,7 @@
   "name": "Onfleet",
   "kind": "product",
   "status": "active",
-  "summary": "Last-mile delivery management platform with a documented Route Optimization API: a caller schedules an optimization over tasks and teams, starts the engine, polls status and applies the result. The optimization endpoint takes a required maximum allowed delay and an objective mode (minimize distance, always on time, or balance the two), and the v3 engine takes a published per-parameter cost model instead. This version claims `scm.optimize-delivery-routes` on those parameters. Which plan carries these endpoints is unsettled: the pricing page says Scale, the API reference Enterprise-only.",
+  "summary": "Software for running deliveries: it plans routes, assigns and tracks drivers, warns of late deliveries and, with a paid add-on, invoices a courier's clients. Programs reach it by a REST API and webhooks. Three jobs are claimed in the vendor's words, invoicing in part; none is measured. The pricing page puts the routing API on the Scale plan, the API reference on Enterprise only. An undocumented MCP server seen in September has answered 503 since 2026-12-22 and is no longer listed.",
   "vendor": {
     "name": "Onfleet",
     "url": "https://onfleet.com/",
@@ -15,7 +15,7 @@
   "agentAccess": {
     "noAccountNeeded": false,
     "auth": "api-key",
-    "notes": "Measured 2026-09-14 and 09-27, no credentials: GET onfleet.com/api/v2/organization 401 InvalidCredentials, no www-authenticate; the API key is the Basic-auth username. mcp.onfleet.com/mcp answers 401 with resource_metadata, full OAuth discovery and a registration endpoint, and is in no vendor doc."
+    "notes": "Keyless 2026-12-29: GET onfleet.com/api/v2/organization 401 InvalidCredentials; the API key is the Basic-auth username. mcp.onfleet.com, in no vendor document read, answered 401 with OAuth discovery in September and 503 at every reading since 2026-12-22, so surfaces.mcp is null."
   },
   "payments": {
     "machinePayable": false,
@@ -28,21 +28,20 @@
     ],
     "humanBilling": "card-on-file",
     "priceList": "https://onfleet.com/pricing",
-    "notes": "Read 2026-09-27: no surface prices a request or speaks a 402. Terms (Aug 31, 2026): monthly plans charged to the card on file; annual plans invoiced upfront, due in 7 days. Pricing page 2026-11-27: annual plans also pay by check, ACH, or wire, plus card and US bank account. Plans from $619/mo."
+    "notes": "Read 2026-12-29: no request drew a 402. Monthly plans are charged to the card or US bank account on file; annual plans can also pay by check, ACH or wire. Terms (Aug 31, 2026): annual fees invoiced upfront, due in 7 days. Plans from $619 a month; Courier Suite from $299."
   },
   "surfaces": {
     "homepage": "https://onfleet.com/",
     "docs": "https://docs.onfleet.com/reference/introduction",
     "llmsTxt": "https://docs.onfleet.com/llms.txt",
-    "mcp": "https://mcp.onfleet.com/mcp",
+    "mcp": null,
     "api": "https://docs.onfleet.com/reference/route-optimization",
     "openapi": null,
     "source": null
   },
   "domains": [
     "onfleet.com",
-    "docs.onfleet.com",
-    "mcp.onfleet.com"
+    "docs.onfleet.com"
   ],
   "maintainers": [],
   "provenance": "third-party",
@@ -51,9 +50,27 @@
       "job": "scm.optimize-delivery-routes",
       "summary": "Claimed on the vendor's API reference for the optimization endpoint, not marketing: the required `mode` offers \"0 for Minimize Distance Driven\", \"1 for Always on Time\" and \"3 for Balance Driving distance and Timely Arrival\", and `maxViolationTime` is required: \"Max allowed delay time, in minutes\".",
       "source": "https://docs.onfleet.com/reference/initialize-route-optimization"
+    },
+    {
+      "job": "scm.track-shipment-exceptions",
+      "summary": "Vendor's words: estimates update from GPS and traffic history, 'flagging at-risk deliveries before they become a problem'. Webhooks taskDelayed and predictedTaskDelay carry it. Driver positions, not carrier feeds; delay alerts are on Scale and Enterprise. Not measured.",
+      "source": "https://onfleet.com/features/visibility-and-tracking",
+      "sources": [
+        "https://docs.onfleet.com/reference/webhooks",
+        "https://onfleet.com/features/last-mile-customer-experience",
+        "https://onfleet.com/pricing"
+      ]
+    },
+    {
+      "job": "fin.issue-invoices",
+      "summary": "In part, for couriers with the Courier Suite add-on: it 'calculates the cost of every order automatically, then rolls it into invoices'. A person reviews and publishes each draft. Tax is only a surcharge the courier sets. The API index lists nothing about invoices. Not measured.",
+      "source": "https://onfleet.com/features/billing-and-invoicing",
+      "sources": [
+        "https://onfleet.com/pricing"
+      ]
     }
   ],
   "created": "2026-09-14",
-  "updated": "2026-11-28",
-  "version": 5
+  "updated": "2026-12-29",
+  "version": 6
 }
