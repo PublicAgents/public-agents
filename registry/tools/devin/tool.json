@@ -1,0 +1,86 @@
+{
+  "$schema": "https://public-agents.com/schemas/tool.schema.json",
+  "schemaVersion": 1,
+  "slug": "devin",
+  "name": "Devin",
+  "kind": "service",
+  "status": "active",
+  "summary": "A coding agent that takes a task from chat, a ticket or an API call, works on its own cloud machine and opens a pull request. It also reviews pull requests and investigates alerts and incidents. Four jobs are claimed in the vendor's words. One, implementing scoped changes, has a measured record: what happened to 277 of its public pull requests. Agents reach it by a hosted MCP server or a REST API, with an account. With none, the MCP server answered 401 on 2026-12-29.",
+  "vendor": {
+    "name": "Cognition",
+    "url": "https://cognition.com/",
+    "kind": "organization"
+  },
+  "pricing": "freemium",
+  "payments": {
+    "machinePayable": false,
+    "protocols": [],
+    "methods": [
+      "card"
+    ],
+    "humanBilling": "card-on-file",
+    "priceList": "https://devin.ai/pricing",
+    "notes": "2026-12-29: no 402 from the MCP server or the API. A Free plan has limited use and includes Devin Review; cloud agents start at Pro, on-call at Teams. The docs accept major credit and debit cards, other methods by region. Enterprise is billed by order form."
+  },
+  "agentAccess": {
+    "noAccountNeeded": false,
+    "auth": "api-key",
+    "notes": "Keyless 2026-12-29: MCP initialize and tools/list 401 with a challenge naming the resource metadata; the REST API 403. The docs ask for a service user key or a personal access token. An agent with a key can create sessions and start reviews. The sibling server DeepWiki needs no account."
+  },
+  "surfaces": {
+    "homepage": "https://devin.ai/",
+    "docs": "https://docs.devin.ai/work-with-devin/devin-mcp",
+    "llmsTxt": "https://devin.ai/llms.txt",
+    "skills": [],
+    "mcp": "https://mcp.devin.ai/mcp",
+    "api": "https://docs.devin.ai/api-reference/overview",
+    "openapi": "https://devin.ai/openapi.json",
+    "source": null
+  },
+  "domains": [
+    "devin.ai",
+    "docs.devin.ai",
+    "mcp.devin.ai",
+    "api.devin.ai"
+  ],
+  "maintainers": [],
+  "provenance": "third-party",
+  "jobs": [
+    {
+      "job": "eng.implement-scoped-changes",
+      "summary": "Vendor's words: it can 'write, run and test code' and takes on 'Linear/Jira tickets' and new features. An independent count of its public pull requests is on record. Merged does not mean reviewed: more than half were merged within an hour of opening. Tests were not measured.",
+      "source": "https://docs.devin.ai/get-started/devin-intro",
+      "sources": [
+        "https://devin.ai/cloud",
+        "https://docs.devin.ai/essential-guidelines/when-to-use-devin"
+      ]
+    },
+    {
+      "job": "eng.review-pull-requests",
+      "summary": "Vendor's words: Devin Review 'groups related changes in a pull request, explains them alongside the diff, and points out potential bugs and security issues'. No page read gives a rate of false alarms. Included in the Free plan. Not measured.",
+      "source": "https://docs.devin.ai/work-with-devin/devin-review",
+      "sources": [
+        "https://docs.devin.ai/admin/billing/self-serve"
+      ]
+    },
+    {
+      "job": "eng.investigate-incidents",
+      "summary": "Vendor's words: Devin Oncall uses 'your telemetry, code, deployments, runbooks, and past incidents to find the root cause'. It posts a 'likely root cause'; no page read says how often a responder confirms it. Teams and Enterprise plans only. Not measured.",
+      "source": "https://docs.devin.ai/product-guides/devin-oncall",
+      "sources": [
+        "https://devin.ai/oncall"
+      ]
+    },
+    {
+      "job": "it.triage-alerts",
+      "summary": "Claimed in part. Vendor's words: Devin Oncall 'groups and deduplicates alerts' and escalates 'with the severity, suspected root cause, and recommended next step'. No page read describes choosing the right responder. Teams and Enterprise plans only. Not measured.",
+      "source": "https://devin.ai/oncall",
+      "sources": [
+        "https://docs.devin.ai/product-guides/devin-oncall"
+      ]
+    }
+  ],
+  "created": "2026-12-29",
+  "updated": "2026-12-29",
+  "version": 1
+}
