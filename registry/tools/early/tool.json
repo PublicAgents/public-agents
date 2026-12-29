@@ -1,0 +1,63 @@
+{
+  "$schema": "https://public-agents.com/schemas/tool.schema.json",
+  "schemaVersion": 1,
+  "slug": "early",
+  "name": "Early Release Guard",
+  "kind": "service",
+  "status": "active",
+  "summary": "Looks for bugs in a customer's GitHub projects and, when an authorized person asks, opens a draft pull request with a fix and tests. One job is claimed, writing tests. Four of its bot's five public fix pull requests carry tests, and those four were measured: each has a test that failed on the unfixed code and passed on the fix. The vendor chose those four, and they come from one project. Its rate of false findings is not known. No price is published.",
+  "vendor": {
+    "name": "Early Technologies",
+    "url": "https://www.startearly.ai/",
+    "kind": "organization"
+  },
+  "pricing": "unknown",
+  "payments": {
+    "machinePayable": false,
+    "protocols": [],
+    "methods": [
+      "card"
+    ],
+    "humanBilling": "unknown",
+    "priceList": "https://www.startearly.ai/pricing-early/",
+    "notes": "2026-12-29: Team and Enterprise plans are described without a price; both lead to a demo. The terms name credit card, debit card or bank account through an online payment processor."
+  },
+  "agentAccess": {
+    "noAccountNeeded": false,
+    "auth": "other",
+    "notes": "The product was not run. Access is by demo or pilot, setup connects the customer's GitHub, and an authorized person starts each fix. No MCP server or public API is described on the pages read. The public pull requests can be read and run by anyone."
+  },
+  "surfaces": {
+    "homepage": "https://www.startearly.ai/release-guard/",
+    "docs": "https://www.startearly.ai/faqs/",
+    "llmsTxt": "https://www.startearly.ai/llms.txt",
+    "skills": [],
+    "mcp": null,
+    "api": null,
+    "openapi": null,
+    "source": null
+  },
+  "social": {
+    "github": "earlyai"
+  },
+  "domains": [
+    "startearly.ai",
+    "www.startearly.ai"
+  ],
+  "jobs": [
+    {
+      "job": "eng.write-tests",
+      "summary": "Vendor's words: it 'implements a fix, adds tests for the affected behavior'. Measured on the four of its bot's five public fixes that carry tests: each has a test that failed on the unfixed code and passed on the fix. The fifth, for PHP, has no test. The vendor chose what to publish.",
+      "source": "https://www.startearly.ai/post/introducing-fix-prs/",
+      "sources": [
+        "https://www.startearly.ai/release-guard/",
+        "https://www.startearly.ai/post/ai-bug-fixing-verified-repair/"
+      ]
+    }
+  ],
+  "maintainers": [],
+  "provenance": "third-party",
+  "created": "2026-12-29",
+  "updated": "2026-12-29",
+  "version": 1
+}
