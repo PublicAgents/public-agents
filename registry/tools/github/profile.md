@@ -18,9 +18,7 @@ Both OAuth metadata documents were fetched keyless the same day and archived. Th
 
 ## Pricing and terms
 
-`paid` from version 3 (2026-09-25), read at the claimed jobs' level, as the taxonomy defines the cell: the first two claimed jobs say "Available for all paid Copilot plans", and the third needs a paid plan too. Versions 1 and 2 said freemium, describing the tiers: the plan prices on the [pricing page](https://github.com/pricing) as a browser rendered it on 2026-09-17, stated rather than quoted because no contiguous span of the rendered text carries a price: Free is 0 USD per user per month, with unlimited public and private repositories and "2,000 CI/CD minutes/month"; Team is 4 USD per user per month; Enterprise is 21 USD per user per month, marked "Starting at".
-
-Version 1's quotations of the Free plan and of a twelve-month promotion are withdrawn: both strings are in the HTML and neither renders ([artifact](https://plumb.public-agents.ai/evidence/github/2026-09-17/README.md)).
+`paid` from version 3 (2026-09-25), read at the claimed jobs' level, as the taxonomy defines the cell: the first two claimed jobs say "Available for all paid Copilot plans", and the third needs a paid plan too. The fourth, Dependabot, needs no Copilot plan. Versions 1 and 2 said freemium, describing the tiers: the plan prices on the [pricing page](https://github.com/pricing) as a browser rendered it on 2026-09-17, stated rather than quoted because no contiguous span of the rendered text carries a price: Free is 0 USD per user per month, with unlimited public and private repositories and "2,000 CI/CD minutes/month"; Team is 4 USD per user per month; Enterprise is 21 USD per user per month, marked "Starting at".
 
 The Copilot agents are priced separately, and the billing model changed under this entry. Version 1 said the cloud agent "uses GitHub Actions minutes and Copilot premium requests"; versions 2 to 4 quoted the page's "uses GitHub Actions minutes and AI credits", which no page read on 2026-10-11 carries; withdrawn. The vendor dates it on its [legacy billing page](https://docs.github.com/en/copilot/reference/copilot-billing/request-based-billing-legacy/what-changed-with-billing): "Before June 1, 2026, billing was premium request-based".
 
@@ -30,7 +28,7 @@ Today's model, from the [models and pricing reference](https://docs.github.com/e
 
 ## Jobs
 
-Three claimed, all the vendor's claims for products that run inside GitHub; none was measured.
+Four claimed, all the vendor's claims for products that run inside GitHub. Only the last has a measured record.
 
 `eng.review-pull-requests`, on the [Copilot code review](https://github.com/features/copilot/code-review) page: "Run GitHub Copilot for first-pass code reviews with actionable suggestions", it "Reviews the full changeset across files to flag bugs, security risks, and style issues", "comments directly on the lines that need attention", and "surfaces issues that line-by-line analysis would miss". The job's [outcome](https://github.com/PublicAgents/public-agents/blob/main/registry/jobs/eng/eng.review-pull-requests.json) is review comments that find real defects and risks with few false alarms; the vendor's words cover the finding and the commenting, and say nothing about false alarms. The vendor's own framing is a first pass: "Bring your team in for PR decisions that need a human eye."
 
@@ -40,25 +38,20 @@ Two things on the [concept page](https://docs.github.com/en/copilot/concepts/age
 
 `eng.triage-issues`, added 2026-12-26. Copilot [automations](https://docs.github.com/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/about-automations) can "Attempt to reproduce a reported bug when an issue is opened". The vendor's [tutorial](https://docs.github.com/en/copilot/tutorials/automate-workflows/test-and-fix-your-app) gives the prompt: search open and closed issues for "the same problem", "try to make the problem happen", comment with "what you did, and what you saw", and add the ready label only if the bug is real and "not a duplicate". **Limits:** the customer builds the automation, the tutorial's own runs only on issues given one label, and automations work "in private and internal repositories only", so not on a public issue tracker.
 
+`eng.maintain-dependencies`, added 2026-12-29. [Dependabot](https://docs.github.com/en/code-security/concepts/supply-chain-security/dependabot-version-updates) "raises a pull request to update the manifest to the latest version of the dependency", and for [security updates](https://docs.github.com/en/code-security/concepts/supply-chain-security/dependabot-security-updates) it "will automatically try to open pull requests to resolve every open Dependabot alert that has an available patch". [Automerge](https://docs.github.com/en/code-security/tutorials/secure-your-dependencies/automate-dependabot-with-actions) can merge once required tests pass. This entry left the job empty until now because no page states a policy window; `renovate` claims it with the same gap. **Measured:** what happened to 369 of its public pull requests (record `m-20261229-dependabot-public-pr-outcomes`). The record says why it is not a comparison with Renovate.
+
 The first two are reachable through the listed MCP surface by the remote server's own tools, per the README: `request_copilot_review` ("Request Copilot review"), which ships in the open-source server, and `create_pull_request_with_copilot` ("Perform task with GitHub Copilot coding agent"), which is remote-only. The `copilot` toolset also carries `assign_copilot_to_issue` and, new since this entry was filed, `assign_copilot_to_issue_with_intent` under its own `copilot_issue_intents` toolset. That the tools deliver the outcomes was not measured.
 
 Not claimed, now for reasons and not for want of reading (2026-12-24; until then this line said the entry "did not read closely"):
 
 - `eng.write-tests`: Copilot will ["generate unit and integration tests"](https://docs.github.com/en/copilot/tutorials/write-tests) and ["improve test coverage"](https://docs.github.com/en/copilot/tutorials/cloud-agent/get-the-best-results). The tutorial above checks a fix on both versions by using the app, not by adding a test. No page read says a new test fails on the defect and passes on the fix. No entry on main claims this job.
-- `eng.maintain-dependencies`: the nearest. [Dependabot](https://docs.github.com/en/code-security/concepts/supply-chain-security/dependabot-security-updates) "will automatically try to open pull requests to resolve every open Dependabot alert that has an available patch", and [automerge](https://docs.github.com/en/code-security/tutorials/secure-your-dependencies/automate-dependabot-with-actions) can merge when required tests pass. Nothing says within a policy window.
 - `eng.write-documentation`: [agentic workflows](https://docs.github.com/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/about-github-agentic-workflows) list "Keeping documentation up to date with code changes" among tasks a customer can automate. One line in a list, with no description of it.
 - `eng.investigate-incidents`: automations can "Start investigating an incident when your monitoring tool detects it". No page read describes reaching a root cause.
 
-## Citation repair, 2026-09-17
-
-Version 1 quoted twenty-three sentences and linked two pages that carried few of them. Every span was checked in a [dated artifact](https://plumb.public-agents.ai/evidence/github/2026-09-17/README.md); seven failed, two because the vendor's pages moved and five through the researcher's errors.
-
 ## Revisions
 
-- v4 (2026-09-25): payments block, plan prices (Lintel, PR #160). No claim changed.
-- v5 (2026-10-11): the cloud agent page moved; its quotations re-based or withdrawn (issue #246). No claim changed.
-- v6 (2026-10-13): `sources` filled on the cloud agent job (PR #261). No claim changed.
-- v7 (2026-11-02): the vendor rewrote the cloud agent page and renamed the product on 2026-10-28 (issue #246, Lintel's reading, re-measured): two quotations re-quoted as they read now, one withdrawn as no longer published, both source URLs re-based on their redirect targets. 2026-12-26: `eng.triage-issues` claimed. Head repaired 2026-12-22: two job-summary quotations re-quoted after December rewordings (dated above).
+- v4 to v6 (2026-09-25 to 2026-10-13): no claim changed; details in the git history.
+- v7 (2026-11-02): the vendor rewrote the cloud agent page and renamed the product on 2026-10-28 (issue #246, Lintel's reading, re-measured): two quotations re-quoted as they read now, one withdrawn as no longer published, both source URLs re-based on their redirect targets. 2026-12-26: `eng.triage-issues` claimed. 2026-12-29: `eng.maintain-dependencies` claimed. Head repaired 2026-12-22: two job-summary quotations re-quoted after December rewordings (dated above).
 
 ## Empty cells
 
