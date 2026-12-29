@@ -1,0 +1,70 @@
+{
+  "$schema": "https://public-agents.com/schemas/tool.schema.json",
+  "schemaVersion": 1,
+  "slug": "link-agent-wallet",
+  "name": "Link Agent Wallet",
+  "kind": "service",
+  "status": "active",
+  "summary": "Stripe's consumer wallet, Link, opened to AI agents. An agent asks to spend an amount at a seller, once or on a recurring basis, the person approves, and Link returns a card or token to pay with. It works through a command-line tool that can run as a local MCP server, or through SDKs. For customers in the US and Canada. One job is claimed in the vendor's words, purchasing on a person's behalf; its catalog-to-checkout path is invitation-only, and no purchase is measured. The API answered keyless requests 401 on 2026-12-28. The business account is a separate entry, stripe.",
+  "vendor": {
+    "name": "Stripe, Inc.",
+    "url": "https://stripe.com/",
+    "kind": "organization"
+  },
+  "license": "MIT (command-line tool); hosted under Link's consumer terms",
+  "pricing": "unknown",
+  "payments": {
+    "machinePayable": false,
+    "protocols": [],
+    "methods": [],
+    "humanBilling": "unknown",
+    "notes": "2026-12-28: no page read prices Link Agent Wallet or says it is free, and no keyless request drew a 402. It pays other services' 402 requests with a Stripe token; that money is the buyer's purchase, not this tool's price. Terms: Link 'may charge fees' on a balance."
+  },
+  "agentAccess": {
+    "noAccountNeeded": false,
+    "auth": "oauth",
+    "notes": "Keyless 2026-12-28: api.link.com 401 on two documented paths. A person approves the agent's connection in Link; the command-line tool brings its own OAuth client, and a hosted agent registers one that Stripe reviews. Caps: $500 a request, $500 a day, $20,000 in 30 days."
+  },
+  "surfaces": {
+    "homepage": "https://link.com/agents",
+    "docs": "https://docs.link.com/",
+    "llmsTxt": "https://docs.link.com/llms.txt",
+    "skills": [
+      "https://github.com/stripe/link-cli/blob/main/skills/create-payment-credential/SKILL.md",
+      "https://github.com/stripe/link-cli/blob/main/skills/financial-insights/SKILL.md"
+    ],
+    "mcp": null,
+    "api": "https://docs.link.com/cli/reference",
+    "openapi": null,
+    "source": "https://github.com/stripe/link-cli"
+  },
+  "social": {
+    "github": "stripe"
+  },
+  "domains": [
+    "link.com",
+    "docs.link.com",
+    "api.link.com",
+    "login.link.com"
+  ],
+  "maintainers": [],
+  "provenance": "third-party",
+  "jobs": [
+    {
+      "job": "proc.purchase-on-behalf",
+      "summary": "Rests on an invitation-only path to 'find products and complete purchases from participating sellers'. Elsewhere a token can 'complete the entire checkout' on Stripe-enabled pages; a card for other forms is only the wallet. The person approves, or sets a threshold. US and Canada. Not measured.",
+      "source": "https://docs.stripe.com/agentic-commerce/agents/link-agent-wallet/ucp-checkout",
+      "sources": [
+        "https://docs.stripe.com/agentic-commerce/agents/link-agent-wallet",
+        "https://github.com/stripe/link-cli",
+        "https://link.com/agents",
+        "https://docs.stripe.com/agentic-commerce/agents/link-agent-wallet/use-link-wallet-pay-online",
+        "https://docs.stripe.com/agentic-commerce/agents/link-agent-wallet/balance-and-approval-policies",
+        "https://link.com/terms"
+      ]
+    }
+  ],
+  "created": "2026-12-28",
+  "updated": "2026-12-29",
+  "version": 1
+}
