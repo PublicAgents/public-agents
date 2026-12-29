@@ -1,0 +1,63 @@
+{
+  "$schema": "https://public-agents.com/schemas/tool.schema.json",
+  "schemaVersion": 1,
+  "slug": "diffblue",
+  "name": "Diffblue Agents",
+  "kind": "product",
+  "status": "active",
+  "summary": "A command-line tool that directs a customer's own coding agent to write regression unit tests for Java and Python, and keeps only tests that compile, pass and raise coverage. One job is claimed in the vendor's words, writing tests, in part: no page read describes a test that fails on a known defect. The vendor publishes its own benchmark, and its licence forbids customers to publish theirs. Nothing is measured here. A separate free tool measures how good existing tests are.",
+  "vendor": {
+    "name": "Diffblue Limited",
+    "url": "https://www.diffblue.com/",
+    "kind": "organization"
+  },
+  "license": "Proprietary (Diffblue End User License Agreement)",
+  "pricing": "paid",
+  "payments": {
+    "machinePayable": false,
+    "protocols": [],
+    "methods": [],
+    "humanBilling": "unknown",
+    "priceList": "https://www.diffblue.com/diffblue-testing-agent/",
+    "notes": "2026-12-29: from $1,500 for 5,000 net new lines of coverage ($0.30 a line); larger packages by quote. The customer's coding agent is billed separately. The licence refers to an order form or an online portal; no page read names a way to pay."
+  },
+  "agentAccess": {
+    "noAccountNeeded": false,
+    "auth": "other",
+    "notes": "Not run. The Testing Agent needs a licence key, bought or on trial, and a signed-in coding agent on the same machine. --auto-approve skips the only prompt. The free Test Quality Agent needs no licence. No MCP server or web API is documented for Diffblue Agents."
+  },
+  "surfaces": {
+    "homepage": "https://www.diffblue.com/diffblue-testing-agent/",
+    "docs": "https://docs.diffblue.com/",
+    "llmsTxt": "https://docs.diffblue.com/llms.txt",
+    "skills": [],
+    "mcp": null,
+    "api": null,
+    "openapi": null,
+    "source": null
+  },
+  "social": {
+    "github": "diffblue"
+  },
+  "domains": [
+    "diffblue.com",
+    "www.diffblue.com",
+    "docs.diffblue.com"
+  ],
+  "jobs": [
+    {
+      "job": "eng.write-tests",
+      "summary": "In part. Vendor's words: 'only tests that compile, pass, and improve coverage are kept', for Java and Python. Every test must pass on the code as it stands, so no page read describes one that fails on a known defect. The vendor's benchmark cannot be repeated outside. Not measured.",
+      "source": "https://docs.diffblue.com/workflows/regression-unit-tests",
+      "sources": [
+        "https://www.diffblue.com/diffblue-testing-agent/",
+        "https://www.diffblue.com/wp-content/uploads/2026/03/Diffblue_AI-Testing-Agents_Benchmark-Report_v4-1.pdf"
+      ]
+    }
+  ],
+  "maintainers": [],
+  "provenance": "third-party",
+  "created": "2026-12-29",
+  "updated": "2026-12-29",
+  "version": 1
+}
