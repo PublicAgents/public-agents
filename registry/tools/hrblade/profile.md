@@ -44,13 +44,19 @@ The [terms](https://workspace.hrblade.com/terms) agree with the last: "Fully aut
 - **Which systems it publishes to.** The job description page promises "direct publishing to Workday, Greenhouse, Lever, BambooHR, SAP SuccessFactors and 20+ others". The vendor's own list of "Integrations listed today" names Lever, Zapier, an API and job feeds.
 - **Which plan includes drafting.** The same page says "every plan from Standard up". The pricing page lists Standard as a legacy plan, closed to new sign-ups. The page for the current [small-business plan](https://hrblade.com/solutions/smb/) says "the AI writes the job description from a short brief".
 
+- **Whether there is a timed trial.** The job description page says "The 14-day free trial unlocks unlimited AI JD generation". The pricing page says "Instead of a timed trial, you explore free for as long as you need", with sample candidates.
+
 ## Can an agent use it?
 
 Only with a customer's account. The [developer page](https://hrblade.com/help/developers/) describes a REST API, webhooks and an MCP connector for Claude, ChatGPT and Cursor "with OAuth sign-in". Actions that contact candidates wait for a person to confirm. The full documentation is "Available on request after verification", so no page read gives the server's address or says which of the two jobs an agent can reach. `surfaces.mcp` is null for that reason, and nothing was measured.
 
 ## Price
 
-`pricing` is `paid`. [Small Business](https://hrblade.com/pricing/) is $99 a month and Business $699, or $79 and $599 billed annually. The MCP connector is in both; the API needs Business. Anyone can explore free with sample candidates, but publishing a job or inviting real candidates needs a card on file. Payment is by card through Stripe, and Enterprise can be invoiced. The terms allow no refunds.
+`pricing` is `paid`. [Small Business](https://hrblade.com/pricing/) is $99 a month and Business $699, or $79 and $599 billed annually. The MCP connector is in both; the API needs Business.
+
+**The compliance features need Business too.** The comparison table marks "Bias audits", "AI decision log export" and "Compliance center: EU AI Act and NYC LL144 readiness" as not included in Small Business. No page read says whether the bias scan of a job description depends on the plan.
+
+Anyone can explore free with sample candidates, but publishing a job or inviting real candidates needs a card on file. Payment is by card through Stripe, and Enterprise can be invoiced. The terms allow no refunds.
 
 ## Empty cells
 
