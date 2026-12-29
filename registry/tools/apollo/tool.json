@@ -26,7 +26,7 @@
   "agentAccess": {
     "noAccountNeeded": false,
     "auth": "oauth",
-    "notes": "Keyless 2026-12-28: MCP initialize and tools/list 401 with a challenge naming the resource metadata; the REST API 422, key required. MCP works on free plans by OAuth, or with a master API key. People search on a free plan needs a work email address."
+    "notes": "Keyless 2026-12-28: MCP initialize and tools/list 401 with a challenge naming the resource metadata; the REST API 422, key required. MCP works on free plans by OAuth, or with a master API key. Searching or enriching over MCP on a free plan needs a work email address."
   },
   "surfaces": {
     "homepage": "https://www.apollo.io/",
@@ -73,7 +73,7 @@
     },
     {
       "job": "sales.draft-outreach",
-      "summary": "Vendor's words: it can 'generate subjects, email copy, and personalized openers' from research on the prospect. English only; at most fifty emails a day per person. Over MCP the agent writes and Apollo sends. No reply or edit rate with a method was found. Not measured.",
+      "summary": "Vendor's words: it can 'generate subjects, email copy, and personalized openers' from research on the prospect. English only; at most fifty AI drafts in 24 hours per person. Over MCP the agent writes and Apollo sends. No reply or edit rate with a method was found. Not measured.",
       "source": "https://knowledge.apollo.io/hc/en-us/articles/15396174946445-Use-the-Writing-Assistant-to-Compose-Emails",
       "sources": [
         "https://docs.apollo.io/docs/apollo-mcp"
@@ -81,7 +81,7 @@
     },
     {
       "job": "sales.summarize-calls",
-      "summary": "Vendor's words: a summary 'with details such as the call outcome, next steps, and objections'. Zoom, Google Meet and Teams recordings, or calls imported from Gong. An agent can fetch insights and transcripts over MCP. Accuracy not published on the pages read. Not measured.",
+      "summary": "Vendor's words: a summary 'with details such as the call outcome, next steps, and objections'. Zoom, Google Meet and Teams recordings, or calls imported from Gong; dialer calls on the top plan only. Agents can fetch insights and transcripts over MCP. No accuracy figure was found. Not measured.",
       "source": "https://knowledge.apollo.io/hc/en-us/articles/47164587707917-Conversations-Overview",
       "sources": [
         "https://docs.apollo.io/docs/apollo-mcp"
@@ -94,6 +94,6 @@
     }
   ],
   "created": "2026-12-28",
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "version": 1
 }
