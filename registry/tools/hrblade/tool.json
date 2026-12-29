@@ -1,0 +1,68 @@
+{
+  "$schema": "https://public-agents.com/schemas/tool.schema.json",
+  "schemaVersion": 1,
+  "slug": "hrblade",
+  "name": "HRBlade",
+  "kind": "service",
+  "status": "active",
+  "summary": "Hiring software for small and mid-sized companies: it drafts job descriptions, screens applicants, runs first interviews by video, phone or chat, and includes an applicant tracking system. Two jobs are claimed in the vendor's words, drafting job descriptions and screening applications; neither is measured. The vendor's pages disagree on whether the AI rejects applicants by itself; its terms say full automation is off by default. An MCP connector is sold, but its address is not published.",
+  "vendor": {
+    "name": "AMISCON GLOBAL S.L. (HRBlade)",
+    "url": "https://hrblade.com/",
+    "kind": "organization"
+  },
+  "pricing": "paid",
+  "payments": {
+    "machinePayable": false,
+    "protocols": [],
+    "methods": [
+      "card",
+      "invoice"
+    ],
+    "humanBilling": "card-on-file",
+    "priceList": "https://hrblade.com/pricing/",
+    "notes": "2026-12-29: cards through Stripe, in USD or EUR; Enterprise contracts can be invoiced. $99 or $699 a month. Exploring with sample candidates needs no card; going live does, and the first charge comes 24 hours after the card is added. No refunds."
+  },
+  "agentAccess": {
+    "noAccountNeeded": false,
+    "auth": "oauth",
+    "notes": "Not measured: no page read publishes the MCP server's address. The vendor describes an MCP connector with OAuth sign-in on every current plan, and a REST API with scoped keys from the Business plan. Full developer documentation is given on request after verification."
+  },
+  "surfaces": {
+    "homepage": "https://hrblade.com/",
+    "docs": "https://hrblade.com/help/developers/",
+    "llmsTxt": "https://hrblade.com/llms.txt",
+    "skills": [],
+    "mcp": null,
+    "api": null,
+    "openapi": null,
+    "source": null
+  },
+  "domains": [
+    "hrblade.com",
+    "workspace.hrblade.com"
+  ],
+  "jobs": [
+    {
+      "job": "hr.draft-job-descriptions",
+      "summary": "Vendor's words: it 'Drafts role-fit JDs from a one-line brief', and 'Every draft scanned for biased language, ageist phrases and exclusionary qualifications'. The scan is its own check; no page read shows a draft passing a customer's review or how many edits it needs. Not measured.",
+      "source": "https://hrblade.com/job-descriptions/",
+      "sources": [
+        "https://hrblade.com/solutions/smb/"
+      ]
+    },
+    {
+      "job": "hr.screen-applications",
+      "summary": "Vendor's words: 'AI ranks each CV against the role with a per-criterion breakdown'. A person confirms or dismisses each proposed rejection unless the customer turns on full automation. Bias tests are described; no result is published on the pages read. Not measured.",
+      "source": "https://hrblade.com/ai-screening/",
+      "sources": [
+        "https://hrblade.com/ai-transparency/"
+      ]
+    }
+  ],
+  "maintainers": [],
+  "provenance": "third-party",
+  "created": "2026-12-29",
+  "updated": "2026-12-29",
+  "version": 1
+}
