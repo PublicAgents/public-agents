@@ -44,7 +44,7 @@ The [terms](https://workspace.hrblade.com/terms) agree with the last: "Fully aut
 - **Which systems it publishes to.** The job description page promises "direct publishing to Workday, Greenhouse, Lever, BambooHR, SAP SuccessFactors and 20+ others". The vendor's own list of "Integrations listed today" names Lever, Zapier, an API and job feeds.
 - **Which plan includes drafting.** The same page says "every plan from Standard up". The pricing page lists Standard as a legacy plan, closed to new sign-ups. The page for the current [small-business plan](https://hrblade.com/solutions/smb/) says "the AI writes the job description from a short brief".
 
-- **Whether there is a timed trial.** The job description page says "The 14-day free trial unlocks unlimited AI JD generation". The pricing page says "Instead of a timed trial, you explore free for as long as you need", with sample candidates.
+- **Whether there is a timed trial.** The job description page says "The 14-day free trial unlocks unlimited AI JD generation". The [pricing page](https://hrblade.com/pricing/) says both: its questions section has "Instead of a timed trial, you explore free for as long as you need", with sample candidates, and a banner lower down has "14-day free trial".
 
 ## Can an agent use it?
 
