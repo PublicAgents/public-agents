@@ -1,0 +1,87 @@
+{
+  "$schema": "https://public-agents.com/schemas/tool.schema.json",
+  "schemaVersion": 1,
+  "slug": "codex",
+  "name": "Codex",
+  "kind": "service",
+  "status": "active",
+  "summary": "OpenAI's coding agent. It works in the ChatGPT apps, a terminal, an editor or the cloud, reviews pull requests, and checks security fixes with tests. Five jobs are claimed in the vendor's words. One has a measured record: what happened to 335 public pull requests from its branches. The command-line tool is open source (Apache-2.0). Other programs drive it through an SDK, with a ChatGPT sign-in, an access token or an API key.",
+  "vendor": {
+    "name": "OpenAI",
+    "url": "https://openai.com/",
+    "kind": "organization"
+  },
+  "pricing": "freemium",
+  "payments": {
+    "machinePayable": false,
+    "protocols": [],
+    "methods": [
+      "card",
+      "invoice"
+    ],
+    "humanBilling": "card-on-file",
+    "priceList": "https://learn.chatgpt.com/docs/pricing",
+    "notes": "2026-12-30: Free includes one model in the desktop app; the cloud, the command line and code review start at Plus, $20 a month. ChatGPT plans take 'any major credit card'; Enterprise can be invoiced. Prepaid credits extend some plans. API-key use is billed at API prices."
+  },
+  "agentAccess": {
+    "noAccountNeeded": false,
+    "auth": "api-key",
+    "notes": "The docs name two sign-ins: ChatGPT, or an API key for local use. Business and Enterprise can issue access tokens for unattended runs. Codex cloud requires ChatGPT. The vendor removed the command that ran Codex as an MCP server. Read from the docs on 2026-12-30, not tried."
+  },
+  "surfaces": {
+    "homepage": "https://openai.com/codex/",
+    "docs": "https://learn.chatgpt.com/docs/codex-sdk",
+    "llmsTxt": "https://learn.chatgpt.com/docs/llms.txt",
+    "skills": [],
+    "mcp": null,
+    "api": null,
+    "openapi": null,
+    "source": "https://github.com/openai/codex"
+  },
+  "domains": [
+    "openai.com",
+    "learn.chatgpt.com",
+    "chatgpt.com"
+  ],
+  "maintainers": [],
+  "provenance": "third-party",
+  "jobs": [
+    {
+      "job": "eng.implement-scoped-changes",
+      "summary": "Vendor's words: give it 'a scoped issue' and get 'an implementation, tests, documentation, and a reviewable change with evidence for each acceptance criterion'. An independent count of public pull requests from its branches is on record. Merged does not mean reviewed. Tests were not measured.",
+      "source": "https://learn.chatgpt.com/use-cases/issue-to-tested-pr",
+      "sources": [
+        "https://learn.chatgpt.com/docs/cloud"
+      ]
+    },
+    {
+      "job": "eng.review-pull-requests",
+      "summary": "Vendor's words: it 'reviews the pull request diff, follows your repository guidance, and posts a standard GitHub code review focused on serious issues'. It flags 'only P0 and P1 issues'. No page read gives a rate of false alarms. Plus and up. Not measured.",
+      "source": "https://learn.chatgpt.com/docs/third-party/github",
+      "sources": [
+        "https://learn.chatgpt.com/docs/pricing"
+      ]
+    },
+    {
+      "job": "eng.write-tests",
+      "summary": "Claimed in part. Vendor's words, for security fixes: 'When it can run a regression test, it checks that the test fails before the fix and passes after it.' Its incident guide asks for the same. No page read says coverage of the changed code rises. Not measured.",
+      "source": "https://learn.chatgpt.com/docs/security/plugin/fix-findings",
+      "sources": [
+        "https://learn.chatgpt.com/use-cases/incident-to-tested-fix"
+      ]
+    },
+    {
+      "job": "eng.investigate-incidents",
+      "summary": "Vendor's words: 'Investigate the evidence, reproduce a supported code defect, and return a focused patch'. A person prepares the logs and traces, and the guide says not to 'claim a confirmed root cause' without evidence. No page read says how often a responder confirms one. Not measured.",
+      "source": "https://learn.chatgpt.com/use-cases/incident-to-tested-fix"
+    },
+    {
+      "job": "eng.write-documentation",
+      "summary": "Vendor's words: 'compare source code changes, public docs, release notes, and PR context, then draft focused documentation updates with verification steps before publishing'. The vendor publishes the prompt; a person starts it. No page read says whether readers find what they need. Not measured.",
+      "source": "https://learn.chatgpt.com/use-cases/update-documentation"
+    }
+  ],
+  "created": "2026-12-30",
+  "updated": "2026-12-30",
+  "version": 1
+}
