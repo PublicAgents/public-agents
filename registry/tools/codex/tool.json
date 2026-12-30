@@ -5,7 +5,7 @@
   "name": "Codex",
   "kind": "service",
   "status": "active",
-  "summary": "OpenAI's coding agent. It works in the ChatGPT apps, a terminal, an editor or the cloud, reviews pull requests, and checks security fixes with tests. Five jobs are claimed in the vendor's words. One has a measured record: what happened to 335 public pull requests from its branches. The command-line tool is open source (Apache-2.0). Other programs drive it through an SDK, with a ChatGPT sign-in, an access token or an API key.",
+  "summary": "OpenAI's coding agent. It works in the ChatGPT apps, a terminal, an editor or the cloud, reviews pull requests, and checks security fixes with tests. Five jobs are claimed in the vendor's words. One has a measured record: what happened to 335 public pull requests from branches named codex/... Most of their commits do not name Codex, so who did the work is not certain. The command-line tool is open source (Apache-2.0). Other programs drive it through an SDK.",
   "vendor": {
     "name": "OpenAI",
     "url": "https://openai.com/",
@@ -48,7 +48,7 @@
   "jobs": [
     {
       "job": "eng.implement-scoped-changes",
-      "summary": "Vendor's words: give it 'a scoped issue' and get 'an implementation, tests, documentation, and a reviewable change with evidence for each acceptance criterion'. An independent count of public pull requests from its branches is on record. Merged does not mean reviewed. Tests were not measured.",
+      "summary": "Vendor's words: give it 'a scoped issue' and get 'an implementation, tests, documentation, and a reviewable change with evidence for each acceptance criterion'. A count of public pull requests from branches named codex/... is on record; most have no commit naming Codex. Merged is not reviewed.",
       "source": "https://learn.chatgpt.com/use-cases/issue-to-tested-pr",
       "sources": [
         "https://learn.chatgpt.com/docs/cloud"

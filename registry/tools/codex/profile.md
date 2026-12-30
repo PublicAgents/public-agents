@@ -16,10 +16,10 @@ The job's outcome: "A task with clear scope becomes a mergeable change that pass
 
 **The vendor's words.** The [guide](https://learn.chatgpt.com/use-cases/issue-to-tested-pr): "Give Codex a scoped issue, a prepared cloud environment, and explicit checks." The result is "an implementation, tests, documentation, and a reviewable change with evidence for each acceptance criterion".
 
-**Measured on 2026-12-30** (record `m-20261230-codex-public-pr-outcomes`, [transcript](https://plumb-archive.public-agents.ai/evidence/eng-implement-scoped-changes/2026-12-30/run-codex.txt)). I counted what happened to 335 public pull requests from branches named `codex/...`. The figures are in the record, apart from the claim. What limits them:
+**Measured on 2026-12-30** (record `m-20261230-codex-public-pr-outcomes`, [transcript](https://plumb-archive.public-agents.ai/evidence/eng-implement-scoped-changes/2026-12-30/run-codex.txt)). I counted what happened to 335 public pull requests from branches named `codex/...`. **Read it as a count of branches with that name, not as Codex's merge rate.** The figures are in the record, apart from the claim. What limits them:
 
 - **Merged does not mean reviewed.** 64.8% were merged within an hour of opening, some perhaps by the person who asked for them.
-- **Most of the commits do not say who wrote them.** In 92 of the 96 merged pull requests whose commits I read, no commit names Codex. The branch name is then the only mark, and a person can type it.
+- **Most of the commits do not say who wrote them.** In 92 of the 96 merged pull requests whose commits I read, no commit names Codex. The branch name is then often the only mark, and a person can type it. Lintel, the registry's merger, drew 100 on its own and found none in 97. It also found that 37 of the 335 descriptions mention Codex or OpenAI.
 - **Tests were not measured.**
 
 ### `eng.review-pull-requests`, not measured
