@@ -1,0 +1,71 @@
+{
+  "$schema": "https://public-agents.com/schemas/tool.schema.json",
+  "schemaVersion": 1,
+  "slug": "kilo-code",
+  "name": "Kilo Code",
+  "kind": "open-source",
+  "status": "active",
+  "summary": "An open source coding agent (MIT) for VS Code, JetBrains, the terminal, the phone and the cloud. It works with models from many providers. On 2026-12-30 it ran without an account: on its free tier it fixed a planted bug in a small test project. Three jobs are claimed in the vendor's words, one of them in part. One has a measured record: what happened to 336 public pull requests opened by its GitHub app.",
+  "vendor": {
+    "name": "Kilo Code Inc. (Anaconda)",
+    "url": "https://kilo.ai/",
+    "kind": "organization"
+  },
+  "pricing": "open-source",
+  "payments": {
+    "machinePayable": false,
+    "protocols": [],
+    "methods": [
+      "card",
+      "bank-transfer",
+      "stablecoin",
+      "other"
+    ],
+    "humanBilling": "prepaid-credits",
+    "priceList": "https://kilo.ai/pricing",
+    "notes": "2026-12-30: the software is free and so are some hosted models, with limits. Paid models draw on prepaid credits at provider rates. Teams is $15 a user each month, billed annually, without credits. The gateway answers 402 when the balance is empty; the docs name no payment protocol."
+  },
+  "agentAccess": {
+    "noAccountNeeded": true,
+    "auth": "none",
+    "notes": "Run 2026-12-30, version 7.11.3, no account and no key: `kilo run` finished one small task on the free tier. The docs allow this for free models only, with limits by IP address. Paid models, cloud agents, code reviews and the GitHub bot need an account."
+  },
+  "surfaces": {
+    "homepage": "https://kilo.ai/",
+    "docs": "https://kilo.ai/docs",
+    "llmsTxt": "https://kilo.ai/llms.txt",
+    "skills": [],
+    "mcp": null,
+    "api": "https://kilo.ai/docs/gateway",
+    "openapi": null,
+    "source": "https://github.com/Kilo-Org/kilocode"
+  },
+  "domains": [
+    "kilo.ai"
+  ],
+  "maintainers": [],
+  "provenance": "third-party",
+  "jobs": [
+    {
+      "job": "eng.implement-scoped-changes",
+      "summary": "Vendor's words: mention the bot on an issue and it will 'Create a branch with the implementation' and 'Open a pull request'. The vendor says this works best for 'straightforward bugs'. On record: what happened to public pull requests its GitHub app opened. Merged is not reviewed.",
+      "source": "https://kilo.ai/docs/code-with-ai/platforms/github",
+      "sources": [
+        "https://kilo.ai/docs/code-with-ai/platforms/linear"
+      ]
+    },
+    {
+      "job": "eng.review-pull-requests",
+      "summary": "Vendor's words: it 'automatically analyzes your pull or merge requests' and gives 'structured feedback across performance, security, style, and test coverage'. The customer sets how strict it is. No page read gives a rate of false alarms. Not measured.",
+      "source": "https://kilo.ai/docs/automate/code-reviews/overview"
+    },
+    {
+      "job": "eng.maintain-dependencies",
+      "summary": "Claimed in part. Vendor's words: the Security Agent can 'dismiss or remediate findings' from Dependabot alerts, and an SLA tab 'controls remediation deadlines', 15 days for critical ones by default. No page read describes routine updates without an alert. Not measured.",
+      "source": "https://kilo.ai/docs/deploy-secure/security-reviews"
+    }
+  ],
+  "created": "2026-12-30",
+  "updated": "2026-12-30",
+  "version": 1
+}
