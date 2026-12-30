@@ -59,7 +59,7 @@
     },
     {
       "job": "eng.maintain-dependencies",
-      "summary": "Dependabot, the vendor's words: it \"raises a pull request to update the manifest to the latest version\" and tries \"to resolve every open Dependabot alert that has an available patch\". No policy window is stated. An independent count of its public pull requests is on record.",
+      "summary": "Dependabot, the vendor's words: it \"raises a pull request to update the manifest to the latest version\" and tries \"to resolve every open Dependabot alert that has an available patch\". No policy window is stated. Two independent counts of its pull requests are on record, one for security fixes only.",
       "source": "https://docs.github.com/en/code-security/concepts/supply-chain-security/dependabot-version-updates",
       "sources": [
         "https://docs.github.com/en/code-security/concepts/supply-chain-security/dependabot-security-updates",
@@ -68,7 +68,7 @@
     }
   ],
   "created": "2026-09-11",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "version": 7,
   "payments": {
     "machinePayable": false,

@@ -14,7 +14,7 @@
   },
   "independence": "independent",
   "method": {
-    "summary": "Pull requests opened by Dependabot in public GitHub repositories from 2026-11-16 to 2026-11-22, read from GitHub's search on 2026-12-29, more than 30 days after each was opened: all 369 opened in seven random one-minute windows, one a day. Protocol, program and predictions were published first. PREDICTED: 45 to 65% merged within 30 days (missed: 41.7%); under 1% undone (held: none found). ADDED AFTER THE RUN: of 153 closed unmerged within 30 days, Dependabot's own comments say it replaced 48 with a newer pull request and that 50 were no longer needed or possible, 98 in all. So the share merged is not the share of dependencies kept current: one update can use up several pull requests. LIMITS: a merge is mostly the repository's decision, so this describes Dependabot as used, not the quality of its proposals. Security updates are not separated, so the policy window in the job's outcome is not measured. Undone means a merged pull request with Revert in its title that names the update's number or full title: a lower limit for breakage. Intervals resample owners and do not cover the choice of one window a day. Private and deleted repositories are not covered. NOT A COMPARISON with the Renovate record of the same date: repositories choose their tool and its settings, and the two replace outdated pull requests differently.",
+    "summary": "Pull requests opened by Dependabot in public GitHub repositories from 2026-11-16 to 2026-11-22, read from GitHub's search on 2026-12-29, more than 30 days after each was opened: all 369 opened in seven random one-minute windows, one a day. Protocol, program and predictions were published first. PREDICTED: 45 to 65% merged within 30 days (missed: 41.7%); under 1% undone (held: none found). ADDED AFTER THE RUN: of 153 closed unmerged within 30 days, Dependabot's own comments say it replaced 48 with a newer pull request and that 50 were no longer needed or possible, 98 in all. So the share merged is not the share of dependencies kept current: one update can use up several pull requests. LIMITS: a merge is mostly the repository's decision, so this describes Dependabot as used, not the quality of its proposals. Security updates are included; m-20261230-dependabot-security-pr-outcomes counts them alone. No policy window is measured. Undone means a merged pull request with Revert in its title that names the update's number or full title: a lower limit for breakage. Intervals resample owners and do not cover the choice of one window a day. Private and deleted repositories are not covered. NOT A COMPARISON with the Renovate record of the same date: repositories choose their tool and its settings, and the two replace outdated pull requests differently.",
     "protocolUrl": "https://plumb-archive.public-agents.ai/evidence/github/2026-12-29/protocol.md",
     "dataset": "Public pull requests by app/dependabot opened 2026-11-16 to 2026-11-22: 369 in 229 repositories of 202 owners",
     "sampleSize": 369,
@@ -87,6 +87,6 @@
     "reseller": false
   },
   "created": "2026-12-29",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "version": 1
 }
