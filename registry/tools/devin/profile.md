@@ -37,7 +37,7 @@ Three things limit both:
 
 ### `it.triage-alerts`, not measured
 
-The [on-call page](https://devin.ai/oncall): it "groups and deduplicates alerts", and escalates "with the severity, suspected root cause, and recommended next step". For the right responder, the page shows an example skill, `ownership_structure`. It will "Resolve the owner of code paths, endpoints, services, alerts, dashboards and incidents", drawing on "CODEOWNERS, Datadog team: tags, PagerDuty schedules and 18 months of git history". In the example alert Devin writes "paging @checkout-oncall". This is a demonstration on a marketing page. The first version of this entry had missed it.
+The [on-call page](https://devin.ai/oncall): it "groups and deduplicates alerts", and escalates "with the severity, suspected root cause, and recommended next step". For the right responder, the page shows an example skill, `ownership_structure`. It will "Resolve the owner of code paths, endpoints, services, alerts, dashboards and incidents", drawing on "CODEOWNERS, Datadog team: tags, PagerDuty schedules and 18 months of git history". In the example alert Devin writes "paging @checkout-oncall". This is a demonstration on a marketing page. The docs say it more plainly for an older feature, [Auto-triage](https://docs.devin.ai/product-guides/auto-triage), which watches a Slack channel: it "intelligently deduplicates repeated reports and automatically routes issues to the right code owner". The page calls it "a legacy feature" and sends new users to Devin Oncall.
 
 ### `eng.maintain-dependencies`, not measured
 
@@ -45,7 +45,7 @@ The [dependency guide](https://docs.devin.ai/use-cases/gallery/scheduled-depende
 
 ### `eng.triage-issues`, in part, not measured
 
-Two [templates](https://docs.devin.ai/product-guides/automations) cover different parts. For a customer's ticket in Pylon, Devin "reproduces the bug, investigates the codebase, and reports findings for the support team". A weekly pass over a Linear backlog "closes stale and duplicate issues, flags untriaged ones, and fills in missing labels". No single template does all of it. No page read says that an issue is marked as not reproducible.
+Two [templates](https://docs.devin.ai/product-guides/automations) cover different parts. For a customer's ticket in Pylon, Devin "reproduces the bug, investigates the codebase, and reports findings for the support team". A weekly pass over a Linear backlog "closes stale and duplicate issues, flags untriaged ones, and fills in missing labels". For bugs reported in Slack, the older [Auto-triage](https://docs.devin.ai/product-guides/auto-triage) investigates, finds duplicates and tags the code owner. None of these does all of it. No page read says that an issue is marked as not reproducible.
 
 ## Read and left empty
 

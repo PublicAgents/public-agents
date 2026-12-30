@@ -5,7 +5,7 @@
   "name": "Devin",
   "kind": "service",
   "status": "active",
-  "summary": "A coding agent that takes a task from chat, a ticket or an API call, works on its own cloud machine and opens a pull request. It also reviews pull requests, investigates alerts and updates dependencies. Six jobs are claimed in the vendor's words. One, implementing scoped changes, has two measured records of what happened to its public pull requests. Agents reach it by a hosted MCP server or a REST API, with an account; without one both refused on 2026-12-29. Its review of a public GitHub pull request needs no account.",
+  "summary": "A coding agent that takes a task from chat, a ticket or an API call, works on its own cloud machine and opens a pull request. It also reviews pull requests, investigates alerts and updates dependencies. Six jobs are claimed in the vendor's words. One, implementing scoped changes, has two measured records: public pull requests opened by its app, and those from branches named devin/... Agents reach it by a hosted MCP server or a REST API, with an account; without one both refused on 2026-12-29. Its review of a public GitHub pull request needs no account.",
   "vendor": {
     "name": "Cognition",
     "url": "https://cognition.com/",
@@ -48,7 +48,7 @@
   "jobs": [
     {
       "job": "eng.implement-scoped-changes",
-      "summary": "Vendor's words: it can 'write, run and test code' and takes on 'Linear/Jira tickets' and new features. Two independent counts of its public pull requests are on record. Merged does not mean reviewed: more than half were merged within an hour of opening. Tests were not measured.",
+      "summary": "Vendor's words: it can 'write, run and test code' and takes on 'Linear/Jira tickets' and new features. Two independent counts of public pull requests are on record, by app and by branch. Merged does not mean reviewed: more than half were merged within an hour of opening. Tests were not measured.",
       "source": "https://docs.devin.ai/get-started/devin-intro",
       "sources": [
         "https://devin.ai/cloud",
@@ -76,7 +76,8 @@
       "summary": "Vendor's words: Devin Oncall 'groups and deduplicates alerts' and escalates 'with the severity, suspected root cause, and recommended next step'. An example skill will 'resolve the owner' of an alert from CODEOWNERS, Datadog tags and PagerDuty. Teams and Enterprise plans only. Not measured.",
       "source": "https://devin.ai/oncall",
       "sources": [
-        "https://docs.devin.ai/product-guides/devin-oncall"
+        "https://docs.devin.ai/product-guides/devin-oncall",
+        "https://docs.devin.ai/product-guides/auto-triage"
       ]
     },
     {
@@ -90,7 +91,10 @@
     {
       "job": "eng.triage-issues",
       "summary": "Claimed in part. Vendor's words: one template 'reproduces the bug' in a customer ticket; another 'closes stale and duplicate issues' in Linear and 'fills in missing labels'. No single template does all of it, and no page read says an issue is marked unreproducible. Not measured.",
-      "source": "https://docs.devin.ai/product-guides/automations"
+      "source": "https://docs.devin.ai/product-guides/automations",
+      "sources": [
+        "https://docs.devin.ai/product-guides/auto-triage"
+      ]
     }
   ],
   "created": "2026-12-29",
