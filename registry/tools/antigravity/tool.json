@@ -20,7 +20,7 @@
     ],
     "humanBilling": "prepaid-credits",
     "priceList": "https://antigravity.google/pricing/",
-    "notes": "2026-12-30: no 402 from the API. The individual plan costs $0, with a weekly quota; Google AI Pro is $19.99 a month and Ultra starts at $99.99. An API key is billed by use, usually from credits bought in advance. Pay-as-you-go for Workspace does the same and needs a card."
+    "notes": "2026-12-30: no 402 from the API. The individual plan costs $0, with a weekly quota; Google AI Pro is $19.99 a month, Ultra from $99.99. The API has a free tier with a quota; paid use is billed, usually from prepaid credits. Pay-as-you-go for Workspace also draws on credits and needs a card."
   },
   "agentAccess": {
     "noAccountNeeded": false,
@@ -33,7 +33,7 @@
     "llmsTxt": "https://antigravity.google/llms.txt",
     "skills": [],
     "mcp": null,
-    "api": "https://ai.google.dev/gemini-api/docs/antigravity-agent",
+    "api": "https://aistudio.google.com/docs/antigravity-agent",
     "openapi": null,
     "source": "https://github.com/google-antigravity/antigravity-sdk-python"
   },
@@ -75,11 +75,11 @@
     },
     {
       "job": "eng.triage-issues",
-      "summary": "Claimed in part. Vendor's words: an example prompt will 'triage new GitHub issues and label them by severity', and parallel agents investigate a backlog, 'checking reproduction steps'. Duplicates appear only in a customer's story. Not measured.",
+      "summary": "Claimed in part. Vendor's words: an example prompt will 'triage new GitHub issues and label them by severity', and parallel agents investigate a backlog, 'checking reproduction steps'. In Google's own account of one backlog, it closed '97 stale or duplicate bugs'. Not measured.",
       "source": "https://antigravity.google/docs/commands/automation/",
       "sources": [
         "https://antigravity.google/use-cases/tech-debt/",
-        "https://antigravity.google/use-cases/incident-triage/"
+        "https://antigravity.google/blog/gemini-4-argon-in-google-antigravity/"
       ]
     }
   ],

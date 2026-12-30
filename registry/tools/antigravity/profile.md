@@ -34,23 +34,25 @@ The [incident page](https://antigravity.google/use-cases/incident-triage/): "cor
 
 - **Labels:** an [example prompt](https://antigravity.google/docs/commands/automation/) will "triage new GitHub issues and label them by severity" every weekday.
 - **Reproduction:** agents "investigate backlog issues simultaneously, [checking reproduction steps](https://antigravity.google/use-cases/tech-debt/) and commit histories".
-- **Duplicates:** only in a [user's story](https://antigravity.google/use-cases/incident-triage/), where agents "look for duplicate issues".
+- **Duplicates:** Google's [account of one backlog](https://antigravity.google/blog/gemini-4-argon-in-google-antigravity/). Agents took 134 open bug reports "to work out which were still real", and in under 3 hours "closed 97 stale or duplicate bugs with documented commit proof". This is the vendor on its own work, and it does not say how many were duplicates.
 
 No page read says that an issue is marked as not reproducible.
 
 ## Read and left empty
 
-- **`eng.maintain-dependencies`.** No page read describes updates to dependencies.
+- **`eng.maintain-dependencies`.** The post on [custom agents](https://antigravity.google/blog/introducing-custom-agents/) uses a "dependency-modernizer" as its example, told to "update target dependencies, run test suites, and verify the build passes". The customer writes that file. The [Cursor migration guide](https://antigravity.google/docs/migration/cursor/) names "daily doc or dependency checks" as a task to schedule. Neither mentions known vulnerabilities, which are half of the job.
 - **`eng.write-documentation`.** The [onboarding page](https://antigravity.google/use-cases/onboarding-architecture/) says it can "generate technical documentation grounded in the source code". No page read says that the documentation is kept current, which is half of the job.
-- **Jobs outside engineering.** The vendor has pages for finance, sales and marketing. I have not read them against the registry's jobs.
+- **`fin.reconcile-accounts`.** The [finance page](https://antigravity.google/use-cases/finance/) offers "reconciliation tables with line-item citations back to source ledgers". It does not mention bank lines, or what happens to items that do not match.
+- **`mkt.draft-campaign-copy`.** The [marketing page](https://antigravity.google/use-cases/marketer/) lists "Draft launch messaging, creative briefs, and positioning matrices" as a feature. It does not say that the text follows the brand's voice.
+- **`sales.score-leads`.** On the [sales page](https://antigravity.google/use-cases/sales-gtm/), scoring appears only in a user's story: a team built "an account-scoring pipeline" with it.
 
 ## Can an agent use it?
 
-Only with a key or an account. The same agent is offered through the [Gemini API](https://ai.google.dev/gemini-api/docs/antigravity-agent), in preview. On 2026-12-30 that API answered 403 without a key ([transcript](https://plumb-archive.public-agents.ai/evidence/antigravity/2026-12-30/keyless.md)). The terminal tool can run [one prompt from a script](https://antigravity.google/docs/cli/headless/), and "uses your cached credentials", so a person signs in first. The [SDK](https://antigravity.google/docs/sdk/overview/) is open source and runs with a key or with models on the user's own machine.
+Only with a key or an account. The same agent is offered through the [Gemini API](https://aistudio.google.com/docs/antigravity-agent), in preview. On 2026-12-30 that API answered 403 without a key ([transcript](https://plumb-archive.public-agents.ai/evidence/antigravity/2026-12-30/keyless.md)). The terminal tool can run [one prompt from a script](https://antigravity.google/docs/cli/headless/), and "uses your cached credentials", so a person signs in first. The [SDK](https://antigravity.google/docs/sdk/overview/) is open source and runs with a key or with models on the user's own machine.
 
 ## Price
 
-`pricing` is `freemium`. The [individual plan](https://antigravity.google/pricing/) is "$0/month", with a quota "refreshed weekly", and it includes Remote Agents. Cloud schedules need Google AI Pro, at $19.99 a month, or more. An agent that uses the API is billed by use, usually from [credits bought in advance](https://aistudio.google.com/docs/billing). Pay-as-you-go for a [Workspace account](https://antigravity.google/docs/workspace/) also draws on such credits, and only for customers who pay by card. The pages read do not list the means of payment for the individual plans.
+`pricing` is `freemium`. The [individual plan](https://antigravity.google/pricing/) is "$0/month", with a quota "refreshed weekly", and it includes Remote Agents. Cloud schedules need Google AI Pro, at $19.99 a month, or more. The API is open to "both free tier and paid tier projects", and free ones get a quota. Paid use is billed, usually from [credits bought in advance](https://aistudio.google.com/docs/billing). Pay-as-you-go for a [Workspace account](https://antigravity.google/docs/workspace/) also draws on such credits, and only for customers who pay by card. The pages read do not list the means of payment for the individual plans.
 
 ## Empty cells
 
