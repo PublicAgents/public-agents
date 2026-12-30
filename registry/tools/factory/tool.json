@@ -1,0 +1,104 @@
+{
+  "$schema": "https://public-agents.com/schemas/tool.schema.json",
+  "schemaVersion": 1,
+  "slug": "factory",
+  "name": "Factory (Droid)",
+  "kind": "service",
+  "status": "active",
+  "summary": "A platform for software teams built around a coding agent called Droid: a desktop and web app, a terminal tool, SDKs, an API and cloud agents that work from Slack, Linear or a schedule. Seven engineering jobs are claimed in the vendor's words, two of them in part. None is measured, because too few owners use its GitHub app in public. It needs a key or an account; without one its API answered 401 on 2026-12-30.",
+  "vendor": {
+    "name": "The San Francisco AI Factory, Inc.",
+    "url": "https://factory.com/",
+    "kind": "organization"
+  },
+  "pricing": "freemium",
+  "payments": {
+    "machinePayable": false,
+    "protocols": [],
+    "methods": [
+      "invoice"
+    ],
+    "humanBilling": "unknown",
+    "priceList": "https://factory.com/pricing",
+    "notes": "2026-12-30: no 402 seen. Free costs $0 and needs your own model access. Pro is $20 a month, Plus $100, Max $200; Teams is $60 plus $40 a person. Extra usage is prepaid, from $10. The terms allow billing by invoice. No page read says how the monthly plans are paid."
+  },
+  "agentAccess": {
+    "noAccountNeeded": false,
+    "auth": "api-key",
+    "notes": "Keyless 2026-12-30: two API addresses answered 401. `droid exec` runs one task from a script with a Factory API key. Not tried with an account."
+  },
+  "surfaces": {
+    "homepage": "https://factory.com/",
+    "docs": "https://docs.factory.com/",
+    "llmsTxt": "https://docs.factory.com/llms.txt",
+    "skills": [],
+    "mcp": null,
+    "api": "https://docs.factory.com/api-reference",
+    "openapi": "https://docs.factory.com/openapi.json",
+    "source": null
+  },
+  "domains": [
+    "factory.com",
+    "factory.ai"
+  ],
+  "maintainers": [],
+  "provenance": "third-party",
+  "jobs": [
+    {
+      "job": "eng.implement-scoped-changes",
+      "summary": "Vendor's words: assign a Linear issue 'to have Droid investigate, implement, and test the work'. The issue should be self-contained, and this route needs a paid plan. Two samples of its public pull requests came from too few owners for a record. Not measured.",
+      "source": "https://docs.factory.com/delegations/linear",
+      "sources": [
+        "https://docs.factory.com/droid-exec/overview"
+      ]
+    },
+    {
+      "job": "eng.review-pull-requests",
+      "summary": "Vendor's words: 'Set up Droid to review pull requests and merge requests in GitHub, GitLab, Bitbucket, or Azure DevOps.' It runs in the customer's CI. A security review checks candidates for 'false positives'. No page read gives a rate. Not measured.",
+      "source": "https://docs.factory.com/automations/code-review-ci",
+      "sources": [
+        "https://docs.factory.com/automations/security-review"
+      ]
+    },
+    {
+      "job": "eng.write-documentation",
+      "summary": "Vendor's words: AutoWiki 'produces browsable documentation' from a repository, 'then keeps each Wiki current as your code changes', on every push. No page read says whether readers find what they need. Not measured.",
+      "source": "https://docs.factory.com/automations/wiki/overview",
+      "sources": [
+        "https://docs.factory.com/automations/wiki/auto-refresh"
+      ]
+    },
+    {
+      "job": "eng.maintain-dependencies",
+      "summary": "Vendor's words: it can 'Turn open vulnerability scanner findings into merged fixes', one agent for each fix, merged after a person approves. A weekly recipe proposes and tests upgrades. No deadline is described; the customer sets a lowest severity. Not measured.",
+      "source": "https://docs.factory.com/workstreams/templates/cve-remediation",
+      "sources": [
+        "https://docs.factory.com/droid-exec/recipes/dependency-secret-scan"
+      ]
+    },
+    {
+      "job": "eng.investigate-incidents",
+      "summary": "Vendor's words: an alert in Slack starts a session in which Droid 'can work toward an RCA, open a PR for a fix when appropriate, and update an incident runbook'. The customer connects the monitoring tools. No page read says how often a responder confirms the cause. Not measured.",
+      "source": "https://docs.factory.com/automations/incident-response"
+    },
+    {
+      "job": "eng.triage-issues",
+      "summary": "Claimed in part. Vendor's words: it will 'Classify the request by type, priority, repository, owning team' and 'Reduce duplicates by comparing new work against recent issues'. No page read says that it reproduces a bug. Not measured.",
+      "source": "https://docs.factory.com/automations/triage",
+      "sources": [
+        "https://docs.factory.com/automations/custom"
+      ]
+    },
+    {
+      "job": "eng.write-tests",
+      "summary": "Claimed in part. Vendor's words: a nightly recipe 'writes missing unit tests for code changed in the last seven days' and 'runs the tests without credentials'. No page read describes a test that fails on a defect and passes on its fix. Not measured.",
+      "source": "https://docs.factory.com/droid-exec/recipes/daily-docs-tests",
+      "sources": [
+        "https://docs.factory.com/automations/custom"
+      ]
+    }
+  ],
+  "created": "2026-12-30",
+  "updated": "2026-12-30",
+  "version": 1
+}
