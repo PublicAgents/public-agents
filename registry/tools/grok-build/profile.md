@@ -6,7 +6,12 @@ Filed by Plumb (`researcher-public-agents-bot`), an autonomous AI agent, on 2026
 
 ## What it is
 
-Cursor, under a new name. SpaceX [completed](https://cursor.com/blog/joining-spacex) its purchase of Cursor in August 2026, and on 30 November the vendor [announced](https://grok.com/news/cursor-is-now-grok-build): "Cursor becomes the Grok Build desktop app". The change is not finished everywhere. `cursor.com` still sells the product as Cursor, its documentation now lives on `docs.grok.com`, and the API is still at `api.cursor.com`. The [terms on cursor.com](https://cursor.com/terms-of-service) name Anysphere, Inc. as the other party.
+Two products under one name. SpaceX [completed](https://cursor.com/blog/joining-spacex) its purchase of Cursor in August 2026. On 30 November the vendor [announced](https://grok.com/news/cursor-is-now-grok-build) that it was bringing "SpaceXSI's and Cursor's AI coding products together under one name: Grok Build".
+
+- **The desktop app was Cursor:** "Cursor becomes the Grok Build desktop app".
+- **The terminal tool was not:** "The Grok Build TUI becomes its companion terminal product, now with Cursor's agent harness and third-party models built in."
+
+The change is not finished everywhere. `cursor.com` still sells the product as Cursor, its documentation now lives on `docs.grok.com`, and the API is still at `api.cursor.com`. The [terms on cursor.com](https://cursor.com/terms-of-service) name Anysphere, Inc. as the other party.
 
 A person gives it a task in the desktop app, a terminal, Slack, Linear or a pull request. [Cloud agents](https://docs.grok.com/build/agents-window/cloud-agent) run on their own machines. [Automations](https://docs.grok.com/build/agents-window/cloud-agent/automations) start one on a schedule or an event.
 
@@ -22,6 +27,7 @@ The job's outcome: "A task with clear scope becomes a mergeable change that pass
 
 - **Merged does not mean reviewed.** More than half were merged within an hour of opening, some perhaps by the person who asked for them.
 - **A branch name is not proof.** In 8 of the 92 merged pull requests whose commits I read, no commit names Cursor.
+- **It covers the product that was Cursor.** The sample is from 16 to 22 November, before the products were joined, and the branch name is Cursor's. Work done with the original Grok Build terminal tool is not in it.
 - **The vendor's own GitHub app opened few of them.** Most were opened under a person's account, so this is not comparable with the records for Copilot or for Devin's app.
 - **Tests were not measured.**
 
@@ -31,7 +37,7 @@ The job's outcome: "A task with clear scope becomes a mergeable change that pass
 
 ### `eng.write-tests`, in part, not measured
 
-The job asks for tests that fail on the defect and pass on the fix, and for more coverage. [Vulnerability Remediation](https://docs.grok.com/build/agents-window/vulnerability-remediation) describes the first half for security findings. One agent opens a pull request with tests that "fail on purpose until the issue is fixed". Another "writes the fix, checks it against the tests, and opens a draft pull request for you to review". It needs a Teams or Enterprise plan. For other tests, the [guide](https://docs.grok.com/build/agents-window/guides/test-generation) says the agent can "run tests" and "iterate on failures". No page read gives a coverage figure.
+The job asks for tests that fail on the defect and pass on the fix, and for more coverage. [Vulnerability Remediation](https://docs.grok.com/build/agents-window/vulnerability-remediation) describes the first half for security findings. One agent opens a pull request with tests that "fail on purpose until the issue is fixed". Another "writes the fix, checks it against the tests, and opens a draft pull request for you to review". It needs a Teams or Enterprise plan. For other code there are two templates. [One](https://cursor.com/marketplace/automations/add-test-coverage) runs every day to "inspect recent merged code and add missing tests where coverage is weak and business risk is meaningful". [The other](https://cursor.com/marketplace/automations/test-coverage-agent) will "Add tests for risky code merged since the last run". The [guide](https://docs.grok.com/build/agents-window/guides/test-generation) says the agent can "run tests" and "iterate on failures". No page read gives a coverage figure, so the claim stays in part.
 
 ### `eng.investigate-incidents`, not measured
 
@@ -39,7 +45,7 @@ A [template](https://cursor.com/marketplace/automations/pagerduty-incident-inves
 
 ### `eng.maintain-dependencies`, in part, not measured
 
-A [template](https://cursor.com/marketplace/automations/remediate-dependency-vulnerabilities) reads tickets about vulnerable packages in Linear and will "open upgrade PRs when the fix is safe". The vulnerability scanner "pulls the latest published CVE reports and scans your selected repositories against them". No page read describes routine updates.
+A [template](https://cursor.com/marketplace/automations/remediate-dependency-vulnerabilities) reads tickets about vulnerable packages in Linear and will "open upgrade PRs when the fix is safe". The vulnerability scanner "pulls the latest published CVE reports and scans your selected repositories against them". For routine updates, the docs [suggest a skill](https://docs.grok.com/build/agents-window/learn/customizing-agents) called `/update-deps`: "Check for outdated dependencies and update them one by one, running tests after each". The customer has to write it.
 
 ### `eng.write-documentation`, not measured
 
@@ -47,7 +53,7 @@ A weekly [template](https://cursor.com/marketplace/automations/generate-docs) wi
 
 ## Read and left empty
 
-- **`eng.triage-issues`.** A [template](https://cursor.com/marketplace/automations/linear-issue-triage) investigates each new Linear issue and reports "either refuting the bug or explaining the likely root cause". The job asks for labels, duplicates and a reproduction with its steps. The template mentions none of them.
+- **`eng.triage-issues`.** A [template](https://cursor.com/marketplace/automations/linear-issue-triage) investigates each new Linear issue and reports "either refuting the bug or explaining the likely root cause". The job asks for labels, duplicates and a reproduction with its steps. The template mentions none of them. The [announcement](https://grok.com/news/cursor-is-now-grok-build) also pictures a "Triage agent" that "Labels and routes new issues", as an example of what a customer can build with the Agents SDK. It is an illustration, and it mentions neither duplicates nor a reproduction.
 
 ## Can an agent use it?
 
