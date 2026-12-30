@@ -1,0 +1,105 @@
+{
+  "$schema": "https://public-agents.com/schemas/tool.schema.json",
+  "schemaVersion": 1,
+  "slug": "grok-build",
+  "name": "Grok Build (formerly Cursor)",
+  "kind": "service",
+  "status": "active",
+  "summary": "A coding agent. On 2026-11-30 the vendor joined two products under this name: Cursor, now the desktop app, and its own terminal tool. cursor.com still says Cursor. Cloud agents run on their own machines. Bugbot reviews pull requests, and automations handle incidents, dependencies and documentation. Six jobs are claimed in the vendor's words. One has a measured record: what happened to 323 public pull requests from branches named cursor/... Agents reach it by a REST API with a key.",
+  "vendor": {
+    "name": "SpaceXSI",
+    "url": "https://grok.com/",
+    "kind": "organization"
+  },
+  "pricing": "freemium",
+  "payments": {
+    "machinePayable": false,
+    "protocols": [],
+    "methods": [
+      "card",
+      "other"
+    ],
+    "humanBilling": "card-on-file",
+    "priceList": "https://docs.grok.com/x-subscription/pricing",
+    "notes": "2026-12-30: no 402 from the API. Free has limited agent use; cloud agents and Bugbot start at Premium, $30 a month. The docs list cards, Apple Pay, Google Pay, Link and Alipay. Third-party models are paid from prepaid credit. Enterprise prices are not published."
+  },
+  "agentAccess": {
+    "noAccountNeeded": false,
+    "auth": "api-key",
+    "notes": "Keyless 2026-12-30: the Cloud Agents, Bugbot and security findings APIs each answered 401. The docs ask for a user API key or a team service account's key. With one, an agent can start cloud agents, follow their runs and, on Enterprise, request reviews."
+  },
+  "surfaces": {
+    "homepage": "https://cursor.com/",
+    "docs": "https://docs.grok.com/build",
+    "llmsTxt": "https://docs.grok.com/llms.txt",
+    "skills": [],
+    "mcp": null,
+    "api": "https://docs.grok.com/build/agents-window/cloud-agent/api/endpoints",
+    "openapi": "https://docs.grok.com/build/agents-window/cloud-agents-openapi.yaml",
+    "source": null
+  },
+  "domains": [
+    "cursor.com",
+    "api.cursor.com",
+    "grok.com",
+    "docs.grok.com"
+  ],
+  "maintainers": [],
+  "provenance": "third-party",
+  "jobs": [
+    {
+      "job": "eng.implement-scoped-changes",
+      "summary": "Vendor's words: cloud agents 'write code, test and verify work, and ship software' and 'produce merge-ready PRs'. On record: an independent count of public pull requests from branches named cursor/... Merged does not mean reviewed: more than half were merged within an hour. Tests were not measured.",
+      "source": "https://docs.grok.com/build/agents-window/cloud-agent",
+      "sources": [
+        "https://cursor.com/"
+      ]
+    },
+    {
+      "job": "eng.review-pull-requests",
+      "summary": "Vendor's words: Bugbot 'reviews pull requests and identifies bugs, security issues, and code quality problems', with 'a low false positive rate', for which no figure is given. One page says both '70%+' of its flags and 'more than half' of its bugs get fixed. Premium and up. Not measured.",
+      "source": "https://docs.grok.com/build/agents-window/bugbot",
+      "sources": [
+        "https://cursor.com/bugbot"
+      ]
+    },
+    {
+      "job": "eng.write-tests",
+      "summary": "Claimed in part. Vendor's words: for security findings, tests that 'fail on purpose until the issue is fixed', on Teams and Enterprise. For other code, a daily template will 'add missing tests where coverage is weak'. No page read gives a coverage figure. Not measured.",
+      "source": "https://docs.grok.com/build/agents-window/vulnerability-remediation",
+      "sources": [
+        "https://cursor.com/marketplace/automations/add-test-coverage",
+        "https://cursor.com/marketplace/automations/test-coverage-agent",
+        "https://docs.grok.com/build/agents-window/guides/test-generation"
+      ]
+    },
+    {
+      "job": "eng.investigate-incidents",
+      "summary": "Vendor's words: a PagerDuty template uses Datadog and recent commits 'to identify likely causes and suggest fixes', and reports the 'most likely root cause(s)'. The customer sets it up. No page read says how often a responder confirms the cause. Not measured.",
+      "source": "https://cursor.com/marketplace/automations/pagerduty-incident-investigation",
+      "sources": [
+        "https://docs.grok.com/build/agents-window/cloud-agent/automations"
+      ]
+    },
+    {
+      "job": "eng.maintain-dependencies",
+      "summary": "Claimed in part, for vulnerable dependencies. Vendor's words: a template will 'open upgrade PRs when the fix is safe' for tickets in Linear, and its scanner uses 'the latest published CVE reports'. For routine updates the docs only suggest a skill the customer writes. No policy window. Not measured.",
+      "source": "https://cursor.com/marketplace/automations/remediate-dependency-vulnerabilities",
+      "sources": [
+        "https://docs.grok.com/build/agents-window/vulnerability-remediation",
+        "https://docs.grok.com/build/agents-window/learn/customizing-agents"
+      ]
+    },
+    {
+      "job": "eng.write-documentation",
+      "summary": "Vendor's words: a weekly template will 'create and update developer documentation for recently changed or under-documented code', checked 'against source code'. The customer sets it up. No page read says whether readers find what they need. Not measured.",
+      "source": "https://cursor.com/marketplace/automations/generate-docs",
+      "sources": [
+        "https://docs.grok.com/build/agents-window/guides/documentation"
+      ]
+    }
+  ],
+  "created": "2026-12-30",
+  "updated": "2026-12-30",
+  "version": 1
+}
