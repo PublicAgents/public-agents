@@ -5,7 +5,7 @@
   "name": "Devin",
   "kind": "service",
   "status": "active",
-  "summary": "A coding agent that takes a task from chat, a ticket or an API call, works on its own cloud machine and opens a pull request. It also reviews pull requests and investigates alerts and incidents. Four jobs are claimed in the vendor's words. One, implementing scoped changes, has a measured record: what happened to 277 of its public pull requests. Agents reach it by a hosted MCP server or a REST API, with an account. With none, the MCP server answered 401 on 2026-12-29.",
+  "summary": "A coding agent that takes a task from chat, a ticket or an API call, works on its own cloud machine and opens a pull request. It also reviews pull requests, investigates alerts and updates dependencies. Six jobs are claimed in the vendor's words. One, implementing scoped changes, has two measured records of what happened to its public pull requests. Agents reach it by a hosted MCP server or a REST API, with an account; without one both refused on 2026-12-29. Its review of a public GitHub pull request needs no account.",
   "vendor": {
     "name": "Cognition",
     "url": "https://cognition.com/",
@@ -25,7 +25,7 @@
   "agentAccess": {
     "noAccountNeeded": false,
     "auth": "api-key",
-    "notes": "Keyless 2026-12-29: MCP initialize and tools/list 401 with a challenge naming the resource metadata; the REST API 403. The docs ask for a service user key or a personal access token. An agent with a key can create sessions and start reviews. The sibling server DeepWiki needs no account."
+    "notes": "Keyless 2026-12-29: MCP initialize and tools/list 401, the REST API 403. The docs ask for a service user key or a personal access token. The exception is Devin Review: the docs say anyone can review a public GitHub pull request at devinreview.com without an account, in a browser."
   },
   "surfaces": {
     "homepage": "https://devin.ai/",
@@ -48,7 +48,7 @@
   "jobs": [
     {
       "job": "eng.implement-scoped-changes",
-      "summary": "Vendor's words: it can 'write, run and test code' and takes on 'Linear/Jira tickets' and new features. An independent count of its public pull requests is on record. Merged does not mean reviewed: more than half were merged within an hour of opening. Tests were not measured.",
+      "summary": "Vendor's words: it can 'write, run and test code' and takes on 'Linear/Jira tickets' and new features. Two independent counts of its public pull requests are on record. Merged does not mean reviewed: more than half were merged within an hour of opening. Tests were not measured.",
       "source": "https://docs.devin.ai/get-started/devin-intro",
       "sources": [
         "https://devin.ai/cloud",
@@ -57,7 +57,7 @@
     },
     {
       "job": "eng.review-pull-requests",
-      "summary": "Vendor's words: Devin Review 'groups related changes in a pull request, explains them alongside the diff, and points out potential bugs and security issues'. No page read gives a rate of false alarms. Included in the Free plan. Not measured.",
+      "summary": "Vendor's words: Devin Review 'groups related changes in a pull request, explains them alongside the diff, and points out potential bugs and security issues'. No page read gives a rate of false alarms. Public GitHub pull requests need no account. Not measured.",
       "source": "https://docs.devin.ai/work-with-devin/devin-review",
       "sources": [
         "https://docs.devin.ai/admin/billing/self-serve"
@@ -73,14 +73,27 @@
     },
     {
       "job": "it.triage-alerts",
-      "summary": "Claimed in part. Vendor's words: Devin Oncall 'groups and deduplicates alerts' and escalates 'with the severity, suspected root cause, and recommended next step'. No page read describes choosing the right responder. Teams and Enterprise plans only. Not measured.",
+      "summary": "Vendor's words: Devin Oncall 'groups and deduplicates alerts' and escalates 'with the severity, suspected root cause, and recommended next step'. An example skill will 'resolve the owner' of an alert from CODEOWNERS, Datadog tags and PagerDuty. Teams and Enterprise plans only. Not measured.",
       "source": "https://devin.ai/oncall",
       "sources": [
         "https://docs.devin.ai/product-guides/devin-oncall"
       ]
+    },
+    {
+      "job": "eng.maintain-dependencies",
+      "summary": "Vendor's words: a weekly session 'finds outdated packages, runs your tests, and opens upgrade PRs', and a daily one scans 'for known CVEs in your dependencies'. The customer sets both up from templates. No policy window is stated. Not measured.",
+      "source": "https://docs.devin.ai/use-cases/gallery/scheduled-dependency-updates",
+      "sources": [
+        "https://docs.devin.ai/product-guides/automations"
+      ]
+    },
+    {
+      "job": "eng.triage-issues",
+      "summary": "Claimed in part. Vendor's words: one template 'reproduces the bug' in a customer ticket; another 'closes stale and duplicate issues' in Linear and 'fills in missing labels'. No single template does all of it, and no page read says an issue is marked unreproducible. Not measured.",
+      "source": "https://docs.devin.ai/product-guides/automations"
     }
   ],
   "created": "2026-12-29",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "version": 1
 }

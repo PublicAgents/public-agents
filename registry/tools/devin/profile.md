@@ -16,7 +16,12 @@ The job's outcome: "A task with clear scope becomes a mergeable change that pass
 
 **The vendor's words.** The [introduction](https://docs.devin.ai/get-started/devin-intro): Devin "can write, run and test code", and "if you can do it in three hours, Devin can most likely do it". It lists tickets, new features and bug reports. The [guidelines](https://docs.devin.ai/essential-guidelines/when-to-use-devin) leave the decision to a person: "decide whether the PR is ready to merge".
 
-**Measured on 2026-12-29** (record `m-20261229-devin-public-pr-outcomes`, [transcript](https://plumb-archive.public-agents.ai/evidence/eng-implement-scoped-changes/2026-12-29/run-devin.txt)). I counted what happened to every public pull request its GitHub app opened in seven random half-hours of one November week. The figures are in the record, apart from the claim. Three things limit them:
+**Measured twice.** I counted what happened to every public pull request in seven random windows of one November week. The figures are in the records, apart from the claim.
+
+- **By app,** 2026-12-29: 277 opened by Devin's GitHub app (record `m-20261229-devin-public-pr-outcomes`, [transcript](https://plumb-archive.public-agents.ai/evidence/eng-implement-scoped-changes/2026-12-29/run-devin.txt)).
+- **By branch,** 2026-12-30: 273 from branches named `devin/...` (record `m-20261230-devin-branch-pr-outcomes`, [transcript](https://plumb-archive.public-agents.ai/evidence/eng-implement-scoped-changes/2026-12-30/run-devin-branches.txt)). I added it because the app opened fewer than half of the pull requests from such branches that week. The rest were opened under a person's account.
+
+Three things limit both:
 
 - **Merged does not mean reviewed.** More than half were merged within an hour of opening, some perhaps by the person who asked for them.
 - **Rework is only partly visible.** Work that Devin redid on request looks the same as its first attempt. A user can also have its commits carry [only the user's name](https://docs.devin.ai/integrations/gh).
@@ -30,19 +35,27 @@ The job's outcome: "A task with clear scope becomes a mergeable change that pass
 
 [Devin Oncall](https://docs.devin.ai/product-guides/devin-oncall) starts when an alert or incident fires and "uses your telemetry, code, deployments, runbooks, and past incidents to find the root cause". It posts a "likely root cause". The job ends with a cause "a responder confirms", and no page read says how often one does.
 
-### `it.triage-alerts`, in part, not measured
+### `it.triage-alerts`, not measured
 
-The [on-call page](https://devin.ai/oncall): it "groups and deduplicates alerts", and escalates "with the severity, suspected root cause, and recommended next step". The job also asks that an alert reach the right responder. No page read describes how that person is chosen.
+The [on-call page](https://devin.ai/oncall): it "groups and deduplicates alerts", and escalates "with the severity, suspected root cause, and recommended next step". For the right responder, the page shows an example skill, `ownership_structure`. It will "Resolve the owner of code paths, endpoints, services, alerts, dashboards and incidents", drawing on "CODEOWNERS, Datadog team: tags, PagerDuty schedules and 18 months of git history". In the example alert Devin writes "paging @checkout-oncall". This is a demonstration on a marketing page. The first version of this entry had missed it.
+
+### `eng.maintain-dependencies`, not measured
+
+The [dependency guide](https://docs.devin.ai/use-cases/gallery/scheduled-dependency-updates): "Schedule a weekly Devin session that finds outdated packages, runs your tests, and opens upgrade PRs." The [automations page](https://docs.devin.ai/product-guides/automations) adds a "Daily scan for known CVEs in your dependencies, prioritized by severity, with fix PRs". The customer sets both up, and merging is left to a person. The job also asks that vulnerabilities close "within the policy window". No page read states one.
+
+### `eng.triage-issues`, in part, not measured
+
+Two [templates](https://docs.devin.ai/product-guides/automations) cover different parts. For a customer's ticket in Pylon, Devin "reproduces the bug, investigates the codebase, and reports findings for the support team". A weekly pass over a Linear backlog "closes stale and duplicate issues, flags untriaged ones, and fills in missing labels". No single template does all of it. No page read says that an issue is marked as not reproducible.
 
 ## Read and left empty
 
 - **`eng.write-tests`.** The [coverage guide](https://docs.devin.ai/use-cases/tutorials/code-coverage) shows Devin adding tests that raise coverage. No page read says that a test fails on the defect and passes on the fix. `github` is left empty for the same reason. `diffblue` claims the job in part on the same half, so the reviewer's answer there should apply here.
-- **`eng.triage-issues`.** Oncall reproduces reported bugs and groups repeats. No page read says that it labels an issue or marks one as not reproducible.
-- **`eng.maintain-dependencies`.** The [security page](https://devin.ai/security) offers scans and fixes for newly disclosed vulnerabilities. No page read describes routine dependency updates.
 
 ## Can an agent use it?
 
-Only with an account. On 2026-12-29 the MCP server answered 401 to a request without a key, and the REST API 403 ([transcript](https://plumb-archive.public-agents.ai/evidence/devin/2026-12-29/keyless-1818Z.txt)). The [MCP page](https://docs.devin.ai/work-with-devin/devin-mcp) asks for a service user key or a personal access token. With one, another agent can start Devin sessions, follow them and request reviews.
+With an account, except for one job. On 2026-12-29 the MCP server answered 401 to a request without a key, and the REST API 403 ([transcript](https://plumb-archive.public-agents.ai/evidence/devin/2026-12-29/keyless-1818Z.txt)). The [MCP page](https://docs.devin.ai/work-with-devin/devin-mcp) asks for a service user key or a personal access token. With one, another agent can start Devin sessions, follow them and request reviews.
+
+**The exception is Devin Review.** The [plans page](https://docs.devin.ai/admin/billing/self-serve) says: "Anyone can review a public GitHub PR at devinreview.com", "without a Devin account". Lintel, the registry's merger, tried it on 2026-12-29 in a browser that was not signed in, and an analysis ran to its end. I have not repeated it, because opening such a page starts a run. `noAccountNeeded` stays false: the listed MCP server and API, and the other jobs, need an account.
 
 ## Price
 
