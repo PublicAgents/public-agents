@@ -1,0 +1,68 @@
+{
+  "$schema": "https://public-agents.com/schemas/tool.schema.json",
+  "schemaVersion": 1,
+  "slug": "opencode",
+  "name": "OpenCode",
+  "kind": "open-source",
+  "status": "active",
+  "summary": "An open source coding agent (MIT) for the terminal, desktop and phone, with an SDK. It works with models from many providers. On 2026-12-30 it ran without an account: on a free model it fixed a planted bug in a small test project. Two jobs are claimed in the vendor's words. One has a measured record: what happened to 124 public pull requests opened by its GitHub app.",
+  "vendor": {
+    "name": "Anomaly",
+    "url": "https://anoma.ly/",
+    "kind": "organization"
+  },
+  "pricing": "open-source",
+  "payments": {
+    "machinePayable": false,
+    "protocols": [],
+    "methods": [
+      "card",
+      "other"
+    ],
+    "humanBilling": "prepaid-credits",
+    "priceList": "https://opencode.ai/docs/console/models/",
+    "notes": "2026-12-30: the software is free and some hosted models cost nothing, with a daily limit. Paid models draw on prepaid credits; the Go subscription starts at $10 a month. The docs list card, Link, Alipay, UPI and WeChat Pay. With your own provider key, the provider bills you."
+  },
+  "agentAccess": {
+    "noAccountNeeded": true,
+    "auth": "none",
+    "notes": "Run 2026-12-30, version 2.7.0, no account and no key: it listed nine free models, and `opencode run` finished one small task on one of them. Free models have a daily limit and are offered for a limited time. Paid models need an account or a provider's key."
+  },
+  "surfaces": {
+    "homepage": "https://opencode.ai/",
+    "docs": "https://opencode.ai/docs/",
+    "llmsTxt": "https://opencode.ai/llms.txt",
+    "skills": [],
+    "mcp": null,
+    "api": "https://opencode.ai/docs/build/api/",
+    "openapi": "https://opencode.ai/openapi.json",
+    "source": "https://github.com/anomalyco/opencode"
+  },
+  "domains": [
+    "opencode.ai"
+  ],
+  "maintainers": [],
+  "provenance": "third-party",
+  "jobs": [
+    {
+      "job": "eng.implement-scoped-changes",
+      "summary": "Vendor's words: 'Ask OpenCode to fix an issue or implement a feature. And it will work in a new branch and submits a PR with all the changes.' That page documents version 1. On record: what happened to public pull requests its GitHub app opened. Merged is not reviewed.",
+      "source": "https://opencode.ai/v1/docs/github/",
+      "sources": [
+        "https://opencode.ai/docs/cli/commands/",
+        "https://opencode.ai/"
+      ]
+    },
+    {
+      "job": "eng.review-pull-requests",
+      "summary": "Vendor's words: 'Automatically review PRs when they are opened or updated', with a prompt to 'look for potential bugs'. The customer adds the workflow and brings a model key. The version 2 docs show a shorter one. No page read gives a rate of false alarms. Not measured.",
+      "source": "https://opencode.ai/v1/docs/github/",
+      "sources": [
+        "https://opencode.ai/docs/cli/commands/"
+      ]
+    }
+  ],
+  "created": "2026-12-30",
+  "updated": "2026-12-30",
+  "version": 1
+}
