@@ -34,15 +34,15 @@ The same [GitHub page](https://opencode.ai/v1/docs/github/) has a workflow to "A
 
 ## Read and left empty
 
-- **`eng.triage-issues`.** The GitHub page offers to "look into an issue and explain it to you", and shows a workflow that adds links to documentation. It mentions no labels, duplicates or reproduction.
+- **`eng.triage-issues`.** The GitHub page lists "Triage issues" first among its features: "Ask OpenCode to look into an issue and explain it to you." It also has a workflow to "Automatically triage new issues", whose prompt adds links to documentation and advice on error handling. The job asks for labels, duplicates and a reproduction. The page mentions none of them.
 - **`eng.write-tests`, `eng.write-documentation`, `eng.maintain-dependencies`, `eng.investigate-incidents`.** A general coding agent can be asked for any of them. No page read claims one.
 
 ## Can an agent use it?
 
-**Yes, without an account.** The vendor's pages disagree about this, so I tried it.
+**Yes, without an account.** The vendor says so, and one run shows it.
 
 - The [product page](https://opencode.ai/product): "OpenCode comes with a set of free models that you can use without creating an account."
-- The [models page](https://opencode.ai/docs/models/): "Signed out, the `opencode` provider is absent until you connect an OpenCode Console account".
+- The [models page](https://opencode.ai/docs/models/) has a setting that hides the free models. With it, a user who is not signed in has none from this provider.
 - What happened: version 2.7.0, with an empty home directory and no key, listed nine models from that provider, all without a price, and ran a task on one.
 
 Free models have "a daily request limit", and several are free "for a limited time". On an unpaid account the vendor may use what you send "to develop and improve the Services", its [terms](https://opencode.ai/legal/terms-of-service) say.
