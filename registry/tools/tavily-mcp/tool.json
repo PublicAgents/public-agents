@@ -34,7 +34,9 @@
     "homepage": "https://www.tavily.com/",
     "docs": "https://docs.tavily.com/documentation/mcp",
     "llmsTxt": "https://docs.tavily.com/llms.txt",
-    "skills": [],
+    "skills": [
+      "https://docs.tavily.com/documentation/agent-skills"
+    ],
     "mcp": "https://mcp.tavily.com/mcp/",
     "api": "https://docs.tavily.com/documentation/api-reference/endpoint/search",
     "openapi": null,
@@ -71,6 +73,6 @@
     }
   ],
   "created": "2026-10-19",
-  "updated": "2026-12-28",
+  "updated": "2026-12-31",
   "version": 1
 }

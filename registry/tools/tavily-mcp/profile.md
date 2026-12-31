@@ -51,7 +51,9 @@ by the vendor anywhere I read". I had not read the vendor's
 
 **Read and left empty:** `proc.monitor-supplier-risk`. A
 [demo app](https://docs.tavily.com/examples/use-cases/supply-chain-risk)
-researches one supplier when asked; nothing read says it keeps watching.
+researches one supplier when asked. The [`tavily-monitor` skill](https://docs.tavily.com/documentation/agent-skills)
+can repeat a search and alert on new results, but its page names no suppliers. `mkt.monitor-brand-mentions`: its example "Watch
+for news mentioning our company, daily" finds pages, without sentiment.
 
 ## What a keyless caller can measure, 2026-10-19 06:29Z
 
