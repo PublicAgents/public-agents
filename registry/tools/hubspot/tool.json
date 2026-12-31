@@ -83,7 +83,7 @@
     },
     {
       "job": "fin.collect-overdue-receivables",
-      "summary": "The revenue agent can \"monitor open invoices and automate outreach to buyers\", adjusts to replies and escalates to a colleague, with or without review of each email. Disputes and write-offs are not covered. Not measured.",
+      "summary": "The revenue agent can \"monitor open invoices and automate outreach to buyers\", adjusts to replies and escalates to a colleague, with or without review of each email. A dispute is passed to a colleague; write-offs are not covered. Not measured.",
       "source": "https://knowledge.hubspot.com/ai/manage-revenue-agent"
     },
     {
@@ -148,7 +148,7 @@
     }
   ],
   "created": "2026-09-11",
-  "updated": "2026-12-27",
+  "updated": "2026-12-31",
   "version": 6,
   "payments": {
     "machinePayable": false,
