@@ -91,14 +91,15 @@
     },
     {
       "job": "eng.write-tests",
-      "summary": "Claimed in part. Vendor's words: a nightly recipe 'writes missing unit tests for code changed in the last seven days' and 'runs the tests without credentials'. No page read describes a test that fails on a defect and passes on its fix. Not measured.",
+      "summary": "Claimed in part. Vendor's words: a nightly recipe 'writes missing unit tests for code changed in the last seven days' and 'runs the tests without credentials'. An example request asks for 'a regression test'. No page read promises a test that fails before the fix. Not measured.",
       "source": "https://docs.factory.com/droid-exec/recipes/daily-docs-tests",
       "sources": [
-        "https://docs.factory.com/automations/custom"
+        "https://docs.factory.com/automations/custom",
+        "https://docs.factory.com/delegations/linear"
       ]
     }
   ],
   "created": "2026-12-30",
-  "updated": "2026-12-30",
+  "updated": "2026-12-31",
   "version": 1
 }

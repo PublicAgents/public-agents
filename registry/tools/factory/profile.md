@@ -43,7 +43,9 @@ With [Incident Response](https://docs.factory.com/automations/incident-response)
 
 ### `eng.write-tests`, in part, not measured
 
-A nightly [recipe](https://docs.factory.com/droid-exec/recipes/daily-docs-tests) "writes missing unit tests for code changed in the last seven days, runs the tests without credentials, and opens a pull request". The job also asks for tests that fail on the defect and pass on the fix. No page read describes one.
+A nightly [recipe](https://docs.factory.com/droid-exec/recipes/daily-docs-tests) "writes missing unit tests for code changed in the last seven days, runs the tests without credentials, and opens a pull request". It adds: "Droid doesn't run the tests it writes, so some may fail on the first pass." The workflow runs them, and opens the pull request as a draft if they fail.
+
+The job also asks for tests that fail on the defect and pass on the fix. The [Linear page](https://docs.factory.com/delegations/linear) comes close, in an example of what a customer can ask: "investigate the failing checkout test. Fix the cause, add a regression test, run the relevant tests, and open a pull request". No page read promises that the new test fails before the fix.
 
 ## Can an agent use it?
 
