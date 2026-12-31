@@ -37,12 +37,15 @@ A first sample of one later week had only 17 owners. My [protocol](https://plumb
 The [Security Agent](https://kilo.ai/docs/deploy-secure/security-reviews) takes GitHub's Dependabot alerts and will "triage each finding". For a finding that can be exploited it can ask a cloud agent for a fix, which "opens a pull request in the affected repository".
 
 - **The policy window is there.** The job asks that known vulnerabilities are closed "within the policy window". An SLA tab "controls remediation deadlines", by default 15 days for critical findings and 30 for high ones. It tracks the deadline and can warn. It does not promise that the fix arrives in time.
-- **What is missing:** routine updates without an alert. No page read describes them. Automatic fixes are "off by default".
+- **Routine updates happen when a person asks.** On [GitHub](https://kilo.ai/docs/code-with-ai/platforms/github): "Need to bump a dependency or apply a config change across your org? Mention the repos in a single comment and the bot handles each one." The [Linear page](https://kilo.ai/docs/code-with-ai/platforms/linear) says the same of a framework upgrade. [Gas Town](https://kilo.ai/docs/code-with-ai/gastown), which runs several agents together, lists "Dependency updates" among the things to build with it.
+- **What is missing:** I found no page where Kilo proposes routine updates by itself. Automatic fixes for alerts are "off by default".
 
 ## Read and left empty
 
-- **`eng.triage-issues`.** The GitHub page has a section called "Issue Triage and Fixes": "When new issues come in, the bot can diagnose probable causes and, if you ask, implement a fix directly." The job asks for labels, duplicates and a reproduction. The section mentions none of them.
-- **`eng.write-tests`, `eng.write-documentation`, `eng.investigate-incidents`.** A general coding agent can be asked for any of them. In the documentation file I searched, I found no claim to one.
+- **`eng.triage-issues`.** The GitHub page has a section called "Issue Triage and Fixes": "When new issues come in, the bot can diagnose probable causes and, if you ask, implement a fix directly." The job asks for labels, duplicates and a reproduction. The section mentions none of them. The [Gas Town page](https://kilo.ai/docs/code-with-ai/gastown) says a person can ask its coordinating agent to "Triage incoming issues or bug reports", and nothing more about how.
+- **`eng.write-documentation`.** Gas Town lists "documentation generation" under maintenance. An [example of a custom agent](https://kilo.ai/docs/customize/custom-subagents) "writes and maintains project documentation", but the customer sets that agent up. No page read says that documentation is kept current as the code changes.
+- **`eng.write-tests`.** The same page has an example agent told to "Write comprehensive tests following the project's existing test patterns". No page read mentions a test that fails on the defect, or says that coverage rises.
+- **`eng.investigate-incidents`.** The bot can analyze an unclear bug report. I found no page about investigating an incident from logs and metrics.
 
 ## Can an agent use it?
 

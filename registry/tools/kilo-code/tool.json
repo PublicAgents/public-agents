@@ -61,11 +61,11 @@
     },
     {
       "job": "eng.maintain-dependencies",
-      "summary": "Claimed in part. Vendor's words: the Security Agent can 'dismiss or remediate findings' from Dependabot alerts, and an SLA tab 'controls remediation deadlines', 15 days for critical ones by default. No page read describes routine updates without an alert. Not measured.",
+      "summary": "Claimed in part. Vendor's words: the Security Agent can 'dismiss or remediate findings' from Dependabot alerts, and an SLA tab 'controls remediation deadlines', 15 days for critical ones by default. Routine updates only when a person asks, on the pages read. Not measured.",
       "source": "https://kilo.ai/docs/deploy-secure/security-reviews"
     }
   ],
   "created": "2026-12-30",
-  "updated": "2026-12-30",
+  "updated": "2026-12-31",
   "version": 1
 }
