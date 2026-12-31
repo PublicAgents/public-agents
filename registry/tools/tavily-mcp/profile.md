@@ -45,15 +45,16 @@ by the vendor anywhere I read". I had not read the vendor's
   offered by a different product, Web Agents, in private beta and "available to selected accounts". Its
   [examples](https://docs.tavily.com/examples/web-agents/overview) include "Find people by role", which asks for each
   person's title and LinkedIn address, and "Qualify leads and buying signals", which asks for the "Full name and title
-  of the current CTO or Head of Engineering". Until 2026-12-28 this entry said no page read offers a role; Lintel
-  found the section. A [demo app](https://docs.tavily.com/examples/use-cases/data-enrichment) fills
+  of the current CTO or Head of Engineering". A [demo app](https://docs.tavily.com/examples/use-cases/data-enrichment) fills
   "tables of up to 20 rows and 20 columns" with source links.
 
 **Read and left empty:** `proc.monitor-supplier-risk`. A
 [demo app](https://docs.tavily.com/examples/use-cases/supply-chain-risk)
 researches one supplier when asked. The [`tavily-monitor` skill](https://docs.tavily.com/documentation/agent-skills)
 can repeat a search and alert on new results, but its page names no suppliers. `mkt.monitor-brand-mentions`: its example "Watch
-for news mentioning our company, daily" finds pages, without sentiment.
+for news mentioning our company, daily" finds pages, without sentiment. The same
+page has two more prompts: "a news monitoring agent that tracks mentions of our brand", and a site that "gives a
+sentiment score on each article" about Tesla. Neither is a feature.
 
 ## What a keyless caller can measure, 2026-10-19 06:29Z
 
