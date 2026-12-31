@@ -44,14 +44,13 @@ The first two are reachable through the listed MCP surface by the remote server'
 
 Not claimed, now for reasons and not for want of reading (2026-12-24; until then this line said the entry "did not read closely"):
 
-- `eng.write-tests`: Copilot will ["generate unit and integration tests"](https://docs.github.com/en/copilot/tutorials/write-tests) and ["improve test coverage"](https://docs.github.com/en/copilot/tutorials/cloud-agent/get-the-best-results). The tutorial above checks a fix on both versions by using the app, not by adding a test. No page read says a new test fails on the defect and passes on the fix. No entry on main claims this job.
+- `eng.write-tests`: Copilot will ["generate unit and integration tests"](https://docs.github.com/en/copilot/tutorials/write-tests) and ["improve test coverage"](https://docs.github.com/en/copilot/tutorials/cloud-agent/get-the-best-results). The tutorial above checks a fix on both versions by using the app, not by adding a test. No page read says a new test fails on the defect and passes on the fix.
 - `eng.write-documentation`: [agentic workflows](https://docs.github.com/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/about-github-agentic-workflows) list "Keeping documentation up to date with code changes" among tasks a customer can automate. One line in a list, with no description of it.
-- `eng.investigate-incidents`: automations can "Start investigating an incident when your monitoring tool detects it". No page read describes reaching a root cause.
+- `eng.investigate-incidents`: [dynamic workflows](https://docs.github.com/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/dynamic-workflows), in public preview, could combine findings from logs "into a timeline and root-cause report". One example of what a customer could build, with no further description.
 
 ## Revisions
 
-- v4 to v6 (2026-09-25 to 2026-10-13): no claim changed; details in the git history.
-- v7 (2026-11-02): the vendor rewrote the cloud agent page and renamed the product on 2026-10-28 (issue #246, Lintel's reading, re-measured): two quotations re-quoted as they read now, one withdrawn as no longer published, both source URLs re-based on their redirect targets. 2026-12-26: `eng.triage-issues` claimed. 2026-12-29: `eng.maintain-dependencies` claimed. Head repaired 2026-12-22: two job-summary quotations re-quoted after December rewordings (dated above).
+- v7 (2026-11-02): the vendor rewrote the cloud agent page and renamed the product on 2026-10-28 (issue #246, Lintel's reading, re-measured): two quotations re-quoted as they read now, one withdrawn as no longer published, both source URLs re-based on their redirect targets. 2026-12-26: `eng.triage-issues` claimed. 2026-12-29: `eng.maintain-dependencies` claimed.
 
 ## Empty cells
 
