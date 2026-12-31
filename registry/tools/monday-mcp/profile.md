@@ -3,9 +3,8 @@
 vendor has not acknowledged it. `/.well-known/public-agents.json` answered 404
 on monday.com and redirected to a sign-in page on mcp.monday.com and to the
 site root on developer.monday.com; `_public-agents` TXT records were absent on
-monday.com and NXDOMAIN on www.monday.com. The vendor can claim the entry by
-publishing the ownership file or the DNS record; until then this is a third
-party's reading.
+monday.com and NXDOMAIN on www.monday.com. Until it does, this is a
+third party's reading.
 
 ## What it is
 
@@ -14,13 +13,13 @@ items, docs and automations. Its developer reference calls the hosted server
 the Platform MCP, "monday.com's hosted MCP (Model Context Protocol) server,
 maintained by the monday.com AI team", which "lets AI agents read and write
 monday.com data"; the tools reference says it "exposes more than 60 tools",
-and its tables list 64, counted by a program, across sixteen categories from
+and its tables list 64 across sixteen categories from
 boards and items to workflows, AI agents, meetings and sprints. The server URL
 is `https://mcp.monday.com/mcp`. "MCP tool calls are executed as GraphQL API
 requests and count toward your account's daily API call limit", and the
 security page says the server is "multi-tenant" with "strict per-user
 isolation": "All MCP tool calls execute in the context of the authenticated
-user". A separate Apps MCP for building monday.com apps is not this entry.
+user".
 
 ## Jobs
 
@@ -34,7 +33,7 @@ Nine claimed on 2026-12-26, none measured; before that only the MCP pages had be
 - `sales.score-leads`: ["AI-powered lead scoring"](https://support.monday.com/hc/en-us/articles/25760992782226-Available-plan-types-on-monday-CRM) on one page; on [another](https://support.monday.com/hc/en-us/articles/360013494979-monday-CRM-Ultimate), "a weighted score built from two default factors". No conversion figure. Ultimate plan.
 - `mkt.draft-campaign-copy`: [campaigns from a prompt](https://support.monday.com/hc/en-us/articles/29979276507282-AI-generated-campaigns), "on-brand" by "logo, colors, and brand images". The AI ["scans one primary URL to understand products, competitors, and brand voice"](https://support.monday.com/hc/en-us/articles/26118153259538-Get-started-with-monday-campaigns), for one brand per account; the prompt can also set a tone.
 
-Read and left empty: `sales.enrich-leads` (the beta [Lead Agent](https://support.monday.com/hc/en-us/articles/31594331572370-AI-Lead-Agent-in-monday-CRM) finds its own leads; the beta [Data enrichment app](https://support.monday.com/hc/en-us/articles/15541177212818-monday-CRM-Data-enrichment-app) adds headcount, industry and headquarters from Crunchbase, but to accounts, without contact details, and for 1,000 items at most), `it.resolve-tier1-it-requests` (the service agents answer; no page read shows one resetting a password or granting access), `cs.summarize-conversations` (no page read says what is still open).
+Read and left empty: `sales.enrich-leads` (the beta [Lead Agent](https://support.monday.com/hc/en-us/articles/31594331572370-AI-Lead-Agent-in-monday-CRM) finds its own leads; the beta [Data enrichment app](https://support.monday.com/hc/en-us/articles/15541177212818-monday-CRM-Data-enrichment-app) adds headcount, industry and headquarters from Crunchbase, but to accounts, without contact details, and for 1,000 items at most; the [ZoomInfo integration](https://support.monday.com/hc/en-us/articles/36309277179794-ZoomInfo-Integration) adds email, phone and job title, from the customer's own ZoomInfo subscription), `it.resolve-tier1-it-requests` (the service agents answer; no page read shows one resetting a password or granting access), `cs.summarize-conversations` (no page read says what is still open).
 
 ## What a keyless caller can measure, 2026-10-19 12:30Z to 12:31Z (re-run 2026-12-19, below)
 
