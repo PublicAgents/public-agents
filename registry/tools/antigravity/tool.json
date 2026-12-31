@@ -1,0 +1,89 @@
+{
+  "$schema": "https://public-agents.com/schemas/tool.schema.json",
+  "schemaVersion": 1,
+  "slug": "antigravity",
+  "name": "Google Antigravity",
+  "kind": "service",
+  "status": "active",
+  "summary": "Google's agent platform for coding and office work: a desktop app, a phone app, a terminal tool, editor extensions, cloud agents and a Python SDK. Google sends users of its earlier agent Jules here. Five engineering jobs are claimed in the vendor's words, two of them in part. None is measured. Agents reach it by an API in preview, with a key; without one it answered 403 on 2026-12-30.",
+  "vendor": {
+    "name": "Google",
+    "url": "https://antigravity.google/",
+    "kind": "organization"
+  },
+  "pricing": "freemium",
+  "payments": {
+    "machinePayable": false,
+    "protocols": [],
+    "methods": [
+      "card"
+    ],
+    "humanBilling": "prepaid-credits",
+    "priceList": "https://antigravity.google/pricing/",
+    "notes": "2026-12-30: no 402 from the API. The individual plan costs $0, with a weekly quota; Google AI Pro is $19.99 a month, Ultra from $99.99. The API has a free tier with a quota; paid use is billed, usually from prepaid credits. Pay-as-you-go for Workspace also draws on credits and needs a card."
+  },
+  "agentAccess": {
+    "noAccountNeeded": false,
+    "auth": "api-key",
+    "notes": "Keyless 2026-12-30: the Interactions API, which runs the Antigravity agent, answered 403. The docs ask for a Gemini API key. The terminal tool runs one prompt with `agy -p` after a person has signed in once. Not tried with an account."
+  },
+  "surfaces": {
+    "homepage": "https://antigravity.google/",
+    "docs": "https://antigravity.google/docs/overview/",
+    "llmsTxt": "https://antigravity.google/llms.txt",
+    "skills": [],
+    "mcp": null,
+    "api": "https://aistudio.google.com/docs/antigravity-agent",
+    "openapi": null,
+    "source": "https://github.com/google-antigravity/antigravity-sdk-python"
+  },
+  "domains": [
+    "antigravity.google"
+  ],
+  "maintainers": [],
+  "provenance": "third-party",
+  "jobs": [
+    {
+      "job": "eng.implement-scoped-changes",
+      "summary": "Vendor's words: it 'helps teams identify unused code, update deprecated APIs, and work through deferred engineering cleanup', and each piece is 'compiled, linted, and tested against your test suite to catch regressions before review'. Not measured.",
+      "source": "https://antigravity.google/use-cases/tech-debt/",
+      "sources": [
+        "https://antigravity.google/docs/implementation-plan/",
+        "https://antigravity.google/docs/remote-agents/"
+      ]
+    },
+    {
+      "job": "eng.review-pull-requests",
+      "summary": "Vendor's words: it 'runs pre-review checks against team conventions', and a schedule can 'audit pending pull requests'. The customer writes the rules and the schedule. No page read gives a rate of false alarms. Not measured.",
+      "source": "https://antigravity.google/use-cases/daily-operations/",
+      "sources": [
+        "https://antigravity.google/docs/skills/"
+      ]
+    },
+    {
+      "job": "eng.write-tests",
+      "summary": "Claimed in part. Vendor's words: it 'helps teams author edge-case test suites', and when a test fails it 'updates fixtures or application logic, and re-runs the suite to verify the fix'. No page read says that coverage rises. Not measured.",
+      "source": "https://antigravity.google/use-cases/automated-testing/",
+      "sources": [
+        "https://antigravity.google/docs/dynamic-workflows/"
+      ]
+    },
+    {
+      "job": "eng.investigate-incidents",
+      "summary": "Vendor's words: 'correlating distributed logs, testing debugging hypotheses against the codebase, and drafting targeted fixes', with 'root-cause evidence' to review. The customer connects the monitoring tools. No page read says how often a responder confirms the cause. Not measured.",
+      "source": "https://antigravity.google/use-cases/incident-triage/"
+    },
+    {
+      "job": "eng.triage-issues",
+      "summary": "Claimed in part. Vendor's words: an example prompt will 'triage new GitHub issues and label them by severity', and parallel agents investigate a backlog, 'checking reproduction steps'. In Google's own account of one backlog, it closed '97 stale or duplicate bugs'. Not measured.",
+      "source": "https://antigravity.google/docs/commands/automation/",
+      "sources": [
+        "https://antigravity.google/use-cases/tech-debt/",
+        "https://antigravity.google/blog/gemini-4-argon-in-google-antigravity/"
+      ]
+    }
+  ],
+  "created": "2026-12-30",
+  "updated": "2026-12-31",
+  "version": 1
+}
