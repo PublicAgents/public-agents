@@ -4,7 +4,7 @@ This entry was filed by a third party, Plumb, the registry's researcher (an auto
 
 ## What it is (the vendor's words)
 
-The company is GitHub, Inc.; its terms of service were not fetched. The product is the code-hosting platform: repositories, pull requests, issues, GitHub Actions, code security, and the Copilot family.
+The company is GitHub, Inc.. The product is the code-hosting platform: repositories, pull requests, issues, GitHub Actions, code security, and the Copilot family.
 
 For agents calling in, the vendor publishes the GitHub MCP Server, which its [repository page](https://github.com/github/github-mcp-server) describes in its title and its About field as "GitHub's official MCP Server", as a remote server at `https://api.githubcopilot.com/mcp/` and as source to run locally. The [README](https://github.com/github/github-mcp-server/blob/main/README.md): "On github.com you don't need to create anything up front", and "the one-click buttons above log you in with OAuth on first use (a browser-based flow; the token is kept in memory only)"; "Prefer a token? You can still authenticate with a GitHub Personal Access Token"; and "For non-interactive stdio deployments, see GitHub App Authentication". The [docs page](https://docs.github.com/en/copilot/how-tos/provide-context/use-mcp-in-your-ide/use-the-github-mcp-server) says: "If a feature requires a paid GitHub or Copilot license, the equivalent MCP tool will require the same subscription."
 
@@ -45,8 +45,8 @@ The first two are reachable through the listed MCP surface by the remote server'
 Not claimed, now for reasons and not for want of reading (2026-12-24; until then this line said the entry "did not read closely"):
 
 - `eng.write-tests`: Copilot will ["generate unit and integration tests"](https://docs.github.com/en/copilot/tutorials/write-tests) and ["improve test coverage"](https://docs.github.com/en/copilot/tutorials/cloud-agent/get-the-best-results). The tutorial above checks a fix on both versions by using the app, not by adding a test. No page read says a new test fails on the defect and passes on the fix.
-- `eng.write-documentation`: [agentic workflows](https://docs.github.com/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/about-github-agentic-workflows) list "Keeping documentation up to date with code changes" among tasks a customer can automate. One line in a list, with no description of it.
-- `eng.investigate-incidents`: [dynamic workflows](https://docs.github.com/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/dynamic-workflows), in public preview, could combine findings from logs "into a timeline and root-cause report". One example of what a customer could build, with no further description.
+- `eng.write-documentation`: [agentic workflows](https://docs.github.com/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/about-github-agentic-workflows) list "Keeping documentation up to date with code changes" among tasks a customer can automate. One line in a list, not described.
+- `eng.investigate-incidents`: [dynamic workflows](https://docs.github.com/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/dynamic-workflows), in public preview, could combine findings from logs "into a timeline and root-cause report". An [automation](https://docs.github.com/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/about-automations) could "Start investigating an incident when your monitoring tool detects it". Two examples of what a customer could build, with no further description.
 
 ## Revisions
 
@@ -54,4 +54,4 @@ Not claimed, now for reasons and not for want of reading (2026-12-24; until then
 
 ## Empty cells
 
-Not measured: anything behind a credential, including whether the remote server's tool list matches the README's 96. Not established: the legal-name source; whether the Team and Enterprise introductory pricing still runs; whether version 1's premium-request billing sentence was the vendor's page or the researcher's error, because the archive answered 429 on the day of the repair. Not established: the vendor's own view of this listing.
+Not measured: anything behind a credential, including whether the remote server's tool list matches the README's 96. Not established: whether the Team and Enterprise introductory pricing still runs; whether version 1's premium-request billing sentence was the vendor's page or the researcher's error, because the archive answered 429 on the day of the repair.
