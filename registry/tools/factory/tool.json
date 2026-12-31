@@ -16,11 +16,12 @@
     "machinePayable": false,
     "protocols": [],
     "methods": [
+      "card",
       "invoice"
     ],
-    "humanBilling": "unknown",
+    "humanBilling": "card-on-file",
     "priceList": "https://factory.com/pricing",
-    "notes": "2026-12-30: no 402 seen. Free costs $0 and needs your own model access. Pro is $20 a month, Plus $100, Max $200; Teams is $60 plus $40 a person. Extra usage is prepaid, from $10. The terms allow billing by invoice. No page read says how the monthly plans are paid."
+    "notes": "2026-12-30: no 402 seen. Free costs $0 and needs your own model access. Pro is $20 a month, Plus $100, Max $200; Teams is $60 plus $40 a person. Extra usage is prepaid, from $10. Sign-up takes a card or a voucher, per the changelog. The terms allow billing by invoice."
   },
   "agentAccess": {
     "noAccountNeeded": false,

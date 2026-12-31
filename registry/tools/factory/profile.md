@@ -53,7 +53,7 @@ Only with a key or an account. On 2026-12-30 two addresses of the API answered 4
 
 ## Price
 
-`pricing` is `freemium`. The [Free plan](https://docs.factory.com/pricing/individuals) costs $0 and means "bring your own inference". [Pro, Plus and Max](https://factory.com/pricing) cost $20, $100 and $200 a month. Teams is $60 a month for the team and $40 for each person. More usage comes from prepaid credits, "$10 minimum". The [terms](https://factory.com/terms-of-service) say that Factory "may choose to bill through an invoice". No page read says how a monthly plan is paid, so `humanBilling` is `unknown`.
+`pricing` is `freemium`. The [Free plan](https://docs.factory.com/pricing/individuals) costs $0 and means "bring your own inference". [Pro, Plus and Max](https://factory.com/pricing) cost $20, $100 and $200 a month. Teams is $60 a month for the team and $40 for each person. More usage comes from prepaid credits, "$10 minimum". The [terms](https://factory.com/terms-of-service) say that Factory "may choose to bill through an invoice". The [changelog](https://docs.factory.com/changelog/release-notes) names a card: since September, sign-up "lets you switch between entering a card and redeeming a voucher to finish setup". An owner can later "[manage billing details and payment methods](https://docs.factory.com/enterprise/identity-and-access)". So `humanBilling` is `card-on-file`. That a monthly plan is then charged to the card is my inference; no page read says it in words.
 
 ## Empty cells
 
