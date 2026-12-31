@@ -1,0 +1,119 @@
+{
+  "$schema": "https://public-agents.com/schemas/tool.schema.json",
+  "schemaVersion": 1,
+  "slug": "monday-mcp",
+  "name": "monday.com Platform MCP server",
+  "kind": "service",
+  "status": "active",
+  "summary": "monday.com's hosted Platform MCP server at mcp.monday.com/mcp lets an agent read and write boards, items, docs, forms, users and automations in a monday.com account; the vendor's reference lists 64 tools; calls count toward the account's daily API limit. Access is OAuth 2.0 or a personal API token; third-party clients register by CIMD or DCR and need an account admin's approval. Keyless initialize answered 401 with an RFC 9728 challenge on 2026-10-19 and, byte-identical, on 2026-12-19; the same Platform Agent also answers over A2A, 401 keyless there too, with no challenge.",
+  "vendor": {
+    "name": "monday.com Ltd.",
+    "url": "https://monday.com/",
+    "kind": "organization"
+  },
+  "license": "MIT (repository); hosted under monday.com's Terms of Service",
+  "pricing": "freemium",
+  "agentAccess": {
+    "noAccountNeeded": false,
+    "auth": "oauth",
+    "notes": "Keyless 2026-10-19 and 2026-12-19, same bytes: initialize to mcp.monday.com/mcp 401 'Not Authenticated' with a resource_metadata challenge; the issuer auth.monday.com/mcp (S256, DCR, CIMD, none; private_key_jwt added by 12-19). The A2A endpoint answers the same 32-byte 401 without a challenge."
+  },
+  "payments": {
+    "machinePayable": false,
+    "protocols": [],
+    "methods": [
+      "card",
+      "other",
+      "invoice"
+    ],
+    "humanBilling": "card-on-file",
+    "priceList": "https://monday.com/pricing",
+    "notes": "Read 2026-10-19: no 402 seen, no machine-payment page in the developer index. Free plan '$ 0 free forever Up to 2 seats', 'Start free, no credit card needed.'; paid plans per seat per month, API-call allowance by plan. Terms: Fees charged via the customer's selected payment method; auto-renewal."
+  },
+  "surfaces": {
+    "homepage": "https://monday.com/",
+    "docs": "https://developer.monday.com/api-reference/docs/mondaycom-mcp",
+    "llmsTxt": "https://developer.monday.com/api-reference/llms.txt",
+    "skills": [
+      "https://monday.com/.well-known/agent-skills/index.json"
+    ],
+    "mcp": "https://mcp.monday.com/mcp",
+    "api": "https://developer.monday.com/api-reference/docs/authentication",
+    "openapi": "https://monday.com/openapi.json",
+    "source": "https://github.com/mondaycom/mcp"
+  },
+  "social": {
+    "github": "mondaycom"
+  },
+  "domains": [
+    "monday.com",
+    "developer.monday.com",
+    "mcp.monday.com",
+    "auth.monday.com"
+  ],
+  "maintainers": [],
+  "provenance": "third-party",
+  "jobs": [
+    {
+      "job": "cs.triage-route-tickets",
+      "summary": "monday service: AI columns summarize, categorize and assign new tickets \"to the agent best equipped to handle it\", and AI rules \"categorize and prioritize tickets\". Agreement with a trained agent is not published. The vendor's words; not measured.",
+      "source": "https://support.monday.com/hc/en-us/articles/30182980937106-Smart-assignment-on-monday-service",
+      "sources": [
+        "https://support.monday.com/hc/en-us/articles/28587109736594-Using-AI-on-the-monday-service-Tickets-board",
+        "https://support.monday.com/hc/en-us/articles/25753174108434-Available-plan-types-on-monday-service"
+      ]
+    },
+    {
+      "job": "cs.draft-agent-replies",
+      "summary": "monday sidekick drafts a \"ready-to-send message based on the ticket's context and timeline\"; \"Every draft links back to the knowledge sources sidekick used\". How much editing drafts need is not published. Not measured.",
+      "source": "https://support.monday.com/hc/en-us/articles/28587109736594-Using-AI-on-the-monday-service-Tickets-board"
+    },
+    {
+      "job": "cs.deflect-tier1",
+      "summary": "Service AI agents answer requests from the customer's documents and hand over to a person when coverage is low. \"AI resolved\" includes answers the requester \"implicitly accepted\". No rate is published. Not measured.",
+      "source": "https://support.monday.com/hc/en-us/articles/40379129816978-Test-and-monitor-monday-service-AI-agents",
+      "sources": [
+        "https://support.monday.com/hc/en-us/articles/34740933271058-Get-started-with-monday-service-AI-agents"
+      ]
+    },
+    {
+      "job": "hr.answer-policy-questions",
+      "summary": "Service AI agents answer from the customer's documents, cite sourced ones, and route to a person when knowledge coverage is too low; \"PTO, and leave policies\" is an example topic. Accuracy is not published. Not measured.",
+      "source": "https://support.monday.com/hc/en-us/articles/34740933271058-Get-started-with-monday-service-AI-agents"
+    },
+    {
+      "job": "it.answer-internal-knowledge-questions",
+      "summary": "Service AI agents answer from monday docs, files, web pages, Confluence Cloud or SharePoint; for sourced knowledge the agent \"cites the source and includes a link\". No match goes to a person. Not measured.",
+      "source": "https://support.monday.com/hc/en-us/articles/34740933271058-Get-started-with-monday-service-AI-agents"
+    },
+    {
+      "job": "sales.summarize-calls",
+      "summary": "monday Smart Call records and transcribes each call and gives \"detected topics, decisions, and results, and concrete action items with owners\". Objections are not a listed part of the summary. Not measured.",
+      "source": "https://support.monday.com/hc/en-us/articles/35893698534674-Get-started-with-monday-Smart-Call"
+    },
+    {
+      "job": "sales.update-crm-from-conversations",
+      "summary": "Auto-update CRM reads emails, calls and meetings and suggests column changes on Leads and Deals boards; a person approves each one or all at once. It is \"currently in Alpha\". Not measured.",
+      "source": "https://support.monday.com/hc/en-us/articles/40139971272466-Auto-update-CRM"
+    },
+    {
+      "job": "sales.score-leads",
+      "summary": "\"AI-powered lead scoring automatically qualifies your leads based on custom criteria\"; another page calls it a weighted score of two default factors. No evidence on conversion is published. Ultimate plan. Not measured.",
+      "source": "https://support.monday.com/hc/en-us/articles/25760992782226-Available-plan-types-on-monday-CRM",
+      "sources": [
+        "https://support.monday.com/hc/en-us/articles/360013494979-monday-CRM-Ultimate"
+      ]
+    },
+    {
+      "job": "mkt.draft-campaign-copy",
+      "summary": "monday campaigns generates an email campaign from a described audience, tone and action, with the brand's logo, colors and images; its AI \"scans one primary URL to understand products, competitors, and brand voice\". No page read reports how much editing drafts need. Not measured.",
+      "source": "https://support.monday.com/hc/en-us/articles/29979276507282-AI-generated-campaigns",
+      "sources": [
+        "https://support.monday.com/hc/en-us/articles/26118153259538-Get-started-with-monday-campaigns"
+      ]
+    }
+  ],
+  "created": "2026-10-19",
+  "updated": "2026-12-31",
+  "version": 1
+}
