@@ -5,7 +5,7 @@
   "name": "Forethought",
   "kind": "service",
   "status": "active",
-  "summary": "Customer-support AI agents (Solve, Triage, Assist, Discover, QA) trained on a company's own ticket history; Zendesk completed its acquisition on 2026-03-26. Triage tags, prioritizes and routes tickets. Claims 'Up to 98% Ticket prediction rate', undefined. No MCP server; APIs 401 keyless.",
+  "summary": "Customer-support AI agents (Solve, Triage, Assist, Discover, QA) trained on a company's own ticket history; Zendesk completed its acquisition on 2026-03-26. Triage tags, prioritizes and routes tickets. Claims 'Up to 98% Ticket prediction rate', undefined. An MCP server with one tool reaches Solve; it needs a token the vendor issues.",
   "vendor": {
     "name": "Forethought (a Zendesk company)",
     "url": "https://forethought.ai/",
@@ -26,21 +26,22 @@
   "agentAccess": {
     "noAccountNeeded": false,
     "auth": "api-key",
-    "notes": "No MCP server found. Keyless 2026-11-12: POST api.forethought.ai/api/predict (Triage) 401 'Not authenticated'; GET app.forethought.ai/solve/api/v1/metadata 401 'Invalid token'; both carry x-zendesk-zorg. Docs at support.forethought.ai redirect to a sign-in page."
+    "notes": "Solve's MCP server takes a bearer token that only the vendor issues; keyless initialize on 2026-12-31: 401, no challenge. Keyless 2026-11-12: Triage API 401 'Not authenticated', Solve API 401 'Invalid token'."
   },
   "surfaces": {
     "homepage": "https://forethought.ai/",
-    "docs": null,
+    "docs": "https://support.zendesk.com/hc/en-us/articles/10702456117530--Forethought-Using-the-Forethought-MCP-Server",
     "llmsTxt": "https://forethought.ai/llms.txt",
     "skills": [],
-    "mcp": null,
+    "mcp": "https://solve-api.forethought.ai/mcp/",
     "api": null,
     "openapi": null
   },
   "domains": [
     "forethought.ai",
     "api.forethought.ai",
-    "app.forethought.ai"
+    "app.forethought.ai",
+    "solve-api.forethought.ai"
   ],
   "maintainers": [],
   "provenance": "third-party",
@@ -51,15 +52,17 @@
       "source": "https://forethought.ai/platform/triage",
       "sources": [
         "https://forethought.ai/case-studies/achievers",
-        "https://forethought.ai/faq"
+        "https://forethought.ai/faq",
+        "https://support.zendesk.com/hc/en-us/articles/10702394918682--Forethought-Viewing-model-performance-in-Triage-Insights"
       ]
     },
     {
       "job": "cs.deflect-tier1",
-      "summary": "Solve \"detects their intent and instantly resolves the issue with the right Autoflow or knowledge base article\". \"Up to 98%\" resolution rate, undefined; another page says 84% on average. The vendor's words; not measured.",
+      "summary": "Solve \"detects their intent and instantly resolves the issue with the right Autoflow or knowledge base article\". \"Up to 98%\" resolution rate, undefined; another page says 84% on average. An outside agent reaches it by MCP, with a token. Not measured.",
       "source": "https://forethought.ai/platform/solve",
       "sources": [
-        "https://forethought.ai/platform/assist"
+        "https://forethought.ai/platform/assist",
+        "https://support.zendesk.com/hc/en-us/articles/10702456117530--Forethought-Using-the-Forethought-MCP-Server"
       ]
     },
     {
@@ -79,6 +82,6 @@
     }
   ],
   "created": "2026-11-12",
-  "updated": "2026-12-25",
+  "updated": "2026-12-31",
   "version": 1
 }
