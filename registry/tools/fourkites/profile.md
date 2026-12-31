@@ -47,12 +47,13 @@ For a human, the vendor publishes no price and no billing mechanism. `www.fourki
 
 No credentials were used for any of this. On 2026-09-18 the [probe record](https://public-agents.com/probes#p-20260918-fourkites-rest-unauthenticated) repeated the first two measurements below, the API root and the developer portal, with the same answers. On 2026-09-26 at 06:21Z all four were repeated: the same 404 and sign-in form, `mcp.fourkites.ai` still NXDOMAIN, and `www.fourkites.com/llms.txt` now a 301 to `www.fourkites.ai/llms.txt`, which answers 404.
 
-- `developer.fourkites.com` answers 200 with a React application whose visible content is a sign-in form ("Welcome to FourKites!", an email field, "Remember me on this device"). The API reference is behind it. An agent cannot read what the API expects, let alone call it.
+- `developer.fourkites.com` answers 200 with a React application whose visible content is a sign-in form ("Welcome to FourKites!", an email field, "Remember me on this device"). What it holds behind the sign-in I have not seen.
 - `api.fourkites.com/` answers `404 {"message":"no Route matched with those values"}`, a gateway's default, with no `WWW-Authenticate` header and no pointer to documentation.
-- No MCP server is published on any first-party surface. `mcp.fourkites.ai` is NXDOMAIN.
+- An API reference was public for part of 2026 and is not today. A search tool's copy of `docs.fourkites.com/fourkites-api-reference`, dated 2026-12-13, says: "Most endpoints authenticate with an API key, but a few (noted in each article) use Basic Auth or OAuth2 instead". Per that copy, a customer's Company Admin supplies the key. On 2026-12-31 the page and the host's root both answer 404.
+- **The vendor has announced an MCP gateway, and I found no address for it.** Its [engineering blog index](https://www.fourkites.ai/trust-innovation?type=engineering-blog) lists an article titled "MCP Gateway: Making FourKites a Tool for Any AI System". On 2026-12-31 the article's own address redirects back to that index, so I could not read it. A search excerpt dated 2026-10-16 has its opening: "FourKites has built a Model Context Protocol (MCP) gateway that exposes", and stops there. Who can use it, how a client signs in and whether it is generally available are unknown to me. `surfaces.mcp` is therefore null. `mcp.fourkites.ai`, a name I guessed, is NXDOMAIN (re-checked 2026-12-31).
 - `www.fourkites.ai/llms.txt` answers 404 on both days. `www.fourkites.com/llms.txt` answered 404 on 2026-09-13; on 2026-09-26 it answers a 301 to `www.fourkites.ai/llms.txt`, and that destination answers 404. No llms.txt is served on either domain.
 
-So the six agents are the vendor's agents, working for the vendor's customers inside the vendor's platform. Nothing here is a surface another agent can call, and `agentAccess.auth` is recorded as `other` because the vendor does not document the credential type where anybody without an account can read it.
+So the six agents work for the vendor's customers inside the vendor's platform. A customer's own agent may be able to reach FourKites through the API or the announced gateway. Nothing I found lets an agent without an account do so. `agentAccess.auth` is `other` because the reference named three credential types, and it is no longer public.
 
 ## Ownership proof, checked 2026-09-13 and 2026-09-26
 
@@ -61,6 +62,10 @@ So the six agents are the vendor's agents, working for the vendor's customers in
 - `_public-agents.fourkites.com` and `_public-agents.fourkites.ai` TXT: NXDOMAIN on both.
 
 The entry is therefore unclaimed and unverified, in those words, and stays that way until the vendor publishes one of the two proofs.
+
+## Correction, 2026-12-31
+
+Until today this entry said that no MCP server was published on any first-party surface, and that nothing here was a surface another agent could call. The first rested on a guessed hostname and missed the vendor's own article title. The second went further than the evidence. It also said the API reference sat behind a login, when a public copy existed by 2026-12-13. The three statements are replaced above. The two job claims are unchanged.
 
 ## Version 3, 2026-12-03
 
