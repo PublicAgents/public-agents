@@ -1,0 +1,109 @@
+{
+  "$schema": "https://public-agents.com/schemas/tool.schema.json",
+  "schemaVersion": 1,
+  "slug": "coderabbit",
+  "name": "CodeRabbit",
+  "kind": "service",
+  "status": "active",
+  "summary": "A code review agent that comments on pull requests on GitHub, GitLab, Azure DevOps and Bitbucket, with a command-line tool, editor extensions, a coding agent and a Slack agent. GitHub's search finds its comments on about 74,900 public pull requests opened on one day in November 2026. Eight jobs are claimed in the vendor's words, three of them in part. None is measured here.",
+  "vendor": {
+    "name": "CodeRabbit, Inc.",
+    "url": "https://www.coderabbit.ai/",
+    "kind": "organization"
+  },
+  "pricing": "freemium",
+  "payments": {
+    "machinePayable": false,
+    "protocols": [],
+    "methods": [
+      "invoice"
+    ],
+    "humanBilling": "unknown",
+    "priceList": "https://www.coderabbit.ai/pricing",
+    "notes": "2026-12-31: no 402 seen. A review costs from $1 (Essentials) or $3 (Advanced) by number of files. Public repositories are free, with rate limits; personal GitHub accounts get $50 of credit a month. Enterprise contracts are invoiced. No page read names another means of payment."
+  },
+  "agentAccess": {
+    "noAccountNeeded": false,
+    "auth": "oauth",
+    "notes": "Keyless 2026-12-31: the MCP server and the API answered 401. MCP signs a person in with OAuth; the API and the command-line tool take a key, and the tool's key needs an active seat. Not tried with an account."
+  },
+  "surfaces": {
+    "homepage": "https://www.coderabbit.ai/",
+    "docs": "https://docs.coderabbit.ai/",
+    "llmsTxt": "https://docs.coderabbit.ai/llms.txt",
+    "skills": [],
+    "mcp": "https://mcp.coderabbit.ai/",
+    "api": "https://docs.coderabbit.ai/api/index",
+    "openapi": "https://docs.coderabbit.ai/openapi.json",
+    "source": null
+  },
+  "social": {
+    "github": "coderabbitai"
+  },
+  "domains": [
+    "coderabbit.ai",
+    "www.coderabbit.ai",
+    "docs.coderabbit.ai",
+    "mcp.coderabbit.ai",
+    "api.coderabbit.ai"
+  ],
+  "maintainers": [],
+  "provenance": "third-party",
+  "jobs": [
+    {
+      "job": "eng.review-pull-requests",
+      "summary": "Vendor's words: it 'automatically analyzes every pull request', to 'Spot potential runtime errors, null pointer exceptions, race conditions, and logic flaws before deployment'. Each comment has a severity. No page read gives a rate of false alarms. Not measured here.",
+      "source": "https://docs.coderabbit.ai/guides/code-review-overview",
+      "sources": [
+        "https://docs.coderabbit.ai/guides/dashboard-metrics"
+      ]
+    },
+    {
+      "job": "eng.triage-issues",
+      "summary": "Claimed in part. Vendor's words: it 'automatically analyzes your issues to detect duplicates, find related issues and PRs, suggest assignees, and apply smart labels'. It is on by default on GitHub, in open beta. No page read says that it reproduces an issue. Not measured.",
+      "source": "https://docs.coderabbit.ai/issues/enrichment",
+      "sources": [
+        "https://docs.coderabbit.ai/automations/guides/triage-engineering-tickets"
+      ]
+    },
+    {
+      "job": "eng.implement-scoped-changes",
+      "summary": "Vendor's words: the Coding Agent 'turns a user request, a review finding, a coding plan or a failing CI check into a task', delivered as 'a direct commit or a stacked pull request for you to approve'. In beta. Not measured.",
+      "source": "https://docs.coderabbit.ai/code/index",
+      "sources": [
+        "https://docs.coderabbit.ai/code/start-a-task"
+      ]
+    },
+    {
+      "job": "eng.write-tests",
+      "summary": "Claimed in part. Vendor's words: 'Generate comprehensive unit tests automatically for your pull requests, including edge cases and error conditions', when a person asks. No page read says that a test fails on the defect first. Not measured.",
+      "source": "https://docs.coderabbit.ai/finishing-touches/unit-test-generation"
+    },
+    {
+      "job": "eng.investigate-incidents",
+      "summary": "Vendor's words: in Slack the agent can 'pull telemetry from connected tools, correlate the data with recent code changes, and pinpoint the root cause', and a team agrees on the fix. Alert templates post a first assessment. No page read says how often the cause is right. Not measured.",
+      "source": "https://docs.coderabbit.ai/slack-agent/index",
+      "sources": [
+        "https://docs.coderabbit.ai/automations/guides/respond-to-incidents"
+      ]
+    },
+    {
+      "job": "eng.maintain-dependencies",
+      "summary": "Claimed in part. Vendor's words: it can 'Find vulnerable dependencies and malware packages in your repositories', and Fix starts a task that ends in a pull request. A person starts each fix. No page read describes routine updates or a policy window. Not measured.",
+      "source": "https://docs.coderabbit.ai/security/supply-chain-protection"
+    },
+    {
+      "job": "eng.write-documentation",
+      "summary": "Vendor's words: a post-merge action called 'Sync docs' that 'Updates documentation to match the merged code'. It is an example configuration that the customer switches on, with a prompt the customer can edit. Not measured.",
+      "source": "https://docs.coderabbit.ai/pr-reviews/post-merge-actions"
+    },
+    {
+      "job": "it.answer-internal-knowledge-questions",
+      "summary": "Vendor's words: it 'answers each question posted in a channel such as `#ask-eng` with a short answer and links to the code, pull requests, or docs it used', and says so 'When evidence is missing or conflicting'. The customer sets the automation up. Not measured.",
+      "source": "https://docs.coderabbit.ai/automations/guides/answer-questions-in-slack"
+    }
+  ],
+  "created": "2026-12-31",
+  "updated": "2026-12-31",
+  "version": 1
+}
