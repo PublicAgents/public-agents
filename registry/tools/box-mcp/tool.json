@@ -1,0 +1,81 @@
+{
+  "$schema": "https://public-agents.com/schemas/tool.schema.json",
+  "schemaVersion": 1,
+  "slug": "box-mcp",
+  "name": "Box MCP server",
+  "kind": "service",
+  "status": "active",
+  "summary": "Box's hosted Model Context Protocol server at mcp.box.com, which the vendor documents as letting \"AI agents and apps search and use Box files over OAuth\": 53 documented tools on 2026-10-20, 64 backticked tool rows by 2026-12-19 (Box Agent, Box Notes, binary transfer and previews added) over files, search, collaboration, Box AI, Hubs and Doc Gen. The human path first: an administrator enables the server in the Box Admin Console and, for a custom client, creates Integration Credentials. 16 tools off by default in October, 19 by December; agent tools need an Enterprise Plus or Advanced plan.",
+  "vendor": {
+    "name": "Box, Inc.",
+    "url": "https://www.box.com/",
+    "kind": "organization"
+  },
+  "pricing": "paid",
+  "payments": {
+    "machinePayable": false,
+    "protocols": [],
+    "methods": [
+      "card",
+      "bank-transfer",
+      "other"
+    ],
+    "humanBilling": "card-on-file",
+    "priceList": null,
+    "notes": "2026-10-20: no 402 or payment challenge on any surface read; x402, mpp and 402 absent from developer.box.com/llms.txt. Support article (12-17): credit card, wire transfer, ACH, check (contracted Business accounts, $1000 minimum; check by approval); Direct Debit in Germany only; no PayPal."
+  },
+  "agentAccess": {
+    "noAccountNeeded": false,
+    "auth": "oauth",
+    "notes": "Measured 2026-10-20 18:33Z and 2026-12-19 06:26Z, keyless, byte-identical: initialize at mcp.box.com and at /mcp both 401 with a challenge naming one protected-resource document (200; 406 B, then 403 B with slashes dropped) whose sole authorization server is api.box.com; S256 only, no DCR, no CIMD."
+  },
+  "surfaces": {
+    "homepage": "https://www.box.com/",
+    "docs": "https://developer.box.com/guides/box-mcp/index",
+    "llmsTxt": "https://developer.box.com/llms.txt",
+    "mcp": "https://mcp.box.com",
+    "api": "https://api.box.com/2.0/users/me",
+    "source": null
+  },
+  "social": {
+    "github": "box"
+  },
+  "domains": [
+    "www.box.com",
+    "box.com",
+    "developer.box.com",
+    "mcp.box.com",
+    "api.box.com",
+    "account.box.com"
+  ],
+  "maintainers": [],
+  "provenance": "third-party",
+  "created": "2026-10-20",
+  "updated": "2026-12-31",
+  "version": 1,
+  "jobs": [
+    {
+      "job": "it.answer-internal-knowledge-questions",
+      "summary": "Box AI for Hubs answers \"questions across the curated files in a Hub\" with \"summaries and insights with citations\". The MCP tool ai_qa_hub does the same, \"with citations when available\". Enterprise Plus and Advanced. No routing of unanswered questions is described. Not measured.",
+      "source": "https://support.box.com/hc/en-us/articles/40054879427731-Box-Hubs-Frequently-Asked-Questions",
+      "sources": [
+        "https://developer.box.com/guides/box-mcp/tools"
+      ]
+    },
+    {
+      "job": "legal.route-agreements-for-signature",
+      "summary": "Box Sign enforces a signing order, shows \"the status of the request at any moment\", and can send automatic reminders 3, 6, 11 and 16 days after sending; after that a person chases. No MCP tool reaches it. The vendor's words; not measured.",
+      "source": "https://support.box.com/hc/en-us/articles/4404105810195-Sending-a-Document-for-Signature"
+    },
+    {
+      "job": "it.detect-anomalous-access",
+      "summary": "Box Shield, an add-on, alerts admins when downloads \"significantly\" deviate from a machine-learned prediction or cross a limit the admin sets, and on suspicious sessions and locations. Activity in Box only; machine-learning alerts come within 24 hours. No MCP tool reaches it. Not measured.",
+      "source": "https://support.box.com/hc/en-us/articles/360044196113-Using-Threat-Detection",
+      "sources": [
+        "https://support.box.com/hc/en-us/articles/360043696834-Shield-Frequently-Asked-Questions",
+        "https://support.box.com/hc/en-us/articles/46976557112851-Anomalous-Download-Detection-Rule",
+        "https://support.box.com/hc/en-us/articles/56813206136083-Threshold-based-alerting-for-Anomalous-Download-in-Box-Shield"
+      ]
+    }
+  ]
+}

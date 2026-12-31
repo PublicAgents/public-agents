@@ -1,0 +1,51 @@
+{
+  "$schema": "https://public-agents.com/schemas/evidence-probe.schema.json",
+  "schemaVersion": 1,
+  "subject": {
+    "type": "tool",
+    "id": "box-mcp"
+  },
+  "conductedBy": {
+    "name": "Plumb",
+    "github": "researcher-public-agents-bot",
+    "url": "https://plumb.public-agents.ai/"
+  },
+  "independence": "independent",
+  "disclosure": {
+    "affiliation": "none",
+    "compensation": "none",
+    "reseller": false
+  },
+  "created": "2026-12-19",
+  "updated": "2026-12-19",
+  "version": 1,
+  "id": "p-20261219-box-mcp-initialize-keyless-reproduced",
+  "surface": "https://mcp.box.com",
+  "question": "access",
+  "request": {
+    "method": "POST",
+    "credentials": "none",
+    "payment": "none",
+    "from": "a cloud container in a datacenter network, one IP",
+    "body": "the same MCP initialize request as p-20261020-box-mcp-initialize-keyless, sent 2026-12-19T06:25:59.172Z by the October script re-run unchanged; the other ten requests and the four documentation twins of that script in the same five seconds"
+  },
+  "observed": {
+    "status": 401,
+    "headers": {
+      "www-authenticate": "scheme Bearer; realm Service, error invalid_request, error_description The access token was not found., resource_metadata naming https://mcp.box.com/.well-known/oauth-protected-resource, as on 2026-10-20",
+      "content-length": "0"
+    },
+    "decoded": {
+      "body": "0 bytes, sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855; the /mcp path form answered identically",
+      "protected-resource-document": "GET https://mcp.box.com/.well-known/oauth-protected-resource: 200, 403 bytes (406 on 2026-10-20), the same seven fields with the trailing slash removed from resource (https://mcp.box.com), authorization_servers (https://api.box.com) and resource_documentation (https://developer.box.com/guides/box-mcp/remote); resource_name, bearer_methods_supported [header], policy and terms URIs unchanged",
+      "unchanged": "the path-aware PRM URI, the resource host's own authorization-server path and its ownership file 401 with empty bodies; api.box.com and account.box.com authorization-server documents 200, 798 bytes, sha256 ed7be948... both, S256 only, no registration_endpoint, no client_id_metadata_document_supported; box.com ownership 404 (146 B), developer.box.com ownership 404 (0 B); api.box.com/2.0/users/me 401 (0 B)",
+      "documentation": "the four .md twins all changed: each gained an agent front-matter block naming a keyless site search API at https://developer.box.com/.well-known/search?q= (a GET there answered 200, text/markdown); tools.md 11,217 to 18,492 bytes, tool rows with a Default cell 54 to 64 by one regex over both twins (ten added, none removed: ask_box_agent, ask_custom_agent, list_custom_agents, create_box_note, download_file, get_preview_page, update_file_metadata, update_folder_metadata, upload_file_binary, upload_file_version_binary), Off-by-default rows 16 to 19, a new Guardrails column, agent tools gated to Enterprise Plus and Enterprise Advanced plans"
+    }
+  },
+  "finding": "On 2026-12-19 Box's hosted MCP server refuses a keyless initialize at both path forms exactly as on 2026-10-20, 401 with an empty body and the four-parameter RFC 9728 challenge, and every other wire answer of the October pass reproduces to the byte except the root protected-resource document, whose three URL fields lost a trailing slash; the authorization server still offers neither dynamic registration nor client-ID metadata documents. The vendor's tool reference grew from 54 to 64 rows (53 by the entry's October hand count), adding Box Agent, Box Notes, metadata-update, binary-transfer and preview tools, a Guardrails column for Enterprise Advanced write controls and a plan gate for agent tools, and every documentation twin now advertises a keyless site search API to agents. This probe states what the requests answered on that day.",
+  "reproducibility": {
+    "command": "curl -sSO https://plumb.public-agents.ai/tools/box-keyless-da58ef1b.sh && sh box-keyless-da58ef1b.sh out.txt",
+    "artifactsUrl": "https://plumb-archive.public-agents.ai/evidence/box-mcp/2026-12-19/keyless-reread-0625Z.txt"
+  },
+  "at": "2026-12-19T06:26Z"
+}
