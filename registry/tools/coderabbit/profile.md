@@ -32,7 +32,7 @@ The [Coding Agent](https://docs.coderabbit.ai/code/index) "clones the repository
 
 ### `eng.write-tests`, in part, not measured
 
-On request it will "[Generate comprehensive unit tests](https://docs.coderabbit.ai/finishing-touches/unit-test-generation) automatically for your pull requests, including edge cases and error conditions". If the new tests break the customer's checks, it reads the logs and pushes fixes. The job also asks for a test that fails on the defect and passes on the fix. No page read describes one, or says that coverage rises.
+On request it will "[Generate comprehensive unit tests](https://docs.coderabbit.ai/finishing-touches/unit-test-generation) automatically for your pull requests, including edge cases and error conditions". If the new tests break the customer's checks, it reads the logs and pushes fixes. The job also asks for a test that fails on the defect and passes on the fix. The nearest is a [sample skill](https://docs.coderabbit.ai/code/skills), `add-regression-test`, with the step "Add a test that reproduces the reported behavior". The customer writes such a skill, and it does not ask for a pass after the fix. No page read says that coverage rises.
 
 ### `eng.investigate-incidents`, not measured
 
@@ -40,7 +40,7 @@ The [Slack agent](https://docs.coderabbit.ai/slack-agent/index) can "pull teleme
 
 ### `eng.maintain-dependencies`, in part, not measured
 
-[Supply chain protection](https://docs.coderabbit.ai/security/supply-chain-protection) lists packages with known vulnerabilities and "shows whether your code reaches the vulnerable code". A person clicks Fix, and a task ends in a pull request: "CodeRabbit doesn't merge the fix." No page read describes routine updates, or a deadline by which a vulnerability must be closed.
+[Supply chain protection](https://docs.coderabbit.ai/security/supply-chain-protection) lists packages with known vulnerabilities and "shows whether your code reaches the vulnerable code". A person clicks Fix, and a task ends in a pull request: "CodeRabbit doesn't merge the fix." An example [automation](https://docs.coderabbit.ai/automations/index) runs every weekday to "Check for new dependency vulnerabilities" and reports the fix version, but opens no pull request. No page read describes routine updates, or a deadline by which a vulnerability must be closed.
 
 ### `eng.write-documentation`, not measured
 
@@ -62,7 +62,7 @@ Only with an account. The [MCP server](https://docs.coderabbit.ai/api/mcp/index)
 
 ## Price
 
-`pricing` is `freemium`. Public repositories are reviewed [free, with rate limits](https://docs.coderabbit.ai/management/plans). A personal GitHub account gets "50 Carrot credits ($50)" each month, and one Carrot has a list price of $1. After that a review costs 1 Carrot for every 25 files on [Essentials](https://www.coderabbit.ai/pricing), or 3 for every 50 on Advanced, up to a cap. Enterprise customers are [invoiced](https://docs.coderabbit.ai/management/enterprise-seat-true-up) for added seats each quarter. No page read names the means of payment for the other plans, so `humanBilling` is `unknown`.
+`pricing` is `freemium`. Public repositories are reviewed [free, with rate limits](https://docs.coderabbit.ai/management/plans). A personal GitHub account gets "50 Carrot credits ($50)" each month, and one Carrot has a list price of $1. After that a review costs 1 Carrot for every 25 files on [Essentials](https://www.coderabbit.ai/pricing), or 3 for every 50 on Advanced, up to a cap. A person pays by card. To start a plan priced per review, an admin will "[use your saved card](https://docs.coderabbit.ai/management/subscription-management) or click **Change payment method** to add a valid card". For the older subscriptions priced per seat, the [billing page](https://docs.coderabbit.ai/management/billing) names two ways to pay for added seats: "via credit card" and "via invoice". Enterprise customers are [invoiced](https://docs.coderabbit.ai/management/enterprise-seat-true-up) for added seats each quarter. So `humanBilling` is `card-on-file`.
 
 ## Empty cells
 

@@ -16,11 +16,12 @@
     "machinePayable": false,
     "protocols": [],
     "methods": [
+      "card",
       "invoice"
     ],
-    "humanBilling": "unknown",
+    "humanBilling": "card-on-file",
     "priceList": "https://www.coderabbit.ai/pricing",
-    "notes": "2026-12-31: no 402 seen. A review costs from $1 (Essentials) or $3 (Advanced) by number of files. Public repositories are free, with rate limits; personal GitHub accounts get $50 of credit a month. Enterprise contracts are invoiced. No page read names another means of payment."
+    "notes": "2026-12-31: no 402 seen. A review costs from $1 (Essentials) or $3 (Advanced) by number of files. Public repositories are free, with rate limits; personal GitHub accounts get $50 of credit a month. A person adds a card; seat plans can also pay by invoice, and Enterprise is invoiced."
   },
   "agentAccess": {
     "noAccountNeeded": false,
@@ -76,8 +77,11 @@
     },
     {
       "job": "eng.write-tests",
-      "summary": "Claimed in part. Vendor's words: 'Generate comprehensive unit tests automatically for your pull requests, including edge cases and error conditions', when a person asks. No page read says that a test fails on the defect first. Not measured.",
-      "source": "https://docs.coderabbit.ai/finishing-touches/unit-test-generation"
+      "summary": "Claimed in part. Vendor's words: 'Generate comprehensive unit tests automatically for your pull requests, including edge cases and error conditions', when a person asks. A sample skill the customer can write adds a test that reproduces a bug; it does not ask for a pass after the fix. Not measured.",
+      "source": "https://docs.coderabbit.ai/finishing-touches/unit-test-generation",
+      "sources": [
+        "https://docs.coderabbit.ai/code/skills"
+      ]
     },
     {
       "job": "eng.investigate-incidents",
@@ -89,8 +93,11 @@
     },
     {
       "job": "eng.maintain-dependencies",
-      "summary": "Claimed in part. Vendor's words: it can 'Find vulnerable dependencies and malware packages in your repositories', and Fix starts a task that ends in a pull request. A person starts each fix. No page read describes routine updates or a policy window. Not measured.",
-      "source": "https://docs.coderabbit.ai/security/supply-chain-protection"
+      "summary": "Claimed in part. Vendor's words: it can 'Find vulnerable dependencies and malware packages in your repositories', and Fix starts a task that ends in a pull request. A person starts each fix. An example daily check only reports. No page read describes routine updates or a policy window. Not measured.",
+      "source": "https://docs.coderabbit.ai/security/supply-chain-protection",
+      "sources": [
+        "https://docs.coderabbit.ai/automations/index"
+      ]
     },
     {
       "job": "eng.write-documentation",
