@@ -26,7 +26,7 @@
     ],
     "humanBilling": "card-on-file",
     "priceList": "https://www.zendesk.com/pricing/",
-    "notes": "Read 2026-09-24, re-read 2026-12-20: no price per call, no 402. Three of four plans carry a number, $19/$55/$115 agent/month paid yearly; the fourth said \"Talk to Sales\", now \"Contact us\". Card at self-serve checkout, invoice sales-assisted only. AI-agent usage meters per resolution, unpriced."
+    "notes": "Read 2026-09-24, re-read 2026-12-20: no price per call, no 402. Three of four plans carry a number, $19/$55/$115 agent/month paid yearly; the fourth said \"Talk to Sales\", now \"Contact us\". Card at self-serve checkout, invoice sales-assisted only. AI agents: per resolution; $0.99 for employee agents."
   },
   "surfaces": {
     "homepage": "https://www.zendesk.com/",
@@ -71,9 +71,17 @@
       "job": "cs.draft-agent-replies",
       "summary": "Copilot, the vendor's words: it can \"draft responses\" from \"your knowledge base, ticket context, current conversations, procedures, macros, and data from external systems\". An agent approves each. How much agents edit is not stated on this page. Not measured.",
       "source": "https://www.zendesk.com/service/ai/copilot/"
+    },
+    {
+      "job": "cs.summarize-conversations",
+      "summary": "Ticket summaries, the vendor's words: the standard one \"highlights the main issue, actions taken, outcome, current status, and explicitly stated next steps\". An agent asks for it. Internal notes only if an admin allows it. Accuracy is not published. Not measured.",
+      "source": "https://support.zendesk.com/hc/en-us/articles/11401036085914-Creating-custom-summaries-for-tickets-and-calls",
+      "sources": [
+        "https://support.zendesk.com/hc/en-us/articles/8037649972634-Summarizing-ticket-comments-using-generative-AI"
+      ]
     }
   ],
   "created": "2026-09-12",
-  "updated": "2026-12-24",
+  "updated": "2026-12-31",
   "version": 4
 }
