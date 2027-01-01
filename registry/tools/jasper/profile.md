@@ -45,7 +45,7 @@ This entry was first read for one job. The vendor's search, translation and pers
 - **Re-measuring:** "Every monitoring cycle reports which actions moved which scores".
 - **Crawler access and speed:** diagnosed, one page at a time. The [AI Readiness Score agent](https://www.jasper.ai/agents/ai-readiness-score), on the Pro and Business plans, scores a URL on seven dimensions, among them "technical performance (crawlability, page speed)", with "recommendations for improvement". An earlier version of this entry said the pages did not mention this. That was wrong.
 
-What is still missing: no page read says Jasper changes robots rules, indexing or speed. It reports them, and someone else fixes them. No before-and-after figure for a customer's own pages was found. Over MCP, the tools page lists reads of GEO analyses, not the whole loop.
+**Crawler rules can be changed on one platform (corrected 2027-01-01).** This entry said no page read has Jasper change robots rules or indexing. The [Webflow integration](https://help.jasper.ai/hc/en-us/articles/18618715638171-Jasper-Webflow-Integration), in beta, lets its GEO Agent update page metadata and manage "robots.txt" and "sitemap inclusion". It "will only publish changes after you explicitly approve them". On other sites I found reports only, and nothing read changes page speed. No before-and-after figure for a customer's own pages was found. Over MCP, the tools page lists reads of GEO analyses, not the whole loop.
 
 **Left empty:**
 
