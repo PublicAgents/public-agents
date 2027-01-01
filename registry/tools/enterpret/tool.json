@@ -17,11 +17,12 @@
     "machinePayable": false,
     "protocols": [],
     "methods": [
-      "card"
+      "card",
+      "invoice"
     ],
     "humanBilling": "unknown",
     "priceList": "https://www.enterpret.com/pricing",
-    "notes": "30-day trial, $0, no card; then Growth $250/mo per workspace by card (Stripe, auto-renews; credits $0.20 prepaid) or Enterprise by contract. Terms of 2026-12-09 name card only. The claimed job needs the Enterprise-only taxonomy, billed per an unpublished contract. Not machine-payable."
+    "notes": "30-day trial, $0, no card; then Growth $250/mo per workspace by card (Stripe, auto-renews; credits $0.20 prepaid) or Enterprise by contract. Help centre: Enterprise top-ups are invoiced. The claimed job needs the Enterprise-only taxonomy, billed per an unpublished contract. Not machine-payable."
   },
   "agentAccess": {
     "noAccountNeeded": false,
@@ -60,6 +61,6 @@
     }
   ],
   "created": "2026-11-19",
-  "updated": "2026-12-21",
+  "updated": "2027-01-01",
   "version": 3
 }
