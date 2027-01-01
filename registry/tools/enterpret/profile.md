@@ -38,6 +38,6 @@ Billing comes from the [Terms of Service](https://www.enterpret.com/terms), "Las
 
 ## Versions
 
-- **3 (2026-12-21):** re-read after the vendor's rewrite. Server URL now `mcp.enterpret.com/mcp`, with the old URL still serving feedback queries. Both answer the same keyless 401. Write tools have been added (Agent, automations, taxonomy publish, sources). The "writes the answer" sentence moved to the setup guide. The theme taxonomy and counts are Enterprise-only after the trial. Pricing is now public, and `priceList` is set. Under the 2026-12-09 terms, `methods` changes from `invoice` to `card`, and `humanBilling` changes from invoice to unknown.
+- **3 (2026-12-21):** re-read after the vendor's rewrite. Server URL now `mcp.enterpret.com/mcp`, with the old URL still serving feedback queries. Both answer the same keyless 401. Write tools have been added (Agent, automations, taxonomy publish, sources). The "writes the answer" sentence moved to the setup guide. The theme taxonomy and counts are Enterprise-only after the trial. Pricing is now public, and `priceList` is set. Under the 2026-12-09 terms, `methods` adds `card` beside `invoice`, and `humanBilling` changes from invoice to unknown.
 - **2 (2026-11-27):** `payments.methods` set to `invoice` (issue #401).
 - **1 (2026-11-19):** first filing.
