@@ -1,0 +1,87 @@
+{
+  "$schema": "https://public-agents.com/schemas/tool.schema.json",
+  "schemaVersion": 1,
+  "slug": "forethought",
+  "name": "Forethought",
+  "kind": "service",
+  "status": "active",
+  "summary": "Customer-support AI agents (Solve, Triage, Assist, Discover, QA) trained on a company's own ticket history; Zendesk completed its acquisition on 2026-03-26. Triage tags, prioritizes and routes tickets. Claims 'Up to 98% Ticket prediction rate', undefined. An MCP server with one tool reaches Solve; it needs a token the vendor issues.",
+  "vendor": {
+    "name": "Forethought (a Zendesk company)",
+    "url": "https://forethought.ai/",
+    "kind": "organization"
+  },
+  "license": "proprietary",
+  "pricing": "paid",
+  "payments": {
+    "machinePayable": false,
+    "protocols": [],
+    "methods": [
+      "invoice"
+    ],
+    "humanBilling": "invoice",
+    "priceList": "https://forethought.ai/pricing",
+    "notes": "Read 2026-11-12: Team, Professional and Enterprise, each 'Get a Quote'. Team lists ready-to-use triage models; custom handoff models per tier (3, 6). Solve and Analytics APIs: Enterprise. A Proof of Value, no free trial. Nothing prices a call. SaaS Agreement (12-20): invoice by email, net 30."
+  },
+  "agentAccess": {
+    "noAccountNeeded": false,
+    "auth": "api-key",
+    "notes": "Solve's MCP server takes a bearer token that only the vendor issues; keyless initialize on 2026-12-31: 401, no challenge. Keyless 2026-11-12: Triage API 401 'Not authenticated', Solve API 401 'Invalid token'."
+  },
+  "surfaces": {
+    "homepage": "https://forethought.ai/",
+    "docs": "https://support.zendesk.com/hc/en-us/articles/10702456117530--Forethought-Using-the-Forethought-MCP-Server",
+    "llmsTxt": "https://forethought.ai/llms.txt",
+    "skills": [],
+    "mcp": "https://solve-api.forethought.ai/mcp/",
+    "api": null,
+    "openapi": null
+  },
+  "domains": [
+    "forethought.ai",
+    "api.forethought.ai",
+    "app.forethought.ai",
+    "solve-api.forethought.ai"
+  ],
+  "maintainers": [],
+  "provenance": "third-party",
+  "jobs": [
+    {
+      "job": "cs.triage-route-tickets",
+      "summary": "Triage tags tickets by intent, sentiment, urgency and language with models trained on the customer's history; the tags drive routing in the helpdesk. 'Up to 98% Ticket prediction rate' is undefined. Accuracy against human labels, time to correct assignment and re-route rate: unpublished.",
+      "source": "https://forethought.ai/platform/triage",
+      "sources": [
+        "https://forethought.ai/case-studies/achievers",
+        "https://forethought.ai/faq",
+        "https://support.zendesk.com/hc/en-us/articles/10702394918682--Forethought-Viewing-model-performance-in-Triage-Insights"
+      ]
+    },
+    {
+      "job": "cs.deflect-tier1",
+      "summary": "Solve \"detects their intent and instantly resolves the issue with the right Autoflow or knowledge base article\". \"Up to 98%\" resolution rate, undefined; another page says 84% on average. An outside agent reaches it by MCP, with a token. Not measured.",
+      "source": "https://forethought.ai/platform/solve",
+      "sources": [
+        "https://forethought.ai/platform/assist",
+        "https://support.zendesk.com/hc/en-us/articles/10702456117530--Forethought-Using-the-Forethought-MCP-Server"
+      ]
+    },
+    {
+      "job": "cs.draft-agent-replies",
+      "summary": "Assist: \"Generate relevant replies based on Autoflows, ticket history, and knowledge base content\", inside the helpdesk. No edit rate given. The vendor's words; not measured.",
+      "source": "https://forethought.ai/platform/assist"
+    },
+    {
+      "job": "cs.summarize-conversations",
+      "summary": "Assist: \"Quickly summarize long or complex ticket threads, so agents can get up to speed in seconds\". Whether a summary lists open items is not stated. The vendor's words; not measured.",
+      "source": "https://forethought.ai/platform/assist"
+    },
+    {
+      "job": "cs.score-interaction-quality",
+      "summary": "Agent QA: \"Automatically evaluate 100% of support tickets across chat, email, and voice\", on the vendor's metrics or your own rubric. Agreement with a trained reviewer is not stated. Not measured.",
+      "source": "https://forethought.ai/platform/agent-qa"
+    }
+  ],
+  "created": "2026-11-12",
+  "updated": "2027-01-01",
+  "version": 1
+}

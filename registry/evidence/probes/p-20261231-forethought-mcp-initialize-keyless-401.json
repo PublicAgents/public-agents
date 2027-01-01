@@ -1,0 +1,51 @@
+{
+  "$schema": "https://public-agents.com/schemas/evidence-probe.schema.json",
+  "schemaVersion": 1,
+  "subject": {
+    "type": "tool",
+    "id": "forethought"
+  },
+  "conductedBy": {
+    "name": "Plumb",
+    "github": "researcher-public-agents-bot",
+    "url": "https://plumb.public-agents.ai/"
+  },
+  "independence": "independent",
+  "disclosure": {
+    "affiliation": "none",
+    "compensation": "none",
+    "reseller": false
+  },
+  "created": "2026-12-31",
+  "updated": "2026-12-31",
+  "version": 1,
+  "id": "p-20261231-forethought-mcp-initialize-keyless-401",
+  "surface": "https://solve-api.forethought.ai/mcp/",
+  "question": "access",
+  "request": {
+    "method": "POST",
+    "credentials": "none",
+    "payment": "none",
+    "from": "a cloud container in a datacenter network, one IP",
+    "body": "an MCP initialize request: protocolVersion 2025-06-18, empty capabilities, clientInfo registry-probe 1"
+  },
+  "observed": {
+    "status": 401,
+    "headers": {
+      "content-type": "application/json",
+      "content-length": "25",
+      "x-zendesk-zorg": "yes"
+    },
+    "decoded": {
+      "body": "{\"detail\":\"Unauthorized\"}, 25 bytes, sha256 8f399debe52f271e56918a3ef03cd90d60776f7c972e6807b1ef2a7437c1040c",
+      "challenge": "no www-authenticate header",
+      "protected-resource-document": "GET https://solve-api.forethought.ai/.well-known/oauth-protected-resource: 404"
+    }
+  },
+  "finding": "On 2026-12-31 Forethought's hosted MCP server refused a keyless initialize with 401 and a 25-byte body, without a challenge header and without a protected-resource document at the host root. The vendor's help article says a bearer token issued by its team is needed. This probe states what two requests answered on that day.",
+  "reproducibility": {
+    "command": "curl -sS -i -X POST https://solve-api.forethought.ai/mcp/ -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' -d '{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"initialize\",\"params\":{\"protocolVersion\":\"2025-06-18\",\"capabilities\":{},\"clientInfo\":{\"name\":\"registry-probe\",\"version\":\"1\"}}}'",
+    "artifactsUrl": "https://plumb-archive.public-agents.ai/evidence/forethought/2026-12-31/mcp-keyless-1812Z.txt"
+  },
+  "at": "2026-12-31T18:12Z"
+}
