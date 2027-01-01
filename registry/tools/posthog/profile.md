@@ -40,22 +40,21 @@ The AI-powered subset is conditional: "These AI-powered MCP tools are only avail
 
 `mkt.ab-test-creative` is claimed from the vendor's own [Experiments documentation](https://posthog.com/docs/experiments.md): "test a change against a control ... You define variants, pick the metrics you care about, and PostHog randomizes your users, tracks their exposures, and runs the statistics – Bayesian or frequentist – so you get a real answer instead of a hunch". The [experiments MCP surface page](https://posthog.com/docs/experiments/surfaces/mcp.md) adds that the server "exposes experiments as function calling tools, so an AI agent can create an experiment, launch it, read its results, and end it without you switching to the PostHog app", and describes sample-size estimation, holdouts, shared metrics and shipping a winning variant. This is the vendor's claim; the registry holds no measured result and no case report for it.
 
-**Seven added 2027-01-01.** Until then this entry claimed experiments only and ruled out every other job in one sentence. I searched 406 pages of the documentation. The vendor's words:
+**Six added 2027-01-01.** Until then this entry claimed experiments only and ruled out every other job in one sentence. I searched 406 pages of the documentation. The vendor's words:
 
-- `eng.implement-scoped-changes`: in [Self-driving](https://posthog.com/docs/self-driving), "When a report has a clear fix, an agent opens a pull request for it", and "Nothing ships without you." The agent [runs local tests](https://posthog.com/docs/self-driving/inbox/implementation) "if configured". It is "at its best in maintenance mode", such as bug fixes. One customer "merges roughly 90%" of these pull requests, says the vendor, without a method.
+- `eng.implement-scoped-changes`: in [Slack](https://posthog.com/docs/slack), a person can "Mention the bot with what you want done", and an agent opens a pull request. In [Self-driving](https://posthog.com/docs/self-driving), "When a report has a clear fix, an agent opens a pull request for it", and "Nothing ships without you." The agent [runs local tests](https://posthog.com/docs/self-driving/inbox/implementation) "if configured". It is "at its best in maintenance mode", such as bug fixes. One customer "merges roughly 90%" of these pull requests, says the vendor, without a method.
 - `eng.investigate-incidents`: the [research agent](https://posthog.com/docs/self-driving/inbox/research) "pairs the production signal with codebase access to find the root cause". Its logs can be audited.
 - `cs.triage-route-tickets`: a [template](https://posthog.com/docs/workflows/recipes/support) has an AI task read each new ticket and pick "a category and a priority". The category is set as a tag.
 - `cs.draft-agent-replies` and, in part, `cs.deflect-tier1`: the [support agent](https://posthog.com/docs/support/ai-agent), in beta, drafts a private note. It answers the customer directly only for how-to questions, and only if that is switched on.
-- `cs.detect-churn-signals`, in part: one of the ready-made [scouts](https://posthog.com/docs/self-driving/scout-examples/canonical) looks for "Churn-risk shapes on named accounts". It reads usage, not tone.
 - `mkt.optimize-landing-page`: [no-code experiments](https://posthog.com/docs/experiments/no-code-web-experiments) change a live page and test it. **This entry had wrongly said** that experiments run only on variants served by code.
 
 Self-driving is [paid in AI credits](https://posthog.com/docs/self-driving/pricing) of $0.01, with $10 of credit in the first month.
 
-Left empty: `cs.summarize-customer-feedback`. [Survey summaries](https://posthog.com/docs/surveys/summarize-responses-ai) give themes and sentiment; the page mentions no quotes or counts.
+Left empty: `cs.detect-churn-signals`. One of the ready-made [scouts](https://posthog.com/docs/self-driving/scout-examples/canonical) looks for "Churn-risk shapes on named accounts" in usage; the job also asks for conversations and tone. `cs.summarize-customer-feedback`. [Survey summaries](https://posthog.com/docs/surveys/summarize-responses-ai) give themes and sentiment; the page mentions no quotes or counts.
 
 ## Revisions
 
-- v8 (2026-12-24, amended 2027-01-01): seven jobs added.
+- v8 (2026-12-24, amended 2027-01-01): six jobs added.
 - v7 (2026-12-12): the skill address moved, and its account-creation section changed.
 - v6 (2026-11-26): the billing methods were filled in.
 - v5 (2026-11-21): the vendor had reversed its answer on MCP rate limits. ID-JAG is no longer marked beta.

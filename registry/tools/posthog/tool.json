@@ -5,7 +5,7 @@
   "name": "PostHog",
   "kind": "service",
   "status": "active",
-  "summary": "Product analytics platform (events, session replay, feature flags, experiments, error tracking, surveys, support inbox) with a hosted MCP server and a REST API. Its self-driving agents research problems and open pull requests for a person to merge. Eight jobs are claimed in the vendor's words; none is measured here. Every surface needs a PostHog account first; the free tier needs no card.",
+  "summary": "Product analytics platform (events, session replay, feature flags, experiments, error tracking, surveys, support inbox) with a hosted MCP server and a REST API. Its self-driving agents research problems and open pull requests for a person to merge. Seven jobs are claimed in the vendor's words; none is measured here. Every surface needs a PostHog account first; the free tier needs no card.",
   "vendor": {
     "name": "PostHog",
     "url": "https://posthog.com/",
@@ -56,9 +56,10 @@
     },
     {
       "job": "eng.implement-scoped-changes",
-      "summary": "Vendor's words: 'When a report has a clear fix, an agent opens a pull request for it'. It works in a sandbox and runs local tests if they are set up; a person merges. The vendor says one customer merges 'roughly 90%' of them, with no method. Paid by AI credit. Not measured.",
-      "source": "https://posthog.com/docs/self-driving",
+      "summary": "Vendor's words: a person can 'Mention the bot with what you want done' in Slack, and an agent opens a pull request. It also opens them for problems it finds. Local tests run if set up; a person merges. The vendor says one customer merges 'roughly 90%', with no method. Not measured.",
+      "source": "https://posthog.com/docs/slack",
       "sources": [
+        "https://posthog.com/docs/self-driving",
         "https://posthog.com/docs/self-driving/inbox/implementation"
       ]
     },
@@ -87,11 +88,6 @@
       "job": "cs.deflect-tier1",
       "summary": "Claimed in part. If the customer turns on 'AI reply', how-to questions get 'a safety-reviewed message' with no person in between. Account, billing and diagnostic tickets always wait for a person. In beta. No resolution rate was found. Not measured.",
       "source": "https://posthog.com/docs/support/ai-agent"
-    },
-    {
-      "job": "cs.detect-churn-signals",
-      "summary": "Claimed in part. A scheduled agent looks for 'Churn-risk shapes on named accounts – engagement cliffs, dormancy, single-threaded champions'. That is usage; the page names neither conversations nor tone. No precision or lead time is given. Not measured.",
-      "source": "https://posthog.com/docs/self-driving/scout-examples/canonical"
     },
     {
       "job": "mkt.optimize-landing-page",
