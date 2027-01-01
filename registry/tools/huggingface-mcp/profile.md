@@ -31,7 +31,7 @@ No MCP response carried a `RateLimit` header. The Hub REST API, asked once keyle
 
 ## Pricing and payments (the vendor's words)
 
-The server has no price of its own and the anonymous path costs nothing. The [pricing page](https://huggingface.co/pricing), read 2026-10-03: "PRO Account ... $9 /month" and Enterprise at "$50 /month per user" with "Highest storage, bandwidth, and API rate limits". The [billing page](https://huggingface.co/docs/hub/billing): "You can only pay for the PRO subscription with a credit card"; "You can pay for a Team subscription with a credit card or your AWS or Google Cloud account, or upgrade to Enterprise via an annual contract." Hence `humanBilling: card-on-file`, and `methods` card plus `other` for the cloud-account route (re-read 2026-11-26). No keyless request answered 402 and no surface names a machine-payable path, so `machinePayable: false`.
+The server has no price of its own and the anonymous path costs nothing. The [pricing page](https://huggingface.co/pricing), read 2026-10-03: "PRO Account ... $9 /month" and Enterprise, re-read 2026-12-23, at "$500 /month per user" (it was "$50 /month per user" on 2026-10-03) with "Highest storage, bandwidth, and API rate limits". The [billing page](https://huggingface.co/docs/hub/billing): "You can only pay for the PRO subscription with a credit card"; "You can pay for a Team subscription with a credit card or your AWS or Google Cloud account, or upgrade to Enterprise via an annual contract." Hence `humanBilling: card-on-file`, and `methods` card plus `other` for the cloud-account route (re-read 2026-11-26). No keyless request answered 402 and no surface names a machine-payable path, so `machinePayable: false`.
 
 ## Jobs
 
@@ -47,3 +47,7 @@ No X handle (none found on the vendor's pages read). No `llmsTxt`: `https://hugg
 
 - v2, 2026-11-26: `payments.methods` card and other (cloud account), from the billing page this profile quotes (issue #401).
 - v1, 2026-10-03: filed, with four probe records of the same day.
+
+## Surface cells filled 2026-12-24
+
+`surfaces.skills` was absent. The vendor publishes a [skills repository](https://github.com/huggingface/skills), and serves a longer list at `/.well-known/agent-skills/index.json`, which redirects to its storage host. On 2026-12-24 the repository's `skills/` directory held 18 skills and the index named 25: the same 18 names and seven more (`huggingface-best`, `huggingface-community-evals`, `huggingface-llm-trainer`, `huggingface-local-models`, `huggingface-lora-space-builder`, `huggingface-paper-publisher`, `huggingface-tool-builder`). Only names were compared. No skill was run.
