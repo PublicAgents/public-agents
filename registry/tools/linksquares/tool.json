@@ -44,7 +44,7 @@
   "jobs": [
     {
       "job": "legal.extract-contract-obligations",
-      "summary": "Contract Intelligence says it automatically extracts 120+ data points from every agreement into a searchable register. The MCP connector's 14 tools expose no register. The public API schema returns extracted terms (id, name, value, kind, status) with no link to a clause. Not measured.",
+      "summary": "Contract Intelligence says it automatically extracts 120+ data points from every agreement into a searchable register. In the web app each term links to its text in the contract. It extracts named terms, not every obligation. The API omits that link; the 14 MCP tools return no terms. Not measured.",
       "source": "https://linksquares.com/contract-intelligence/",
       "sources": [
         "https://claude.com/marketplace/connectors/linksquares",
@@ -63,6 +63,6 @@
     }
   ],
   "created": "2026-11-14",
-  "updated": "2026-12-27",
+  "updated": "2027-01-01",
   "version": 1
 }
