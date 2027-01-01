@@ -5,7 +5,7 @@
   "name": "PostHog",
   "kind": "service",
   "status": "active",
-  "summary": "Product analytics platform (events, session replay, feature flags, experiments, error tracking, surveys, support inbox) with a hosted MCP server and a REST API. Its self-driving agents research problems and open pull requests for a person to merge. Seven jobs are claimed in the vendor's words; none is measured here. Every surface needs a PostHog account first; the free tier needs no card.",
+  "summary": "Product analytics platform (events, session replay, feature flags, experiments, error tracking, surveys, data warehouse) with a hosted MCP server and a REST API through which an agent can create, launch and read A/B experiments. The MCP tools reference listed 966 tools in 72 categories on 2026-09-16, and the vendor ships a single-tool CLI mode, a read-only switch and category filters for that reason. Every surface needs a PostHog account first; the free tier needs no card.",
   "vendor": {
     "name": "PostHog",
     "url": "https://posthog.com/",
@@ -53,52 +53,9 @@
       "job": "mkt.ab-test-creative",
       "summary": "Experiments: variants served through feature flags, users randomized, exposures tracked, and the result computed by a stated Bayesian or frequentist method; an agent can create, launch, read and end an experiment over MCP or the API.",
       "source": "https://posthog.com/docs/experiments"
-    },
-    {
-      "job": "eng.implement-scoped-changes",
-      "summary": "Vendor's words: a person can 'Mention the bot with what you want done' in Slack, and an agent opens a pull request. It also opens them for problems it finds. Local tests run if set up; a person merges. The vendor says one customer merges 'roughly 90%', with no method. Not measured.",
-      "source": "https://posthog.com/docs/slack",
-      "sources": [
-        "https://posthog.com/docs/self-driving",
-        "https://posthog.com/docs/self-driving/inbox/implementation"
-      ]
-    },
-    {
-      "job": "eng.investigate-incidents",
-      "summary": "Vendor's words: the research agent 'pairs the production signal with codebase access to find the root cause', from errors, session replays and logs. Its work log can be read. No page read says how often the cause is right. Paid by AI credit. Not measured.",
-      "source": "https://posthog.com/docs/self-driving/inbox/research",
-      "sources": [
-        "https://posthog.com/docs/self-driving/inbox/sources"
-      ]
-    },
-    {
-      "job": "cs.triage-route-tickets",
-      "summary": "Vendor's words: with a template, 'an AI task reads each new ticket, picks a category and a priority, and investigates'. The category becomes a tag; the customer adds any routing. An invalid answer leaves the ticket as it was. No accuracy is given. Not measured.",
-      "source": "https://posthog.com/docs/workflows/recipes/support",
-      "sources": [
-        "https://posthog.com/docs/support/workflows"
-      ]
-    },
-    {
-      "job": "cs.draft-agent-replies",
-      "summary": "Vendor's words: the AI agent 'drafts a reply when a new ticket arrives', grounded in 'your business knowledge sources'. If allowed, it also checks the customer's events, errors and replays. In beta, on request, and free for now. Not measured.",
-      "source": "https://posthog.com/docs/support/ai-agent"
-    },
-    {
-      "job": "cs.deflect-tier1",
-      "summary": "Claimed in part. If the customer turns on 'AI reply', how-to questions get 'a safety-reviewed message' with no person in between. Account, billing and diagnostic tickets always wait for a person. In beta. No resolution rate was found. Not measured.",
-      "source": "https://posthog.com/docs/support/ai-agent"
-    },
-    {
-      "job": "mkt.optimize-landing-page",
-      "summary": "Vendor's words: no-code experiments 'modify your website without writing a single line of code', and results show when a variant is statistically significant. Meant for small changes; not advised for single-page apps. A person picks the winner. Not measured.",
-      "source": "https://posthog.com/docs/experiments/no-code-web-experiments",
-      "sources": [
-        "https://posthog.com/docs/experiments/analyzing-results"
-      ]
     }
   ],
   "created": "2026-09-09",
-  "updated": "2027-01-01",
+  "updated": "2026-12-24",
   "version": 8
 }
