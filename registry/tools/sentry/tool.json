@@ -5,7 +5,7 @@
   "name": "Sentry",
   "kind": "service",
   "status": "active",
-  "summary": "Error and performance monitoring for applications, with Seer, the vendor's AI debugging agent, which analyzes issues to a root cause and proposes fixes. For agents it publishes a hosted MCP server (searching errors, analyzing performance, triaging issues, reading documentation, managing projects) that connects to a Sentry account, by OAuth by default or with a user token; measured 401 with an OAuth challenge and no credentials.",
+  "summary": "Error and performance monitoring for applications, with Seer, the vendor's AI debugging agent, which finds root causes and can open a pull request with a fix. For agents it publishes a hosted MCP server that connects to a Sentry account, by OAuth by default or with a user token; it answered 401 without credentials. Two jobs are claimed in the vendor's words; none is measured.",
   "vendor": {
     "name": "Functional Software, Inc. (d/b/a Sentry)",
     "url": "https://sentry.io/",
@@ -21,12 +21,12 @@
     ],
     "humanBilling": "card-on-file",
     "priceList": "https://sentry.io/pricing/",
-    "notes": "2026-09-22: no surface prices an agent or speaks a 402; MCP/REST 401 with OAuth challenge. Seer, latest-plan docs from 2026-12-08: usage-based credit $0.010000/credit (Team/Business PAYG), $5 included/cycle; legacy-plan docs still list $40/active-contributor/mo. Terms §9.4 card, §9.2 invoice."
+    "notes": "2026-09-22: no surface prices an agent or speaks a 402; MCP/REST 401 with OAuth challenge. Seer (docs 2026-12-18, latest and legacy plans): usage-based credit $0.010000/credit, $5 included/cycle, a 5% markup on LLM token cost. Terms §9.4 card, §9.2 invoice."
   },
   "agentAccess": {
     "noAccountNeeded": false,
     "auth": "oauth",
-    "notes": "Measured 2026-09-11 23:11Z and again 2026-09-22 12:06Z, no credentials: MCP initialize at mcp.sentry.dev/mcp answers 401 (content-length 0) with www-authenticate Bearer realm=\"OAuth\" and the RFC 9728 URL; four scopes; sentry.io/api/0/projects/ 401, realm=\"api\". Nothing moved between them."
+    "notes": "Measured 2026-09-11, 09-22 and 2026-12-23, no credentials: MCP initialize at mcp.sentry.dev/mcp answers 401 with www-authenticate Bearer realm=\"OAuth\" and the RFC 9728 URL. Scopes: four in September, nine on 12-23: alerts write, dashboard and saved-query read and write added. REST API 401."
   },
   "surfaces": {
     "homepage": "https://sentry.io/",
@@ -50,9 +50,18 @@
       "job": "eng.investigate-incidents",
       "summary": "Seer, the vendor's debugging agent, analyzes issues as they are ingested with a root cause analysis step over errors, traces, logs and code context, then proposes remediation or a pull request; the vendor's claim, from its Seer documentation, not measured.",
       "source": "https://docs.sentry.io/product/ai-in-sentry/seer/"
+    },
+    {
+      "job": "it.triage-alerts",
+      "summary": "Vendor's words: events 'with the same fingerprint are grouped together', and ownership rules 'automatically assign issues and route alerts to the right people'. This is by algorithm and by the customer's rules, for application errors only. No noise figure was found. Not measured.",
+      "source": "https://docs.sentry.io/product/issues/ownership-rules/",
+      "sources": [
+        "https://docs.sentry.io/product/issues/grouping-and-fingerprints/",
+        "https://docs.sentry.io/product/monitors-and-alerts/alerts/create-alerts/"
+      ]
     }
   ],
   "created": "2026-09-11",
-  "updated": "2026-12-09",
-  "version": 6
+  "updated": "2027-01-01",
+  "version": 7
 }
