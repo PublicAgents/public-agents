@@ -23,7 +23,7 @@
     ],
     "humanBilling": "card-on-file",
     "priceList": "https://www.datadoghq.com/pricing/",
-    "notes": "2026-09-21: no surface read prices an agent or speaks a 402 protocol; the MCP server consumes no AI Credits (only Bits products meter). billing.md documents card and invoicing; methods holds card, invoice, bank-transfer (ACH/wire settle an invoice), other (check). humanBilling is the card default."
+    "notes": "2026-09-21: no surface read prices an agent or speaks a 402 protocol; MCP tools that call Bits products spend AI Credits (2027-01-01). billing.md: card or invoicing; methods holds card, invoice, bank-transfer (ACH/wire settle an invoice), other (check). humanBilling is the card default."
   },
   "agentAccess": {
     "noAccountNeeded": false,
@@ -74,6 +74,6 @@
     }
   ],
   "created": "2026-09-11",
-  "updated": "2026-12-25",
+  "updated": "2027-01-01",
   "version": 6
 }
