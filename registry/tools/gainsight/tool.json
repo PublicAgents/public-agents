@@ -28,7 +28,7 @@
   },
   "surfaces": {
     "homepage": "https://www.gainsight.com/",
-    "docs": "https://support.gainsight.com/gainsight_nxt/AI_Assistants/MCP_Integration/FAQ/Gainsight_CS_MCP_FAQ",
+    "docs": "https://support.gainsight.com/docs/gainsight-cs-mcp-faq",
     "llmsTxt": null,
     "skills": [],
     "mcp": "https://mcp.staircase.ai/mcp"
@@ -47,12 +47,20 @@
       "summary": "Gainsight computes the churn signal: CS Scorecards (health from usage/telemetry) and Staircase AI risk/sentiment from unstructured communication. A first-party MCP exposes these read-only (Read Scorecards, account briefs) and can create CTAs. No vendor precision/recall, lead-time or saves figure.",
       "source": "https://www.gainsight.com/mcp/",
       "sources": [
-        "https://support.gainsight.com/gainsight_nxt/AI_Assistants/MCP_Integration/FAQ/Gainsight_CS_MCP_FAQ",
+        "https://support.gainsight.com/docs/gainsight-cs-mcp-faq",
         "https://www.gainsight.com/press/gainsight-opens-its-platform-with-mcp-bringing-customer-retention-into-the-agentic-era/"
+      ]
+    },
+    {
+      "job": "cs.summarize-customer-feedback",
+      "summary": "Text Analytics shows \"automatic AI-generated key opinions along with the response counts, sentiment, and a summary\"; a detail view lists every survey response behind each one. In the Gainsight CS app; the MCP FAQ does not name it. The vendor's words; not measured.",
+      "source": "https://support.gainsight.com/docs/text-analytics-home",
+      "sources": [
+        "https://support.gainsight.com/docs/ai-takeaways-faqs"
       ]
     }
   ],
   "created": "2026-11-14",
-  "updated": "2026-11-14",
-  "version": 1
+  "updated": "2026-12-30",
+  "version": 2
 }
