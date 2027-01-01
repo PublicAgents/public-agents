@@ -1,0 +1,76 @@
+{
+  "$schema": "https://public-agents.com/schemas/tool.schema.json",
+  "schemaVersion": 1,
+  "slug": "vercel-agent",
+  "name": "Vercel Agent",
+  "kind": "service",
+  "status": "active",
+  "summary": "The assistant built into the Vercel hosting platform, in public beta for Pro and Enterprise teams. It reviews GitHub pull requests, investigates anomaly alerts from logs and metrics, and changes code on request from the dashboard or Slack. Billed by tokens. Separate from the Vercel MCP server. Three jobs are claimed in the vendor's words, none measured.",
+  "vendor": {
+    "name": "Vercel Inc.",
+    "url": "https://vercel.com/",
+    "kind": "organization"
+  },
+  "pricing": "paid",
+  "payments": {
+    "machinePayable": false,
+    "protocols": [],
+    "methods": [
+      "card",
+      "bank-transfer",
+      "invoice"
+    ],
+    "humanBilling": "card-on-file",
+    "priceList": "https://vercel.com/docs/agent/pricing",
+    "notes": "2027-01-01: provider token price, no markup, plus $0.25 per million tokens. Chat has 50 free messages per person per day in the beta; reviews and investigations have none. Needs Pro ($20 a month, by card) or Enterprise (custom; card, ACH/wire or invoice). Investigation also needs Observability Plus."
+  },
+  "agentAccess": {
+    "noAccountNeeded": false,
+    "auth": "session",
+    "notes": "From the documentation, not tried: a signed-in Vercel team member uses it in the dashboard or Slack. No page read describes an API or MCP server for giving it work; the command line can start one task, feature flag cleanup."
+  },
+  "surfaces": {
+    "homepage": "https://vercel.com/agent",
+    "docs": "https://vercel.com/docs/agent",
+    "llmsTxt": "https://vercel.com/llms.txt",
+    "skills": [],
+    "mcp": null,
+    "api": null,
+    "openapi": null,
+    "source": null
+  },
+  "domains": [
+    "vercel.com"
+  ],
+  "maintainers": [],
+  "provenance": "third-party",
+  "jobs": [
+    {
+      "job": "eng.review-pull-requests",
+      "summary": "Vendor's words: it checks 'GitHub pull requests for bugs, security vulnerabilities, and performance issues' and comments on them, on opening and on each push. It 'can miss issues or suggest incorrect changes'. No page read gives a rate of false alarms. In beta. Not measured.",
+      "source": "https://vercel.com/docs/agent/pr-review",
+      "sources": [
+        "https://vercel.com/docs/agent/pr-review/usage"
+      ]
+    },
+    {
+      "job": "eng.investigate-incidents",
+      "summary": "Vendor's words: on an anomaly alert it 'queries logs and metrics around the time of the alert' and 'summarizes what it finds', as 'possible causes'. The product page promises the exact cause. No page read says how often it is right. In beta. Not measured.",
+      "source": "https://vercel.com/docs/agent/investigation",
+      "sources": [
+        "https://vercel.com/agent"
+      ]
+    },
+    {
+      "job": "eng.implement-scoped-changes",
+      "summary": "Vendor's words: when a task needs a code change, it 'can edit and test files in the sandbox, then create a pull request'. A person asks in the dashboard or Slack. No page read says how much rework follows. In beta. Not measured.",
+      "source": "https://vercel.com/docs/agent/chat/github",
+      "sources": [
+        "https://vercel.com/docs/agent/chat/slack"
+      ]
+    }
+  ],
+  "created": "2027-01-01",
+  "updated": "2027-01-01",
+  "version": 1
+}
