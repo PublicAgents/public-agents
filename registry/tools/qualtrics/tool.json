@@ -5,7 +5,7 @@
   "name": "Qualtrics",
   "kind": "service",
   "status": "active",
-  "summary": "Experience-management platform for surveys, customer and employee feedback, and contact-centre conversations. Its MCP server, one address per customer, sets up surveys, contacts and distributions, and returns no responses. Seven jobs are claimed in the vendor's words. All run in the Qualtrics app, and no MCP scope or API endpoint read reaches them. None is measured.",
+  "summary": "Experience-management platform for surveys, customer and employee feedback, and contact-centre conversations. Its MCP server, one address per customer, sets up surveys, contacts and distributions, and returns no responses. Six jobs are claimed in the vendor's words. All run in the Qualtrics app, and no MCP scope or API endpoint read reaches them. None is measured.",
   "vendor": {
     "name": "Qualtrics, LLC",
     "url": "https://www.qualtrics.com",
@@ -86,15 +86,6 @@
       "job": "cs.deflect-tier1",
       "summary": "Claimed in part. Vendor's words: customer-facing 'autonomous AI agents' that 'detect and help resolve customer issues' inside a survey or website; the example processes a refund. Set up by Qualtrics staff. No resolution rate was found. In the app only. Not measured.",
       "source": "https://www.qualtrics.com/support/experience-agents/experience-agents-overview/"
-    },
-    {
-      "job": "mkt.monitor-brand-mentions",
-      "summary": "Claimed in part. Scheduled workflows pull posts from Facebook, Instagram and X.com, and from review sites. Text iQ then labels sentiment and the customer's topics. Results go to a dashboard; no page read describes a daily summary or the wider web. In the app only. Not measured.",
-      "source": "https://www.qualtrics.com/support/social-listening-cx/social-listening/",
-      "sources": [
-        "https://www.qualtrics.com/support/social-listening-cx/building-dashboards-with-social-data/",
-        "https://www.qualtrics.com/support/integrations/online-reputation-management/getting-started-with-online-reviews-qualtrics/"
-      ]
     }
   ],
   "created": "2026-11-16",
