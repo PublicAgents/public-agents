@@ -38,25 +38,47 @@
   "jobs": [
     {
       "job": "eng.review-pull-requests",
-      "summary": "Copilot code review, the vendor's words: it \"reviews your pull requests, identifies issues, and suggests fixes you can apply in a couple of clicks\", \"Available for all paid Copilot plans\". With Copilot approvals enabled, a preview, its review can satisfy a required-approval rule.",
-      "source": "https://docs.github.com/en/copilot/concepts/agents/code-review"
+      "summary": "Copilot code review, the vendor's words: it \"reviews your code from multiple angles to identify issues and suggest fixes\", \"Available for all paid Copilot plans\". With Copilot approvals enabled, a preview, its review can satisfy a required-approval rule.",
+      "source": "https://docs.github.com/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/code-review"
     },
     {
       "job": "eng.implement-scoped-changes",
-      "summary": "Copilot cloud agent, the vendor's words: it \"can research a repository, plan changes, and implement them in the background\" and \"run tests and linters in an ephemeral cloud development environment\"; \"available for all paid Copilot plans\" (agent management page). Not measured.",
+      "summary": "Copilot in the cloud (renamed from Copilot cloud agent 2026-10-28): it \"can research a repository, plan changes, and implement them in the background\" and \"run tests and linters in a cloud development environment\"; \"enabled by default for all Copilot plans\". An independent count is on record.",
       "source": "https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-on-github",
       "sources": [
-        "https://docs.github.com/en/copilot/concepts/agents/cloud-agent/agent-management"
+        "https://docs.github.com/en/copilot/concepts/agent-capabilities/choosing-and-delegating-agent-work/agent-management"
+      ]
+    },
+    {
+      "job": "eng.triage-issues",
+      "summary": "Copilot automations can \"Attempt to reproduce a reported bug when an issue is opened\"; a vendor tutorial has one check for duplicates, comment with what it did and saw, and label. The customer sets it up. Private and internal repositories only. Not measured.",
+      "source": "https://docs.github.com/en/copilot/tutorials/automate-workflows/test-and-fix-your-app",
+      "sources": [
+        "https://docs.github.com/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/about-automations"
+      ]
+    },
+    {
+      "job": "eng.maintain-dependencies",
+      "summary": "Dependabot, the vendor's words: it \"raises a pull request to update the manifest to the latest version\" and tries \"to resolve every open Dependabot alert that has an available patch\". No policy window is stated. Two independent counts of its pull requests are on record, one for security fixes only.",
+      "source": "https://docs.github.com/en/code-security/concepts/supply-chain-security/dependabot-version-updates",
+      "sources": [
+        "https://docs.github.com/en/code-security/concepts/supply-chain-security/dependabot-security-updates",
+        "https://docs.github.com/en/code-security/tutorials/secure-your-dependencies/automate-dependabot-with-actions"
       ]
     }
   ],
   "created": "2026-09-11",
-  "updated": "2026-10-13",
-  "version": 6,
+  "updated": "2027-01-01",
+  "version": 7,
   "payments": {
     "machinePayable": false,
     "protocols": [],
-    "methods": [],
+    "methods": [
+      "card",
+      "invoice",
+      "bank-transfer",
+      "other"
+    ],
     "humanBilling": "card-on-file",
     "priceList": "https://docs.github.com/en/copilot/get-started/plans",
     "notes": "Read 2026-09-25: no listed surface prices a request or speaks a 402. Metered billing methods in the vendor's reference: credit card, PayPal, Azure subscription (not personal accounts), invoice and ACH for managed accounts only; prepaid cards not accepted. Plan prices on the priceList page."
