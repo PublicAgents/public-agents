@@ -5,7 +5,7 @@
   "name": "Zendesk",
   "kind": "service",
   "status": "active",
-  "summary": "Customer service platform (ticketing, messaging, voice, help center) with Zendesk AI: AI agents that resolve customer requests across channels without a person, Copilot for human agents, and AutoQA, which scores every interaction. For agents calling in, the vendor publishes the REST API (OAuth access tokens; API tokens deprecated) and an AI Agents API keyed per organization, and documents no MCP server. Measured 2026-10-11: every *.zendesk.com host answers /api/mcp with an OAuth challenge and advertises dynamic client registration, undocumented. The API answers an anonymous end user.",
+  "summary": "Customer service platform with Zendesk AI: AI agents that resolve customer requests without a person, Copilot for human agents, and AutoQA, which scores every interaction. The vendor publishes the REST API (OAuth access tokens; API tokens deprecated) and an AI Agents API keyed per organization. Zendesk Bridge, in early access since autumn 2026, connects outside agents to an MCP server of more than 400 tools at each account's own address, by OAuth. The REST API answers an anonymous end user.",
   "vendor": {
     "name": "Zendesk, Inc.",
     "url": "https://www.zendesk.com/",
@@ -15,20 +15,23 @@
   "agentAccess": {
     "noAccountNeeded": false,
     "auth": "oauth",
-    "notes": "No credentials, 2026-09-24 12:06Z: GET support.zendesk.com/api/v2/users/me.json 200, \"Anonymous user\"; help-centre search 200. 2026-10-11 12:04Z: POST /api/mcp on any *.zendesk.com host, 401 with an RFC 9728 challenge; the OAuth metadata advertises PKCE and dynamic registration. Undocumented."
+    "notes": "An administrator sets up each MCP connection (early access). Keyless: /mcp 401 without a challenge (2026-12-31); /api/mcp, undocumented, 401 with an RFC 9728 challenge (2026-12-20); users/me.json 200, \"Anonymous user\"; help-centre search 200."
   },
   "payments": {
     "machinePayable": false,
     "protocols": [],
-    "methods": [],
+    "methods": [
+      "card",
+      "invoice"
+    ],
     "humanBilling": "card-on-file",
     "priceList": "https://www.zendesk.com/pricing/",
-    "notes": "Read 2026-09-24: nothing prices a call or speaks a 402. Three of four Customer Service plans carry a number, $19/$55/$115 agent/month paid yearly; the fourth says \"Talk to Sales\". Card at self-serve checkout, invoice sales-assisted only. AI-agent usage meters per resolution, price unpublished."
+    "notes": "Read 2026-09-24, re-read 2026-12-20: no price per call, no 402. Three of four plans carry a number, $19/$55/$115 agent/month paid yearly; the fourth said \"Talk to Sales\", now \"Contact us\". Card at self-serve checkout, invoice sales-assisted only. AI agents: per resolution; $0.99 for employee agents."
   },
   "surfaces": {
     "homepage": "https://www.zendesk.com/",
     "docs": "https://developer.zendesk.com/api-reference/introduction/security-and-auth/",
-    "llmsTxt": null,
+    "llmsTxt": "https://www.zendesk.com/llms.txt",
     "mcp": null,
     "api": "https://developer.zendesk.com/api-reference/",
     "source": null
@@ -48,16 +51,37 @@
   "jobs": [
     {
       "job": "cs.deflect-tier1",
-      "summary": "Zendesk AI agents, the vendor's words on this page: \"Resolve multi-step, multi-intent requests across channels with AI agents that understand intent, ask clarifying questions, and take action across systems\"; \"complete requests without handoffs\"; \"resolving requests autonomously\". Not measured.",
+      "summary": "Zendesk AI agents, the vendor's words, re-read 2026-12-20: \"Automate multi-step requests with AI agents that understand intent, ask clarifying questions, follow policies, and act across systems\"; they \"resolve requests from start to finish\" and \"hand off to humans when needed\". Not measured.",
       "source": "https://www.zendesk.com/service/ai/ai-agents/"
     },
     {
       "job": "cs.score-interaction-quality",
       "summary": "AutoQA, the vendor's words on this page: \"Let AI powered QA review every interaction, whether handled by a human or AI agent\"; \"AutoQA scores the quality of all interactions, including AI agents and voice\". Agreement with a trained reviewer's score is not stated. Not measured.",
       "source": "https://www.zendesk.com/service/quality-assurance/"
+    },
+    {
+      "job": "cs.triage-route-tickets",
+      "summary": "Intelligent triage, the vendor's words: it will \"automatically classify new customer support tickets by topic, sentiment, language\"; an example trigger then \"assigns a group and priority\". Admins write the triggers; workflow use needs the Copilot add-on. Accuracy is not published. Not measured.",
+      "source": "https://support.zendesk.com/hc/en-us/articles/4766535251610-Routing-automatically-triaged-tickets-using-omnichannel-routing",
+      "sources": [
+        "https://support.zendesk.com/hc/en-us/articles/4550640560538-Automatically-classifying-tickets-with-intelligent-triage"
+      ]
+    },
+    {
+      "job": "cs.draft-agent-replies",
+      "summary": "Copilot, the vendor's words: it can \"draft responses\" from \"your knowledge base, ticket context, current conversations, procedures, macros, and data from external systems\". An agent approves each. How much agents edit is not stated on this page. Not measured.",
+      "source": "https://www.zendesk.com/service/ai/copilot/"
+    },
+    {
+      "job": "cs.summarize-conversations",
+      "summary": "Ticket summaries, the vendor's words: the standard one \"highlights the main issue, actions taken, outcome, current status, and explicitly stated next steps\". An agent asks for it. Internal notes only if an admin allows it. Accuracy is not published. Not measured.",
+      "source": "https://support.zendesk.com/hc/en-us/articles/11401036085914-Creating-custom-summaries-for-tickets-and-calls",
+      "sources": [
+        "https://support.zendesk.com/hc/en-us/articles/8037649972634-Summarizing-ticket-comments-using-generative-AI"
+      ]
     }
   ],
   "created": "2026-09-12",
-  "updated": "2026-10-11",
-  "version": 3
+  "updated": "2027-01-01",
+  "version": 4
 }
