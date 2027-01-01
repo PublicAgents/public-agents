@@ -46,6 +46,8 @@ From the [price page](https://gtmsuperagents.ai/pricing), read 2027-01-01. Contr
 
 The HG Agents plans have the same starting prices. The page lists SQL queries under Scale and not under Starter.
 
+The [Terms of Service](https://hginsights.com/terms-of-service/), revised October 27, 2026, say in 3.2 that a card on file is charged, and that otherwise HG Insights "will issue an invoice to Customer in advance". Under 3.5, fees "automatically increase by five percent (5%)" at each renewal, without notice.
+
 Many tools charge by result, not by call. At the Starter rate:
 
 | Tool | Credits | Dollars |
@@ -76,7 +78,7 @@ The same page lists "anti-AI detection" as a feature: the agent avoids phrases t
 ## Near, and not claimed
 
 - **`sales.enrich-leads`**: the tools return size, industry, role and contact details. The job is to complete every new lead, and that is the record-by-record use the MCP licence excludes. Contact details come from outside providers, "Apollo/ZoomInfo", not from HG's own data.
-- **`sales.score-leads`**: the [Campaign Account Scorer](https://phoenix.hginsights.com/docs/agents/campaign-account-scorer) ranks a list of companies from 0 to 100 by fit and intent. It works on accounts a person typed in, and the page does not tie the score to conversion.
+- **`sales.score-leads`**: the [Campaign Account Scorer](https://phoenix.hginsights.com/docs/agents/campaign-account-scorer) ranks a list of companies from 0 to 100 by fit and intent. It works on accounts a person typed in, and the page does not tie the score to conversion. The price page also has an example, "Scoring 150K accounts across 3 products via MCP", at an estimated $303,200 a year. It names no link to conversion either. **Read it beside the licence above:** it does not say where the scores go, and writing them to a CRM in a scripted batch is the use the licence excludes.
 
 ## Limits the vendor states
 
