@@ -32,7 +32,7 @@ That is the route for an outside agent, and version 1 stopped there: it said Fro
 
 **Measure by measure, all three empty.** The job's measures are edit distance before send, handle-time reduction, and customer satisfaction on drafted replies. Front publishes no figure for any of them on the surfaces read here: the MCP and AI-agents guides are mechanism, not outcome, and name no quality number. Each cell is empty because nothing was found to fill it, not because nothing was looked for.
 
-## Three more jobs, claimed on Front's own AI (added in version 2)
+## Four more jobs, claimed on Front's own AI (added in version 2)
 
 Version 1 was read for one job. These were read against the registry's other customer-support jobs on 2026-12-25. Each is the vendor's claim about its product, which the registry accepts when the entry says whether an agent can reach it ([PR #45](https://github.com/PublicAgents/public-agents/pull/45)). None is reached by a tool named in this entry, and none was measured.
 
@@ -40,10 +40,11 @@ Version 1 was read for one job. These were read against the registry's other cus
 - **`cs.summarize-conversations`.** Front "generates conversation summaries that automatically update"; opening one shows "a list of inquiries, takeaways and related knowledge", and an icon on each inquiry shows "the status of the request" ([summaries article](https://help.front.com/en/articles/1164608)). That covers what was asked, what was done and what is open.
 - **`cs.score-interaction-quality`.** [Smart QA](https://help.front.com/en/articles/2799360) "automatically scores conversations" on a scorecard, "without the need for manual ticket-by-ticket reviews". The article shows scores in the panel "for email conversations". Agreement with a trained reviewer is not stated, and Front says the output is "guidance for your own decision-making".
 
+- **`cs.triage-route-tickets`** (claimed 2027-01-01). Admins build rules with a "Branch with AI" step, in which the AI answers a question about the message and each answer leads to its own actions: tag, move or assign. The [classification guide](https://help.front.com/en/articles/4874880) is for those who want to "route, tag, and triage conversations automatically". **Queue:** its template sorts messages into BILLING, TECH_SUPPORT, SALES or OTHER. **Priority:** it names "Priority or tier detection" as a use, and the [article on the step](https://help.front.com/en/articles/3811840) asks "Is this message an urgent matter?" and assigns the urgent ones. The customer writes the categories and the prompt. Enterprise plan only. No accuracy figure was found. This entry had left the job empty because the [ticketing page](https://front.com/product/ticketing-system) does not say what sets the priority; the help centre does.
+
 **Read and left empty.**
 
-- `cs.triage-route-tickets`: the [ticketing page](https://front.com/product/ticketing-system) says "Route tickets by topic automatically with AI". The job also asks for a priority. The nearest sentence is in that page's FAQ: Front simplifies ticket management "by automatically categorizing, prioritizing, and routing messages", through "intelligent automation and built-in collaboration". It does not say what sets the priority, or that AI does.
-- `cs.summarize-customer-feedback`: [Topics](https://help.front.com/en/articles/3329344) groups contact reasons and lists them "by volume of conversations". No page read mentions quotes.
+- `cs.summarize-customer-feedback`: [Topics](https://help.front.com/en/articles/3329344) groups contact reasons and lists them "by volume of conversations". Nearer: Copilot's [deep research](https://help.front.com/en/articles/4848832) can be asked for "the top 5 things that drove the most negative sentiment" in 30 days of an inbox, and its report has citations. Neither article describes quotes and a count for each theme together.
 - `cs.detect-churn-signals`: the [Copilot page](https://front.com/product/copilot-ai-assistant) says "Spot churn risk and expansion signals as they emerge". A [launch post](https://front.com/blog/ai-agents-teammates-launch) gives an example: an account with "a support ticket still open, a stakeholder who’s gone quiet, and a health score sliding", which Copilot "has already flagged" as a churn risk. Alerts come by Copilot routines, on the Enterprise plan or the Copilot add-on. The job also asks for usage and tone, and the post names neither for accounts. It does not say what the health score is made of.
 
 ## A seam in the vendor's own docs

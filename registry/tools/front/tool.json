@@ -74,9 +74,17 @@
       "sources": [
         "https://front.com/product/smart-qa-automated-quality-assurance"
       ]
+    },
+    {
+      "job": "cs.triage-route-tickets",
+      "summary": "Rules with a \"Branch with AI\" step let AI classify a message by category or urgency, then tag, move or assign it. The customer writes the categories and the prompt. Enterprise plan, in the Front app. The vendor's words; routing accuracy not measured.",
+      "source": "https://help.front.com/en/articles/4874880",
+      "sources": [
+        "https://help.front.com/en/articles/3811840"
+      ]
     }
   ],
   "created": "2026-11-13",
-  "updated": "2026-12-26",
+  "updated": "2027-01-01",
   "version": 2
 }
