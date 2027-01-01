@@ -24,7 +24,7 @@ No. Measured 2026-09-11, 09-15 and 12-21, with the same result: an MCP `initiali
 
 ## Pricing and terms
 
-`freemium` from 2026-12-27; it was `paid` while no claimed job ran on the free tools. Two now do: the [invoice](https://knowledge.hubspot.com/invoices/create-invoices) and [subscription](https://knowledge.hubspot.com/subscriptions/create-subscriptions) articles say "All products and plans", with Stripe for card payments. The customer agent and the prospecting agent need Starter or above. The [pricing page](https://www.hubspot.com/pricing/crm) serves prices only to a rendering browser (`curl` gets a shell), so it was read in one, 2026-09-17: Free tools at "$0/mo", "Free for up to 2 users. No credit card required."; Starter Customer Platform at "$7/mo/seat" annually against "$20/mo/seat" monthly, with "500 HubSpot Credits".
+`freemium` from 2026-12-27; it was `paid` while no claimed job ran on the free tools. Two now do: the [invoice](https://knowledge.hubspot.com/invoices/create-invoices) and [subscription](https://knowledge.hubspot.com/subscriptions/create-subscriptions) articles say "All products and plans", with Stripe for card payments. The customer agent and the prospecting agent need Starter or above. The [pricing page](https://www.hubspot.com/pricing/crm) shows prices only in a browser. Read 2027-01-01: Free tools "$0/mo" for 2 users; Starter "$7/mo/seat" annually (new customers) or "$20/mo/seat" monthly, with "500 HubSpot Credits". Professional and Enterprise start, a month, at $90 and $150 a seat for [Sales](https://www.hubspot.com/pricing/sales) and Service, $85 and $140 a seat for [Revenue](https://www.hubspot.com/pricing/revenue), and $800 and $3,600 for [Marketing](https://www.hubspot.com/pricing/marketing); plus onboarding fees.
 
 Customer agent: "Messaging $0.50 per resolution", "Voice $0.50 per minute". Prospecting agent: "You pay $1 for each lead prospecting agent recommends outreach for."
 
@@ -43,8 +43,8 @@ Eighteen claimed, all the vendor's claims for features that run inside HubSpot, 
 **Three claims added 2026-12-24.**
 
 - `sales.enrich-leads`: [data enrichment](https://www.hubspot.com/products/crm/data-enrichment) adds "industry, annual revenue, number of employees, the tools they use, job title, employer, address". The [help article](https://knowledge.hubspot.com/records/get-started-with-data-enrichment) names the sources, among them "publicly available information from across the internet"; needs Starter or above, and automatic enrichment is "turned off by default".
-- `sales.score-leads`: [lead scoring](https://www.hubspot.com/products/marketing/lead-scoring) promises to "Identify and prioritize the best leads" and help a team "shorten sales cycles and increase conversions". Contact scoring by rule is in "premium editions" only.
-- `sales.update-crm-from-conversations`: [deal progression](https://www.hubspot.com/products/sales/deal-progression) "parses emails and transcripts to recommend property updates". It says "it self-updates in the CRM" and, next, "Reps review and apply with one click." The [notetaker](https://www.hubspot.com/products/sales/ai-notetaker) suggests "deal properties, next steps, and outcomes" and asks "before anything is written to the record". Read cautiously here: a person approves, nobody types. Sales or Service Hub Professional and above.
+- `sales.score-leads`: [lead scoring](https://www.hubspot.com/products/marketing/lead-scoring) promises to "Identify and prioritize the best leads". Contact scoring by rule is in "premium editions" only.
+- `sales.update-crm-from-conversations`: [deal progression](https://www.hubspot.com/products/sales/deal-progression) "parses emails and transcripts to recommend property updates". It says "it self-updates in the CRM" and, next, "Reps review and apply with one click." The [notetaker](https://www.hubspot.com/products/sales/ai-notetaker) suggests "deal properties, next steps, and outcomes" and asks "before anything is written to the record". Sales or Service Hub Professional and above.
 
 **Ten more added 2026-12-26,** from the vendor's help centre. `cs.draft-agent-replies` was empty because the product page does not say what replies are grounded in; the help article does.
 
@@ -63,7 +63,7 @@ Eighteen claimed, all the vendor's claims for features that run inside HubSpot, 
 
 - `fin.issue-invoices`: subscriptions ["send invoices to customers on their subscription billing date"](https://knowledge.hubspot.com/invoices/create-invoices). A workflow can "create a one-time draft invoice from a deal or quote" with recurring line items. Payments create invoices too, but "The invoice isn't sent to the buyer automatically". No page read covers billing by usage.
 - `fin.collect-customer-payment`: HubSpot payments or a connected Stripe account [collects](https://knowledge.hubspot.com/payments/collect-payments) one-time and recurring payments. [Fees](https://knowledge.hubspot.com/payment-processing/payments-frequently-asked-questions) are deducted per payment, and [disputes](https://knowledge.hubspot.com/payments/manage-disputed-payments) are tracked on the payment record; a person answers them.
-- `fin.determine-transaction-tax`: [automated sales tax](https://knowledge.hubspot.com/payments/set-up-automated-tax-and-tax-rates) will "calculate and collect the correct tax based on your buyer's location", "powered by Stripe Tax". "Available for businesses based in the U.S. and Canada", says the article; accounts elsewhere use "Setup with existing Stripe account". It needs Revenue Hub Professional and a recorded registration in each place.
+- `fin.determine-transaction-tax`: [automated sales tax](https://knowledge.hubspot.com/payments/set-up-automated-tax-and-tax-rates) will "calculate and collect the correct tax based on your buyer's location", "powered by Stripe Tax". It is "Available for businesses based in the U.S. and Canada"; others use their Stripe account. It needs Revenue Hub Professional and a recorded registration in each place.
 
 **Read and left empty:**
 
@@ -79,4 +79,4 @@ Eighteen claimed, all the vendor's claims for features that run inside HubSpot, 
 
 ## Empty cells
 
-Not measured: anything behind a credential. Not established: the Data Agent's price, withdrawn with the page it came from; whether the MCP surface reaches the Breeze agents; the vendor's own view of this listing.
+Not measured: anything behind a credential. Not established: the Data Agent's price, withdrawn with the page it came from; whether the MCP surface reaches the Breeze agents.
