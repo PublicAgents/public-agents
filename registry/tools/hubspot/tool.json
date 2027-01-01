@@ -145,6 +145,14 @@
       "job": "fin.determine-transaction-tax",
       "summary": "Vendor's claim: sales tax, by Stripe Tax: will \"calculate and collect the correct tax based on your buyer's location\". \"Available for businesses based in the U.S. and Canada\", though it also gives others a Stripe route. Needs Revenue Hub Professional and recorded registrations. Not measured.",
       "source": "https://knowledge.hubspot.com/payments/set-up-automated-tax-and-tax-rates"
+    },
+    {
+      "job": "cs.triage-route-tickets",
+      "summary": "Claimed in part. In a workflow the customer builds, a model puts a ticket in one category with a confidence; the vendor's example is to 'update a ticket record's urgency'. A later step assigns it. It reads the ticket's properties, not the conversation. Not measured.",
+      "source": "https://knowledge.hubspot.com/workflows/categorize-records-in-agent-hub-workflows",
+      "sources": [
+        "https://knowledge.hubspot.com/workflows/rotate-ticket-owners-by-skill-with-workflows"
+      ]
     }
   ],
   "created": "2026-09-11",

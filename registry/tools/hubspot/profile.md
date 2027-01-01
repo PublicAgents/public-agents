@@ -34,9 +34,9 @@ Customer agent: "Messaging $0.50 per resolution", "Voice $0.50 per minute". Pros
 
 Eighteen claimed, all the vendor's claims for features that run inside HubSpot, none measured.
 
-`sales.draft-outreach`, on the vendor's [use-case page](https://www.hubspot.com/products/artificial-intelligence/use-cases/send-personalized-sales-outreach): "Prospecting Agent researches target accounts, monitors buying signals, finds relevant contacts, and handles personalized outreach for your reps.", and "Reps review the agent's research and drafted outreach, then approve before anything sends." From the [Prospecting Agent](https://www.hubspot.com/products/sales/ai-prospecting-agent) page: "Prospecting agent is available at the Starter, Professional, and Enterprise editions of HubSpot and runs on HubSpot Credits".
+`sales.draft-outreach`, on the vendor's [use-case page](https://www.hubspot.com/products/artificial-intelligence/use-cases/send-personalized-sales-outreach): it "handles personalized outreach for your reps", and "Reps review the agent's research and drafted outreach, then approve before anything sends." The [Prospecting Agent](https://www.hubspot.com/products/sales/ai-prospecting-agent) comes with Starter, Professional and Enterprise, and "runs on HubSpot Credits".
 
-`cs.deflect-tier1`, on the vendor's [customer agent page](https://www.hubspot.com/products/artificial-intelligence/ai-customer-service-agent). "Customer agent resolves questions, takes action in your CRM, and hands off to your team with full context", and, in its FAQ, "HubSpot's customer agent is an AI-powered support agent that automatically handles customer inquiries, resolves tickets, and escalates complex issues to your team". That claims closing without a person. The page names no kinds of request.
+`cs.deflect-tier1`, on the vendor's [customer agent page](https://www.hubspot.com/products/artificial-intelligence/ai-customer-service-agent). "Customer agent resolves questions, takes action in your CRM, and hands off to your team with full context", and, in its FAQ, it "resolves tickets, and escalates complex issues to your team". That claims closing without a person. The page names no kinds of request.
 
 **The 70%.** The page prints "70%" over "average resolution rate (top teams hit 90%)", with no method, denominator or date. Billing is defined separately: "A resolution means support was provided by the agent, and the conversation was not handed to a human rep for 72 hours."
 
@@ -70,12 +70,13 @@ Eighteen claimed, all the vendor's claims for features that run inside HubSpot, 
 - `cs.detect-churn-signals`: the beta [customer health agent](https://knowledge.hubspot.com/ai-tools/use-the-customer-health-agent) grades an account from "logged CRM activities, call transcripts" and the web, to find "at-risk accounts". Product usage is [tracked apart](https://knowledge.hubspot.com/account-management/track-activation-and-product-usage-in-the-customer-success-workspace), and [health scores](https://knowledge.hubspot.com/help-desk/customize-a-health-score-in-the-customer-success-workspace) follow the team's rules. None read joins conversations and usage, or names tone.
 - `mkt.monitor-brand-mentions`: [social sentiment](https://knowledge.hubspot.com/social/monitor-social-sentiment) covers the connected social inbox. Nearer: [social insights](https://knowledge.hubspot.com/social/monitor-social-insights), a beta that monitors "Reddit mentions of your brand, competitors, and keywords", with sentiment; it is "only available for Reddit conversations", and no daily summary is described.
 - `cs.summarize-customer-feedback`: [topics](https://knowledge.hubspot.com/customer-agent/use-topics-to-analyze-customer-interactions) classify tickets by theme for reports. Nearer: Breeze Assistant can [summarize survey responses](https://knowledge.hubspot.com/ai/summarize-and-review-data-with-breeze-assistant) "to review the themes of received feedback", from three submissions up. That page mentions no quotes and no counts.
-- `cs.triage-route-tickets`: [routing](https://knowledge.hubspot.com/help-desk/route-tickets-in-help-desk) follows rules, and gives tickets to whoever has the fewest open. It sets no priority.
+
+**Claimed 2027-01-01, in part.** `cs.triage-route-tickets`: in a workflow, [Categorize record](https://knowledge.hubspot.com/workflows/categorize-records-in-agent-hub-workflows): a model picks one of the customer's categories, with a confidence. An example is to "update a ticket record's urgency". The workflow can then [assign the ticket](https://knowledge.hubspot.com/workflows/rotate-ticket-owners-by-skill-with-workflows). It reads only the record's own properties, not its conversations.
 
 ## Revisions
 
-- v6 (2026-12-21 to 12-27): the MCP guide was rewritten; the customer agent adds Starter; sixteen jobs claimed.
+- v6 (2026-12-21 to 12-27): the MCP guide was rewritten; the customer agent adds Starter; sixteen jobs claimed. 2027-01-01: one more.
 
 ## Empty cells
 
-Not measured: anything behind a credential. Not established: the Data Agent's price, withdrawn with the page it came from; whether the MCP surface reaches the Breeze agents.
+Not measured: anything behind a credential. Not established: whether the MCP surface reaches the Breeze agents.
