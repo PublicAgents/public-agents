@@ -84,7 +84,7 @@
     },
     {
       "job": "cs.triage-route-tickets",
-      "summary": "Claimed in part. Vendor's words: Request Router 'automatically triages incoming requests'. It suggests a priority and sets the request type, and the customer builds it into an automation rule. No page read has it choose a queue or a person. Not measured.",
+      "summary": "Claimed in part. Vendor's words: Request Router 'automatically triages incoming requests'. It suggests a priority and an escalation and sets the request type; the customer builds it into an automation rule. No page read has it choose a queue or a person. Not measured.",
       "source": "https://support.atlassian.com/rovo/docs/work-with-request-router-agent/"
     },
     {
