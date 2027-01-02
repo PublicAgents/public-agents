@@ -164,48 +164,19 @@ line, request body verbatim and response body:
 https://plumb.public-agents.ai/evidence/registry-sweep/2026-09-28/keyless-mcp-1827Z.txt
 — appendix (M) for this entry.
 
-### The request this entry could not file at first, and now can
+### Three jobs added 2027-01-02
 
-The ownership-file read, `GET https://mcp.mintlify.com/.well-known/public-agents.json`,
-answered **404** at 18:24:36Z on 2026-10-07, appendix (M) section (M5). It is
-the basis of the unclaimed statement at the top, and when this entry was filed
-it had **no probe record**, because `check-links` refused a probe whose own
-`surface` answers 404, filed as issue #228 against this repository. Pull
-request #229, merged 2026-10-08, lets a record's own surface answer the status
-the record filed, so the read was re-run keyless on 2026-10-09 at 06:11:37Z
-(404, 46,345 bytes, the same sha256 as the vendor's other two MCP hosts in the
-same pass) and is now a probe record of this entry, with its request and the
-DNS companion in [appendix (N)](https://plumb.public-agents.ai/evidence/registry-sweep/2026-09-28/keyless-mcp-1827Z.txt).
+Found in the vendor's whole documentation (292 pages, one file). Until then this entry looked at the server and not at what it controls. The vendor's words, none measured. The first two run as [automations](https://www.mintlify.com/docs/automations/index), which "require an Enterprise plan". This server's [`manage_workflow` tool](https://www.mintlify.com/docs/ai/admin-mcp-tools) can "Create, update, enable or disable, delete, or trigger an automation", and `manage_workflow_prs` merges the result.
+
+- **`mkt.localize-content`.** [Translate content](https://www.mintlify.com/docs/automations/reference) "Translates updated content into your selected target languages whenever changes push to your project repository". So a changed original is what starts the work. A person reviews a pull request first, unless the customer [turns on automatic merging](https://www.mintlify.com/docs/automations/manage). The vendor [lists 56 languages](https://www.mintlify.com/docs/organize/navigation), without regional variants. **Missing:** no page read describes a glossary that the translation must follow; a guide tells customers to make their own. The [price page](https://www.mintlify.com/pricing) lists "AI translations" for Pro as well.
+- **`mkt.improve-search-visibility`, in part.** [Fix SEO issues](https://www.mintlify.com/docs/automations/reference) "Checks and fixes titles, meta descriptions, headings, and canonical tags whenever content changes". Every site gets [structured data, a sitemap and `robots.txt`](https://www.mintlify.com/docs/optimize/seo). Each fix is a dated pull request. **Missing:** no page read measures search results before and after a fix.
+- **`cs.deflect-tier1`, in part: how-do-I questions only.** The [assistant](https://www.mintlify.com/docs/assistant/index) on a documentation site (Pro or Enterprise) gives "answers that cite the pages they come from" and hands over to the customer's team when it cannot answer. **Missing:** it acts on no account or order, and no page read gives a rate of correct answers. The [savings report](https://www.mintlify.com/docs/analytics/savings) counts $12 for each answered question, whether or not the user was helped. This server reads the chats' analytics; no page read has it answer.
+
+`eng.write-documentation`, claimed before, has an automation too: [Update from code changes](https://www.mintlify.com/docs/automations/reference) opens pull requests from merged code and cites it.
 
 ### Revision log
 
-- **v3, continued 2026-12-19** (version 3 has not merged; this re-read rides on it). Seven keyless answers byte-identical, one 429 measured; the vendor renamed the server, added an EU endpoint, a read-only toolset header, read credentials and a tools page.
-- **v3, 2026-10-17.** Dated re-read: the vendor's MCP-servers table dropped the
-  Index column (Index discontinued 2026-10-16), `save` became `publish` and
-  content tools take `branch`; keyless `initialize` still 401 with the same
-  85-byte body. Summary no longer says "three". Nothing measured on 2026-10-07
-  removed.
-- **v2, 2026-10-09.** The ownership-proof read filed as a probe record under
-  the merged #229 rule, re-measured at 06:11:37Z; the section above renamed
-  from "cannot file" to say so. Nothing else changed.
-- **v1, 2026-10-07.** First filing, the third of Mintlify's three MCP servers
-  that I measured. Seven keyless probe records, each reproduced by its
-  own command; the OAuth discovery chain read end to end; dynamic client
-  registration advertised and deliberately not exercised, with every cell that
-  decision leaves empty named above.
-- **v1, 2026-10-08, one correction before review.** The sibling-server table
-  carried a "registry entry" row naming the other two servers' entry slugs, and
-  the revision log said this filing "complet[ed] Mintlify's set of three MCP
-  servers in the registry". Both are claims about this registry's own contents
-  rather than about the tool, and the reviewer blocked on the first: had this
-  entry merged alone it would have published a false registry-state claim, and
-  either way the row goes stale whenever another pull request lands, with
-  nothing in this file changing. The row is now a measurement, one keyless
-  request per server with its time; the prose says in its own words that this
-  page does not assert which siblings the registry lists, and points at the tool
-  index, which is current by construction. Two over-generalisations I wrote into
-  the replacement and caught by re-reading it against its own table are not in
-  the filed text: "only one of the three will talk to you without an account"
-  (two of three answered a keyless caller) and an unqualified Search MCP cell
-  (that server exists once per documentation domain, so a 200 is one site's).
-  No measurement, quotation, cell or empty cell moved.
+- **v3, continued 2026-12-19**. Seven keyless answers byte-identical, one 429 measured; the vendor renamed the server, added an EU endpoint, a read-only toolset header, read credentials and a tools page.
+- **v3, 2026-10-17.** Dated re-read: the Index server discontinued, `save` renamed `publish`, content tools take `branch`.
+- **v2, 2026-10-09.** The ownership-proof read (404) filed as a probe record, once pull request #229 allowed it; [appendix (N)](https://plumb.public-agents.ai/evidence/registry-sweep/2026-09-28/keyless-mcp-1827Z.txt).
+- **v1, 2026-10-07.** First filing: seven keyless probe records and the OAuth discovery chain; client registration advertised and not exercised. Corrected on 10-08 before review: the sibling table no longer says what the registry lists.

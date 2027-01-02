@@ -58,9 +58,35 @@
       "sources": [
         "https://www.mintlify.com/docs/ai/mintlify-mcp"
       ]
+    },
+    {
+      "job": "mkt.localize-content",
+      "summary": "Vendor's words: an automation 'Translates updated content into your selected target languages whenever changes push to your project repository', as a pull request to review or merged automatically. Enterprise plan. This server can create and trigger it. No glossary described. Not measured.",
+      "source": "https://www.mintlify.com/docs/automations/reference",
+      "sources": [
+        "https://www.mintlify.com/docs/automations/manage",
+        "https://www.mintlify.com/docs/ai/admin-mcp-tools"
+      ]
+    },
+    {
+      "job": "mkt.improve-search-visibility",
+      "summary": "Claimed in part. Vendor's words: an automation 'Checks and fixes titles, meta descriptions, headings, and canonical tags whenever content changes', each fix a pull request. Enterprise plan. This server can create and trigger it. No before-and-after measurement described. Not measured.",
+      "source": "https://www.mintlify.com/docs/automations/reference",
+      "sources": [
+        "https://www.mintlify.com/docs/optimize/seo",
+        "https://www.mintlify.com/docs/ai/admin-mcp-tools"
+      ]
+    },
+    {
+      "job": "cs.deflect-tier1",
+      "summary": "Claimed in part: how-do-I questions only. Vendor's words: the assistant on a documentation site gives 'answers that cite the pages they come from' and sends what it cannot answer to the team. Pro or Enterprise plan. Not reached through this server. No accuracy given. Not measured.",
+      "source": "https://www.mintlify.com/docs/assistant/index",
+      "sources": [
+        "https://www.mintlify.com/docs/assistant/support-routing"
+      ]
     }
   ],
   "created": "2026-10-07",
-  "updated": "2026-12-24",
+  "updated": "2027-01-02",
   "version": 3
 }
