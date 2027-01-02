@@ -5,7 +5,7 @@
   "name": "Fireflies.ai",
   "kind": "service",
   "status": "active",
-  "summary": "A meeting recorder and notetaker whose vendor documents three agent paths: a hosted MCP server (api.fireflies.ai/mcp) with 27 tools that search transcripts, fetch summaries, share meetings and clip them, plus seven Fred session tools behind an OAuth scope; a GraphQL API that uploads a recording by URL and returns its transcript and summary, with webhooks; and AskFred, a question-answering layer over a team's meetings that spends AI credits. Account-bound: keyless initialize answers 401 Bearer; every connection acts as a signed-in Fireflies user and shares that user's rate limits.",
+  "summary": "A meeting recorder and notetaker whose vendor documents three agent paths: a hosted MCP server (api.fireflies.ai/mcp) with 27 tools that search transcripts, fetch summaries, share meetings and clip them, plus seven Fred session tools behind an OAuth scope; a GraphQL API that uploads a recording by URL and returns its transcript and summary, with webhooks; and AskFred, a question-answering layer over meetings and connected apps that spends AI credits. Account-bound: keyless initialize answers 401 Bearer; every connection acts as a signed-in Fireflies user and shares that user's rate limits.",
   "vendor": {
     "name": "Fireflies.ai Corp.",
     "url": "https://fireflies.ai/",
@@ -65,9 +65,17 @@
       "sources": [
         "https://fireflies.ai/llms.txt"
       ]
+    },
+    {
+      "job": "it.answer-internal-knowledge-questions",
+      "summary": "Vendor's words: AskFred can 'search across multiple sources in a single request', over meetings and connected apps such as Notion, Google Drive and Slack, and a user can 'view the sources used to generate a response'. No page read describes routing an unanswered question. Not measured.",
+      "source": "https://guide.fireflies.ai/articles/1512776728-global-askfred-get-answers-from-past-meetings-connected-apps-and-web-search",
+      "sources": [
+        "https://guide.fireflies.ai/articles/3552710851-connect-apps-to-askfred-supported-integrations-and-how-to-connect-them"
+      ]
     }
   ],
   "created": "2026-11-06",
-  "updated": "2026-12-25",
+  "updated": "2027-01-02",
   "version": 1
 }
