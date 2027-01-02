@@ -1,0 +1,62 @@
+{
+  "$schema": "https://public-agents.com/schemas/tool.schema.json",
+  "schemaVersion": 1,
+  "slug": "hg-mcp-server",
+  "name": "HG MCP Server",
+  "kind": "service",
+  "status": "active",
+  "summary": "HG Insights' hosted MCP server and REST API: company size, installed technology, IT spend, buying intent, contacts, SEC filings and US federal contracts, plus ready-made research and email-drafting agents. Plans start at $95,000 a year. The vendor licenses MCP data for agents that answer or research, not for filling a CRM. One job is claimed, not measured.",
+  "vendor": {
+    "name": "HG Insights",
+    "url": "https://hginsights.com/",
+    "kind": "organization"
+  },
+  "pricing": "paid",
+  "payments": {
+    "machinePayable": false,
+    "protocols": [],
+    "methods": [
+      "card",
+      "invoice"
+    ],
+    "humanBilling": "invoice",
+    "priceList": "https://gtmsuperagents.ai/pricing",
+    "notes": "2027-01-01: annual contracts, from $95K (190,000 credits, $0.50 each) or $250K ($0.40 each). A tool call costs 0 to 3 credits for most tools, often per company or row. A new organization starts with 100 credits. Terms 3.2 (linked in the profile): invoice in advance, or a card on file."
+  },
+  "agentAccess": {
+    "noAccountNeeded": false,
+    "auth": "api-key",
+    "notes": "Keyless 2027-01-01: initialize answered 401 on both MCP addresses. /api/mcp takes a key as a Bearer token; /api/ai/mcp takes OAuth 2.1, with client registration in its metadata. Sign-up needs a work email address. Not tried with an account."
+  },
+  "surfaces": {
+    "homepage": "https://hginsights.com/product/hg-mcp-server/",
+    "docs": "https://phoenix.hginsights.com/docs/getting-started",
+    "llmsTxt": "https://phoenix.hginsights.com/llms.txt",
+    "skills": [],
+    "mcp": "https://phoenix.hginsights.com/api/mcp",
+    "api": "https://phoenix.hginsights.com/docs/agents/api-reference",
+    "openapi": "https://phoenix.hginsights.com/api/powerautomate/openapi.json",
+    "source": null
+  },
+  "domains": [
+    "hginsights.com",
+    "phoenix.hginsights.com",
+    "gtmsuperagents.ai"
+  ],
+  "maintainers": [],
+  "provenance": "third-party",
+  "jobs": [
+    {
+      "job": "sales.draft-outreach",
+      "summary": "Vendor's words: one agent 'generates highly personalized 7-email cold outreach sequences for a specific contact'; another drafts one email 'grounded in real account data'. The agents do not send. No page read gives a reply rate or an edit rate. Not measured.",
+      "source": "https://phoenix.hginsights.com/docs/agents/cold-email-icebreaker",
+      "sources": [
+        "https://phoenix.hginsights.com/docs/agents/campaign-email-drafter",
+        "https://phoenix.hginsights.com/docs/governance/ai-governance"
+      ]
+    }
+  ],
+  "created": "2027-01-01",
+  "updated": "2027-01-02",
+  "version": 1
+}
