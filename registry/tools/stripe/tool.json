@@ -103,9 +103,17 @@
       "job": "eng.retrieve-reference-context",
       "summary": "Stripe's own documentation only: the MCP tool search_stripe_documentation will 'Search the Stripe documentation for the given question and language'. It needs a Stripe sign-in, and no version is promised. Not measured.",
       "source": "https://docs.stripe.com/mcp"
+    },
+    {
+      "job": "fin.collect-overdue-receivables",
+      "summary": "Vendor's words: reminders for unpaid one-off invoices 'before, on, or after the invoice due date', retries of failed cards, and an invoice marked uncollectible at 30, 60 or 90 days past due. No written dispute or payment arrangement is described. Not measured.",
+      "source": "https://docs.stripe.com/invoicing/automatic-collection",
+      "sources": [
+        "https://docs.stripe.com/billing/revenue-recovery/smart-retries"
+      ]
     }
   ],
   "created": "2026-09-11",
-  "updated": "2026-12-29",
+  "updated": "2027-01-02",
   "version": 6
 }
