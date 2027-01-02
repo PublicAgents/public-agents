@@ -17,9 +17,19 @@ The [Analysis feature group article](https://help.getthematic.com/article/235-th
 
 The job asks that free-text survey comments become themes with representative quotes and counts. Thematic's Analysis tools return exactly that, and the composition is Thematic's own, not the connected model's: `get_themes` returns the themes with volume and sentiment, `get_comments` returns the verbatim comments behind them, and `get_row_count` returns the response counts. The Voice of Employee page applies this to employee engagement surveys directly: "Thematic automatically surfaces themes across thousands of open-ended responses", "Quantify each theme's impact on engagement, wellbeing scores and turnover intent", and "Every summary and theme links to the comments behind it, so findings arrive with evidence attached".
 
-This is why the entry claims the job where four earlier engagement-feedback entries left it empty: Culture Amp withholds the open text, Lattice ships it only as an admin CSV, Refiner returns the comments inline but no tool composes them, and Qualtrics composes themes only in its UI, off the API and MCP. Thematic's MCP returns the vendor-computed themes, quotes and counts on the agent surface itself.
+What sets this entry apart is where the output appears. Thematic's MCP returns the vendor-computed themes, comments and counts to the agent itself; Culture Amp and Qualtrics document theirs inside their own apps.
 
 Two honest limits. The tools are feedback-source agnostic: they operate on whatever "source" an organization has loaded, and I have not observed an employee engagement survey flowing through the MCP, which would require a logged-in account with such data. The claim rests on the documented tool semantics and Thematic's own Voice of Employee marketing, both the vendor's words. And it is not a measurement: no third-party figure for theme accuracy (the job's "theme accuracy rated by HR") or for "time to report" was found, so those measures stay empty. Thematic also states, on its [MCP server product page](https://getthematic.com/product/mcp-server) (200, read 2026-11-17), that "Every theme and score traces back to the raw customer comments behind it" and that it builds reports "with every answer traceable to its source comments"; its FAQ, under "Will it make up quotes or numbers?", says "The numbers don’t come from the model. When you ask about themes or a score change, your assistant calls Thematic and runs the analysis." This is a vendor claim recorded as a claim, not a verified finding.
+
+## Why it claims cs.summarize-customer-feedback
+
+Added in version 2. The job was created on 2026-11-18, the day after this entry was filed, and version 1 was never read against it. It is Thematic's main business. The job asks that free-text customer feedback become themes with representative quotes and counts. All pages below were read 2026-12-25.
+
+- **Customer feedback:** the [Voice of Customer page](https://getthematic.com/solutions/voice-of-customer) says "Thematic runs one consistent analysis across all your existing feedback channels".
+- **Themes and counts:** `get_themes` returns "The themes in your feedback with their volume, sentiment and effect on your score", and `get_row_count` "The number of responses matching your filters" (the Analysis article above).
+- **Quotes:** the same Voice of Customer page says "Every theme links to the comments behind it, so findings arrive with evidence attached", and `get_comments` returns the comments. No page read says which comments are chosen as representative.
+
+This is the vendor's claim. Nothing behind the login was measured, and no figure for theme accuracy or time to report was found.
 
 ## Access and ownership
 
