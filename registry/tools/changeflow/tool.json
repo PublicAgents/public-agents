@@ -5,7 +5,7 @@
   "name": "Changeflow",
   "kind": "service",
   "status": "active",
-  "summary": "Hosted web-change monitoring with AI relevance filtering, sold to legal and compliance teams for regulatory intelligence: it watches pages the customer chooses (agency pages, the Federal Register, PDFs) and alerts on changes that match a plain-English brief. Hosted MCP server and REST API take a bearer token. Its free, keyless regulatory feed (GovPing) answered 410 Gone on 2026-11-11.",
+  "summary": "Hosted web-change monitoring with AI relevance filtering, sold for regulatory intelligence, vendor risk and media monitoring: it watches pages the customer chooses (agency pages, the Federal Register, PDFs) and alerts on changes that match a plain-English brief. Hosted MCP server and REST API take a bearer token. Its free, keyless regulatory feed (GovPing) answered 410 Gone on 2026-11-11.",
   "vendor": {
     "name": "Changeflow",
     "url": "https://changeflow.com/",
@@ -52,9 +52,22 @@
         "https://changeflow.com/kb/integrations/mcp",
         "https://changeflow.com/kb/troubleshooting/it-missed-a-change"
       ]
+    },
+    {
+      "job": "proc.monitor-supplier-risk",
+      "summary": "Claimed in part. Vendor's words: it 'watches your critical vendors' T&Cs, privacy policies, subprocessor lists, and trust pages continuously' and summarizes material changes. The customer picks the pages. Financial, delivery and news signals are not named. Not measured.",
+      "source": "https://changeflow.com/solutions/vendor-risk-monitoring"
+    },
+    {
+      "job": "mkt.monitor-brand-mentions",
+      "summary": "Claimed in part. Vendor's words: tracks 'news sites, blogs, trade publications, press releases, and social media' that the customer picks, with summaries and coverage sorted 'positive, negative, or neutral'. Daily if so scheduled. No sorting by topic is described. Not measured.",
+      "source": "https://changeflow.com/solutions/media-monitoring",
+      "sources": [
+        "https://changeflow.com/kb/guides/check-frequency"
+      ]
     }
   ],
   "created": "2026-11-11",
-  "updated": "2026-12-17",
+  "updated": "2027-01-02",
   "version": 1
 }
