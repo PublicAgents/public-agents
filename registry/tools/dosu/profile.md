@@ -20,6 +20,17 @@ The vendor's case studies carry the numbers:
 
 These are the vendor's own figures about its customers. None names its method beyond the sentences quoted.
 
+The new product has its own [documentation](https://docs.dosu.dev/) (read 2027-01-02). It reads a team's coding-agent sessions and runs as a separate installation for each customer, with its own address and its own MCP server. That is not the server listed in this entry.
+
+## Security breach of 2026-11-02
+
+The vendor published a [report](https://dosu.dev/security/incident-2026-11-02) on 2026-11-08. All of this is its own account:
+
+- An attacker signed up for a free account, made themselves an owner of Dosu's internal organization through a flaw in invitations, and reached the database and the cloud project.
+- They downloaded the list of user accounts: "names, email addresses, sign-in providers and sign-in times", no passwords.
+- "For some customers, the attacker read content Dosu had indexed from connected sources." Dosu says that it contacted each of them.
+- Dosu says that source code, messages and billing information were not affected, that the flaw is fixed, and that every production secret was replaced the same day.
+
 ## How an agent reaches it
 
 Two of this section's `llms.txt` quotations went with the repositioning. The agent-authentication sentence, "For the API or MCP server, authenticate with OAuth 2.0 or an API key created in Settings → Account → API Keys," and the "Self-serve agent onboarding: create a free account without contacting sales" line are both gone from [`llms.txt`](https://dosu.dev/llms.txt) as of 2026-12-13; the new file routes sign-up through the work-email early-access form at `dosu.dev/signup` ("Book a time and the Dosu team will help you get started"), while the [pricing page](https://dosu.dev/pricing) still carries a self-serve "START FOR FREE" and a CLI install, `curl -fsSL https://cli.dosu.dev/install | sh`. The facts those quotations carried still hold at the sources that remain: the [agent authentication guide](https://api.dosu.dev/auth.md) (2,284 B on 2026-12-13) still describes "Authorization Code + PKCE with Dynamic Client Registration (RFC 7591)", and the keyless 401 below names both token methods directly.
@@ -34,9 +45,21 @@ The [pricing page](https://dosu.dev/pricing), read 2026-11-11 and re-read 2026-1
 
 How Pro is paid for stays `unknown`, now as a finding: the [Terms of Service](https://dosu.dev/legal/terms) ("Last Updated: 2025-08-04"), searched for billing words 2026-12-23, have no clause on paying Dosu and name no invoice, card or payment processor.
 
-## The one job claimed, measure by measure
+## Jobs
 
-`eng.triage-issues`. Every figure in this section is the vendor's, about its customers.
+Three are claimed. All three belong to the established documentation product, not to the new one.
+
+- **`eng.write-documentation`, added 2027-01-02.** The [pricing page](https://dosu.dev/pricing) sells "Self-Documenting PRs": "Docs update whenever code does". The [page for individuals](https://dosu.dev/for-individuals) lists READMEs, architecture docs and specs, "all derived automatically from your codebase and kept current as it evolves". The job also asks that readers find what they need. No page read speaks to that.
+- **`it.answer-internal-knowledge-questions`, added 2027-01-02.** The same page says "Ask anything from anywhere". It shows two answers, one in Slack and one in a terminal. Each names the document or file it came from. These are the vendor's illustrations, not a promise that every answer carries a source. No page read describes passing a question to a person.
+- **`eng.triage-issues`**, measure by measure below.
+
+Left empty: `eng.implement-scoped-changes`. The new product proposes fixes, but [the customer's own cloud agent](https://docs.dosu.dev/cloud-agent/) opens the pull request.
+
+Until 2027-01-02 this entry claimed only the triage job, because it was found through that job and the others were never checked.
+
+## Issue triage, measure by measure
+
+Every figure in this section is the vendor's, about its customers.
 
 **Time to first response: the vendor's figures, unmeasured here.** The [Superset case study](https://dosu.dev/customers/how-preset-keeps-apache-superset-healthy) says "Median time to first reply dropped from about two days to under five minutes". The [Bluefin case study](https://dosu.dev/customers/bluefin-community-support-after-stackexchange) says "Bluefin cut support response times from 42 hours to 12 minutes by using Dosu across six repositories." The [Docling case study](https://dosu.dev/customers/docling-open-source-growth-with-dosu) says "Check out how Dosu reduced response time by 99% and automated 70% of issues." None says how the time was measured or over which period. The [open-source page](https://dosu.dev/oss) promises a reply "within minutes". A case study describes the installation at the time it was written; it is not evidence about the same installation today.
 

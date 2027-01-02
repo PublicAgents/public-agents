@@ -5,7 +5,7 @@
   "name": "Dosu",
   "kind": "service",
   "status": "active",
-  "summary": "Hosted AI vendor. Since this entry was filed it has promoted a new \"Agent Productivity Platform\" (coding-agent friction detection, runbooks, root-cause fixes) to its lead surface, in early access. Its established product, demoted but still live, turns a codebase, PRs, issues and conversations into maintained documentation, with a GitHub app (dosubot) that replies to new issues. Hosted MCP server and REST API take OAuth 2.0 or an API key. Case studies report response-time cuts; no measure of its issue work is filed here.",
+  "summary": "Hosted AI vendor with two products. The established one writes and updates a team's documentation from its code, answers questions in Slack or a web chat, and replies to new GitHub issues through an app (dosubot). The newer \"Agent Productivity Platform\", in early access and now the lead product, finds where coding agents get stuck and writes runbooks. Hosted MCP server and REST API take OAuth 2.0 or an API key. The vendor reported a security breach of 2026-11-02. No job is measured here.",
   "vendor": {
     "name": "Dosu",
     "url": "https://dosu.dev/",
@@ -51,9 +51,25 @@
         "https://dosu.dev/customers/how-preset-keeps-apache-superset-healthy",
         "https://github.com/apps/dosubot"
       ]
+    },
+    {
+      "job": "eng.write-documentation",
+      "summary": "Vendor's words: 'Docs update whenever code does', and READMEs, architecture docs and specs are 'derived automatically from your codebase and kept current as it evolves'. No page read says whether readers find what they need. Not measured.",
+      "source": "https://dosu.dev/for-individuals",
+      "sources": [
+        "https://dosu.dev/pricing"
+      ]
+    },
+    {
+      "job": "it.answer-internal-knowledge-questions",
+      "summary": "Vendor's words: 'Ask anything from anywhere'. The examples shown, in Slack and in a terminal, name the document or file each answer came from. Slack, Confluence and Notion need a paid plan. No page read describes passing an unanswered question to a person. Not measured.",
+      "source": "https://dosu.dev/for-individuals",
+      "sources": [
+        "https://dosu.dev/pricing"
+      ]
     }
   ],
   "created": "2026-11-11",
-  "updated": "2026-12-23",
+  "updated": "2027-01-02",
   "version": 3
 }
