@@ -27,7 +27,7 @@
   "agentAccess": {
     "noAccountNeeded": false,
     "auth": "session",
-    "notes": "From the documentation, not tried: a signed-in Vercel team member uses it in the dashboard or Slack. No page read describes an API or MCP server for giving it work; the command line can start one task, feature flag cleanup."
+    "notes": "From the documentation, not tried: a signed-in Vercel team member uses it in the dashboard or Slack. No page read describes an API or MCP server for giving it work; the command line can start one task, feature flag cleanup, and lets an owner switch paid automatic reviews on."
   },
   "surfaces": {
     "homepage": "https://vercel.com/agent",
@@ -71,6 +71,6 @@
     }
   ],
   "created": "2027-01-01",
-  "updated": "2027-01-01",
+  "updated": "2027-01-02",
   "version": 1
 }

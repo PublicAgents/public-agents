@@ -37,7 +37,7 @@ On request in [chat or Slack](https://vercel.com/docs/agent/chat/slack), it "can
 ## Read and left empty
 
 - **`eng.write-tests`**: one example prompt asks it to "add a test and open a pull request". No page read describes test writing as a feature.
-- **`it.triage-alerts`**: it adds findings to an alert. Vercel's [alerts](https://vercel.com/docs/alerts) are a separate feature, and no page read has the agent group them or route them to a person.
+- **`it.triage-alerts`**: near, and empty. The agent [decides which alerts are Critical](https://vercel.com/docs/alerts/configure-alerts), a level the vendor defines as "Agent-assessed impact requiring escalation". According to the [webhook reference](https://vercel.com/docs/webhooks/webhooks-api), "only a completed Vercel Agent investigation sets `critical`". A channel set to "Critical Only" therefore hears of an alert only if the agent's verdict says so, perhaps late, and "Critical alert triaging requires Vercel Agent credits". The job also asks for alerts to be deduplicated, grouped and sent to the right person. Vercel's [alerts](https://vercel.com/docs/alerts) are grouped by fixed fields such as route, people choose the channels, and no page read has the agent do either.
 - **`eng.maintain-dependencies`**: no page read has it propose updates.
 
 [Security Review](https://vercel.com/docs/agent/security-review) also checks each push for security flaws. It is part of the same product and is not claimed separately.
@@ -56,7 +56,10 @@ It uses the permissions of the person asking. For GitHub it uses the app's acces
 
 ## Can an agent use it?
 
-No page read describes an API or an MCP server for asking Vercel Agent to work. One narrow route exists in the command line: `vercel flags cleanup`, with the option `--vercel-agent`, has it [remove a feature flag](https://vercel.com/docs/agent/pricing) and open a pull request. It needs a signed-in team member.
+No page read describes an API or an MCP server for asking Vercel Agent to work. The command line has two narrow routes, both for a signed-in team member:
+
+- **One task:** `vercel flags cleanup`, with the option `--vercel-agent`, has it [remove a feature flag](https://vercel.com/docs/agent/pricing) and open a pull request.
+- **A switch for paid work:** `vercel reviews code enable` and `vercel reviews security enable` [turn automatic reviews on](https://vercel.com/docs/cli/reviews) for a whole team. They need the Owner role, and the command "doesn't ask you to confirm". After that, "each pull request or push in scope can start a billed review". It cannot switch on usage-based billing or choose repositories. If billing is already on, an agent holding an owner's session could start these costs with one command.
 
 ## Price
 
