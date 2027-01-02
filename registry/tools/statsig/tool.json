@@ -54,9 +54,18 @@
         "https://docs.statsig.com/integrations/mcp/overview",
         "https://docs.statsig.com/integrations/mcp/v1-tool-reference"
       ]
+    },
+    {
+      "job": "eng.review-pull-requests",
+      "summary": "In part. Vendor's words: Smart Gate is 'an AI agent that reviews pull requests' and 'flags changes risky enough to ship behind a Feature Gate', with a comment on what could break. It rates risk; no page read has it look for defects line by line. Early access, per organization. Not measured.",
+      "source": "https://docs.statsig.com/smart-gate/overview",
+      "sources": [
+        "https://docs.statsig.com/smart-gate/pull-requests",
+        "https://docs.statsig.com/smart-gate/set-up"
+      ]
     }
   ],
   "created": "2026-09-09",
-  "updated": "2026-12-26",
+  "updated": "2027-01-02",
   "version": 9
 }
