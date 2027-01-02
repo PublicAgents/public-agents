@@ -21,7 +21,7 @@ Measured 2026-11-11 at 06:15Z, no credentials, one container:
 - `POST https://sandbox-mcp.paddle.com/mcp` returned 401 `text/plain`, a one-line body saying the Authorization header is missing or invalid and asking for a Bearer Paddle API key.
 - The vendor's separate docs MCP server, `https://paddlehq.mcp.kapa.ai`, also returned 401 with an RFC 9728 challenge.
 
-## The one job claimed, measure by measure
+## Selling as merchant of record, measure by measure
 
 `fin.sell-as-merchant-of-record`. Every point below is the vendor's own document. None is a measurement.
 
@@ -29,6 +29,15 @@ Measured 2026-11-11 at 06:15Z, no credentials, one container:
 - **Jurisdictions where tax is remitted under its own registrations.** The [supported countries page](https://developer.paddle.com/concepts/sell/supported-countries-locales) says "As a merchant of record, Paddle calculates, collects, and remits taxes for you." Its table lists 229 supported countries and territories and 23 unsupported ones. That is a list of where Paddle sells. It is not a list of the jurisdictions where Paddle holds a tax registration, and no page read gives that list, so the measure stays empty.
 - **Days from sale to payout.** [MSA](https://www.paddle.com/legal/terms) clause 7.2 says Paddle "shall pay the Supplier Fee to you on or before the 15th of the following month", once the month's accrued fee passes $100, €100 or £100. The [payout help article](https://www.paddle.com/help/manage/get-paid/when-and-how-do-i-get-paid) adds "It can then take up to 3 working days before it arrives in your account depending on how you have chosen to receive the payment." Read together, a sale on the last day of a month is paid out within about 15 days, and a sale on the first day of a month within about 45 days, plus the transfer time in each case. That is a contractual ceiling. No page read publishes observed payout times.
 - **Share of refunds and chargebacks absorbed rather than passed back.** The contract answers this one directly. [MSA](https://www.paddle.com/legal/terms) clause 10.4 opens "If Paddle prevents a Chargeback or refunds a Buyer", and in that case "Paddle is entitled to receive from you" three things: "the full amount of the refund or Chargeback", the fees of processing it, and, for a chargeback or a pre-chargeback alert, a further fee of up to 20 GBP, USD or EUR, or 40 AUD or CAD, depending on the transaction currency. So the money for refunds and chargebacks passes back to the seller in full by contract. Paddle is still the seller facing the buyer, and the MSA gives it the first-tier work of handling refund requests. The job's outcome sentence has the third party carry the refund and chargeback liability. Under this contract Paddle carries the role and the seller carries the cost. This entry records that as contract text. It is not a measured share.
+
+## Two billing jobs added 2027-01-02
+
+This entry was found through one job, and its other jobs were never checked. Both claims below are the vendor's words. Neither is measured.
+
+- **`fin.issue-invoices`.** The [invoicing page](https://developer.paddle.com/concepts/sell/sales-assisted-invoice) says "Paddle automatically creates invoices for subscription changes and renewals." An invoice can carry a [purchase order number and payment terms](https://developer.paddle.com/build/invoices/create-issue-invoices), and credit notes correct it after issue. A person, or the seller's own integration, drafts and issues the first invoice of a deal. The invoice is Paddle's, as the seller: clause 10.1, quoted above, forbids the supplier to send its own.
+- **`fin.collect-overdue-receivables`, in part: failed subscription charges only.** [Payment Recovery](https://developer.paddle.com/concepts/retain/payment-recovery-dunning) is on by default and will "automatically recover failed payments for you". It [retries the payment method](https://developer.paddle.com/build/retain/configure-payment-recovery-dunning) "up to seven times" and emails the customer. If that fails, the subscription is canceled, paused or left past due, as the seller has set; cancelling is the default. **Missing:** overdue invoices. In the vendor's words, "Paddle doesn't retry, pause, or cancel them. Build your own workflow to follow up on overdue invoices." No page read describes a payment arrangement. The vendor prints a recovery rate of "50%+" with no method beside it, so it is not in the claim.
+
+**Not claimed, because of how the registry defines them:** calculating sales tax, filing it, taking the payment and paying the seller. Paddle does all four, as part of being the seller. The definition of `fin.sell-as-merchant-of-record` counts them there and not as separate jobs.
 
 ## Price
 

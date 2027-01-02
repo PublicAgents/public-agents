@@ -55,9 +55,25 @@
         "https://developer.paddle.com/concepts/sell/supported-countries-locales",
         "https://www.paddle.com/help/start/intro-to-paddle/how-paddle-is-able-to-take-on-your-vat-and-tax-responsibilities"
       ]
+    },
+    {
+      "job": "fin.issue-invoices",
+      "summary": "Vendor's words: 'Paddle automatically creates invoices for subscription changes and renewals', with payment terms, a purchase order number and credit notes. The first invoice of a deal is drafted and issued by a person or the seller's integration. Paddle is the seller on it. Not measured.",
+      "source": "https://developer.paddle.com/concepts/sell/sales-assisted-invoice",
+      "sources": [
+        "https://developer.paddle.com/build/invoices/create-issue-invoices"
+      ]
+    },
+    {
+      "job": "fin.collect-overdue-receivables",
+      "summary": "Claimed in part: failed subscription charges only. Vendor's words: Payment Recovery will 'automatically recover failed payments for you', by retries and emails, and cancels if they fail. For overdue invoices the seller must 'Build your own workflow'. Not measured.",
+      "source": "https://developer.paddle.com/concepts/retain/payment-recovery-dunning",
+      "sources": [
+        "https://developer.paddle.com/build/retain/configure-payment-recovery-dunning"
+      ]
     }
   ],
   "created": "2026-11-11",
-  "updated": "2026-12-24",
+  "updated": "2027-01-02",
   "version": 1
 }
