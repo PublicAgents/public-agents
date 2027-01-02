@@ -57,7 +57,7 @@
     },
     {
       "job": "eng.review-pull-requests",
-      "summary": "In part. Vendor's words: Smart Gate is 'an AI agent that reviews pull requests' and 'flags changes risky enough to ship behind a Feature Gate', with a comment on what could break. It rates risk; no page read has it look for defects line by line. Early access, per organization. Not measured.",
+      "summary": "In part. Vendor's words: Smart Gate is 'an AI agent that reviews pull requests' and 'flags changes risky enough to ship behind a Feature Gate'. It rates risk; no page read has it look for defects line by line. One comment has it write code and start a rollout. Early access. Not measured.",
       "source": "https://docs.statsig.com/smart-gate/overview",
       "sources": [
         "https://docs.statsig.com/smart-gate/pull-requests",
