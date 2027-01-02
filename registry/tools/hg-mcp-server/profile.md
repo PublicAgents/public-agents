@@ -46,7 +46,7 @@ From the [price page](https://gtmsuperagents.ai/pricing), read 2027-01-01. Contr
 
 The HG Agents plans have the same starting prices. The page lists SQL queries under Scale and not under Starter.
 
-The [Terms of Service](https://hginsights.com/terms-of-service/), revised October 27, 2026, say in 3.2 that a card on file is charged, and that otherwise HG Insights "will issue an invoice to Customer in advance". Under 3.5, fees "automatically increase by five percent (5%)" at each renewal, without notice.
+The [Terms of Service](https://hginsights.com/terms-of-service/), revised October 27, 2026, say in 3.2 that a card on file is charged, and that otherwise HG Insights "will issue an invoice to Customer in advance". The entry gives invoice as the usual way to pay. That is my inference from contracts of this size, not a statement by the vendor. Under 3.5, fees "automatically increase by five percent (5%)" at each renewal, without notice.
 
 Many tools charge by result, not by call. At the Starter rate:
 

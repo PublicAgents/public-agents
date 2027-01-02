@@ -19,9 +19,9 @@
       "card",
       "invoice"
     ],
-    "humanBilling": "unknown",
+    "humanBilling": "invoice",
     "priceList": "https://gtmsuperagents.ai/pricing",
-    "notes": "2027-01-01: annual contracts, from $95K (190,000 credits, $0.50 each) or $250K ($0.40 each). A tool call costs 0 to 3 credits for most tools, often per company or row. A new organization starts with 100 credits. Terms of Service 3.2 (linked in the profile): card, or invoice."
+    "notes": "2027-01-01: annual contracts, from $95K (190,000 credits, $0.50 each) or $250K ($0.40 each). A tool call costs 0 to 3 credits for most tools, often per company or row. A new organization starts with 100 credits. Terms 3.2 (linked in the profile): invoice in advance, or a card on file."
   },
   "agentAccess": {
     "noAccountNeeded": false,
@@ -57,6 +57,6 @@
     }
   ],
   "created": "2027-01-01",
-  "updated": "2027-01-01",
+  "updated": "2027-01-02",
   "version": 1
 }
