@@ -55,9 +55,19 @@
         "https://upflow.io/features/cash-collection",
         "https://upflow.io/"
       ]
+    },
+    {
+      "job": "fin.collect-customer-payment",
+      "summary": "Vendor's words: Upflow Payments, a paid add-on 'built on top of' Stripe, takes cards and ACH, SEPA and BACS debits in the customer portal and pays out to the bank in daily batches, net of fees. Full refunds only. The read-only MCP server cannot take a payment. Not measured.",
+      "source": "https://docs.upflow.io/en-us/payments/process-online-payments/money-flow-overview",
+      "sources": [
+        "https://docs.upflow.io/en-us/payments/accept-online-payments/introduction-upflow-payments",
+        "https://docs.upflow.io/en-us/payments/process-online-payments/generate-refunds",
+        "https://docs.upflow.io/en-us/payments/process-online-payments/failed-payments"
+      ]
     }
   ],
   "created": "2026-11-11",
-  "updated": "2026-12-26",
+  "updated": "2027-01-02",
   "version": 2
 }

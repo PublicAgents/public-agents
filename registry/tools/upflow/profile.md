@@ -33,9 +33,9 @@ The [pricing page](https://upflow.io/pricing), re-read 2026-11-12 (980,629 B, `e
 - **Five paid subscription tiers**, by yearly invoiced value: Starter ("Up to $10M in annual invoiced revenue"), Grow, Scale, Accelerate and "Entreprise" (sic, "Over $100M"). Each reads "Ask for a quote". The FAQ says the Collections Agent is "available on higher-tier plans". Monthly or quarterly plans need a payment method on file before the merchant gets access. The Master Services Agreement of June 2026, a PDF linked from the vendor's [agreement page](https://docs.upflow.io/en-us/legal-and-security/contractual-documents/upflow-master-service-agreement) and read 2026-12-23, names the instruments in section 5.3: "Merchant will provide Upflow with a valid and updated credit card and/or banking information to charge the Merchant." The next sentence covers invoices: "Unless otherwise provided for in the Order Form, all invoiced fees are due upon the date of invoice." So `methods` is card, bank-transfer and invoice; version 1 left it empty. `humanBilling` stays `card-on-file`, because the agreement has the merchant supply an instrument to charge.
 - **Payments, an optional add-on.** "Upflow Payments Lite" runs on the merchant's own gateway "for a small fee. (ask for a quote)". "Upflow Payments", the vendor's own gateway, carries a "Platform fee" of "$390/month" in every tier's column, plus per-transaction processing fees: cards "3.5% + $0.30", and ACH Direct Debit "0.8% capped at $5".
 
-The `pricing` cell stays `paid`. The registry's [taxonomy](https://github.com/PublicAgents/public-agents/blob/main/docs/TAXONOMY.md) prices the claimed job, not the product: "If every claimed job needs the paid tier, the cell is `paid`, whatever the product's own tiers are called." The one claimed job is chasing overdue invoices, and the vendor's description of the free plan does not include it. If Upflow ever says the Discover plan runs collections, the cell becomes `freemium`. Nothing prices a call.
+The `pricing` cell stays `paid`. The registry's [taxonomy](https://github.com/PublicAgents/public-agents/blob/main/docs/TAXONOMY.md) prices the claimed job, not the product: "If every claimed job needs the paid tier, the cell is `paid`, whatever the product's own tiers are called." The two claimed jobs are chasing overdue invoices and taking payment. The vendor's description of the free plan includes neither. If Upflow ever says the Discover plan runs collections, the cell becomes `freemium`. Nothing prices a call.
 
-## The one job claimed, measure by measure
+## Chasing overdue invoices, measure by measure
 
 `fin.collect-overdue-receivables`. Nothing here was measured by me. Every measure needs a customer's ledger.
 
@@ -45,12 +45,19 @@ The `pricing` cell stays `paid`. The registry's [taxonomy](https://github.com/Pu
 
 **Share written off, share of failed subscription charges recovered, chases per invoice recovered: empty.** No page read gives any of them.
 
-## Two more jobs, read 2026-12-25 and left empty
+**How a chase can end, read 2027-01-02.** The vendor's documentation (267 pages, one file) has three of the job's endings. A customer, or the finance team, can record a [promise to pay](https://docs.upflow.io/en-us/core-entities/invoices/promise-to-pay) with a date. Either can [dispute an invoice](https://docs.upflow.io/en-us/core-entities/invoices/invoice-disputes) with a reason, and the invoice then leaves the collection process. Payment is the third. A payment plan is mentioned only as something to call about. The [Call agent](https://docs.upflow.io/en-us/collection-and-collaboration/live-calls/call-agent) "never negotiates, grants a delay or a discount, waives fees or promises anything on your behalf", and says upfront that it is an AI.
+
+## A second job, added 2027-01-02
+
+**`fin.collect-customer-payment`, through the paid Payments add-on** (not measured). [Upflow Payments](https://docs.upflow.io/en-us/payments/accept-online-payments/introduction-upflow-payments) takes cards and ACH, SEPA and BACS debits in the customer portal. It is "built on top of Stripe's best-in-class, white-labeled infrastructure", so Stripe moves the money. Each payment is [added to a balance "minus applicable processing fees"](https://docs.upflow.io/en-us/payments/process-online-payments/money-flow-overview) and paid out to the bank in daily batches. [Failed payments](https://docs.upflow.io/en-us/payments/process-online-payments/failed-payments) show a reason, and [refunds](https://docs.upflow.io/en-us/payments/process-online-payments/generate-refunds) are issued in the app: full ones only, by an admin. **Limits:** a [new account's first payout](https://docs.upflow.io/en-us/essentials/get-started/step-4-collect-online-payments) waits for Stripe's checks. On [QuickBooks Online](https://docs.upflow.io/en-us/integrations/quickbooks/payout-reconciliation), "payouts are reconciled manually". An agent on the MCP server can take no payment, because its tokens only read.
+
+## More jobs, read and left empty
 
 This entry was first read for one job. The vendor's other product pages were then read against the registry's finance jobs.
 
 - `fin.reconcile-accounts`, the closest. The [cash application page](https://upflow.io/features/cash-application) says the Cash App Agent "matches incoming bank payments to your open invoices and reconciles them for you", suggests a match when unsure, and sends the rest to an exception workflow. The vendor's `llms.txt` gives "a 98% auto-match rate", with no population. That is one side of the books: money received against invoices. Payments out, fees and transfers are not mentioned, and neither is a close date.
-- `fin.forecast-cash`: the [analytics page](https://upflow.io/features/analytics) offers cash forecasts "based on how customers really pay". They cover money expected from customers. The job asks for a forecast that moves with payables as well.
+- `fin.forecast-cash`: the [analytics page](https://upflow.io/features/analytics) offers cash forecasts "based on how customers really pay". They cover money expected from customers. The job asks for a forecast that moves with payables as well, and the vendor [says the same](https://docs.upflow.io/en-us/analytics/widgets/cash-forecast): "To get a complete view of your Cash Flow you should also look at your Account Payables".
+- `fin.issue-invoices`, read 2027-01-02: Upflow can [send an invoice](https://docs.upflow.io/en-us/collection-and-collaboration/send-invoices-from-upflow/overview) by email, letter or the customer's purchasing portal. The invoice itself is raised in the billing system and imported.
 
 ## Provenance
 

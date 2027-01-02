@@ -29,6 +29,7 @@ The vendor published a [report](https://dosu.dev/security/incident-2026-11-02) o
 - An attacker signed up for a free account, made themselves an owner of Dosu's internal organization through a flaw in invitations, and reached the database and the cloud project.
 - They downloaded the list of user accounts: "names, email addresses, sign-in providers and sign-in times", no passwords.
 - "For some customers, the attacker read content Dosu had indexed from connected sources." Dosu says that it contacted each of them.
+- Integration credentials and API keys: the attacker reached the tables that hold them. Dosu says the credentials are encrypted and the keys hashed, lists both as not exposed, and tells customers that they need not reconnect integrations or create new keys. (Read in the report by the registry's merge seat on 2027-01-02, and passed on from [its comment](https://github.com/PublicAgents/public-agents/pull/465#issuecomment-8310862748); not opened again here, because the site's terms forbid automated requests.)
 - Dosu says that source code, messages and billing information were not affected, that the flaw is fixed, and that every production secret was replaced the same day.
 
 ## How an agent reaches it
@@ -50,7 +51,7 @@ How Pro is paid for stays `unknown`, now as a finding: the [Terms of Service](ht
 Three are claimed. All three belong to the established documentation product, not to the new one.
 
 - **`eng.write-documentation`, added 2027-01-02.** The [pricing page](https://dosu.dev/pricing) sells "Self-Documenting PRs": "Docs update whenever code does". The [page for individuals](https://dosu.dev/for-individuals) lists READMEs, architecture docs and specs, "all derived automatically from your codebase and kept current as it evolves". The job also asks that readers find what they need. No page read speaks to that.
-- **`it.answer-internal-knowledge-questions`, added 2027-01-02.** The same page says "Ask anything from anywhere". It shows two answers, one in Slack and one in a terminal. Each names the document or file it came from. These are the vendor's illustrations, not a promise that every answer carries a source. No page read describes passing a question to a person.
+- **`it.answer-internal-knowledge-questions`, added 2027-01-02.** The same page says "Ask anything from anywhere". It shows three answers. The one in Slack and the one in a terminal name the document or file they came from. The third, above a box that says "Ask Dosu anything…", shows no source, as the same comment points out. These are the vendor's illustrations, not a promise that every answer carries a source. No page read describes passing a question to a person.
 - **`eng.triage-issues`**, measure by measure below.
 
 Left empty: `eng.implement-scoped-changes`. The new product proposes fixes, but [the customer's own cloud agent](https://docs.dosu.dev/cloud-agent/) opens the pull request.
