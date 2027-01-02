@@ -5,7 +5,7 @@
   "name": "Mintlify Admin MCP server",
   "kind": "service",
   "status": "active",
-  "summary": "The write-capable one of Mintlify's three MCP servers: one hosted endpoint every customer connects to, authenticating with a Mintlify account, documented to edit pages, restructure navigation, open pull requests and change project settings. Measured keyless on 2026-10-07, one request per probe record: initialize, tools/list and a plain GET each answered 401 with the same 85-byte body and the same Bearer challenge, while the whole OAuth discovery chain answered 200 keyless and enumerates thirteen scopes of which eight write. The tool list is not readable without an account.",
+  "summary": "The write-capable one of Mintlify's two MCP servers, renamed \"the Mintlify MCP\" in the vendor's docs by 2026-12-19: one hosted endpoint (an EU twin since), authenticating with a Mintlify account, documented to edit pages, restructure navigation, open pull requests and change settings; a read-only toolset and non-interactive read credentials are documented now. Keyless 2026-10-07, 10-17 and 12-19, byte-identical: initialize, tools/list and GET each 401, same 85-byte body, same Bearer challenge, while the OAuth discovery chain answers 200 and lists thirteen scopes, eight of which write.",
   "vendor": {
     "name": "Mintlify, Inc.",
     "url": "https://www.mintlify.com/",
@@ -16,12 +16,14 @@
   "agentAccess": {
     "noAccountNeeded": false,
     "auth": "oauth",
-    "notes": "Keyless 2026-10-07 18:24Z: initialize, tools/list and GET of https://mcp.mintlify.com/ each answered 401, same 85 bytes, same Bearer challenge. The discovery chain is public and advertises dynamic client registration, PKCE S256 and public clients; authorization still needs a Mintlify account holder."
+    "notes": "Keyless 2026-10-07 and 2026-12-19, same 85 B and challenge: initialize, tools/list and GET of mcp.mintlify.com each 401; discovery chain public (DCR, S256, none). Docs 12-19: OAuth as an account holder, or a read-only dashboard credential; a knowledge header limits a connection to 7 read tools."
   },
   "payments": {
     "machinePayable": false,
     "protocols": [],
-    "methods": [],
+    "methods": [
+      "invoice"
+    ],
     "humanBilling": "invoice",
     "priceList": "https://www.mintlify.com/pricing",
     "notes": "No keyless request drew a 402 and no page read names a machine-payment protocol. `invoice` is the governing Terms' stated default fee term, carried from the sibling entry that cites it. The admin MCP page names no plan requirement beyond an account, and the pricing page does not list this server."
@@ -30,7 +32,9 @@
     "homepage": "https://www.mintlify.com/",
     "docs": "https://www.mintlify.com/docs/ai/mintlify-mcp",
     "llmsTxt": "https://www.mintlify.com/docs/llms.txt",
-    "skills": [],
+    "skills": [
+      "https://www.mintlify.com/skill.md"
+    ],
     "mcp": "https://mcp.mintlify.com/",
     "api": null,
     "openapi": null,
@@ -54,9 +58,35 @@
       "sources": [
         "https://www.mintlify.com/docs/ai/mintlify-mcp"
       ]
+    },
+    {
+      "job": "mkt.localize-content",
+      "summary": "Vendor's words: an automation 'Translates updated content into your selected target languages whenever changes push to your project repository', as a pull request to review or merged automatically. Enterprise plan. This server can create and trigger it. No glossary described. Not measured.",
+      "source": "https://www.mintlify.com/docs/automations/reference",
+      "sources": [
+        "https://www.mintlify.com/docs/automations/manage",
+        "https://www.mintlify.com/docs/ai/admin-mcp-tools"
+      ]
+    },
+    {
+      "job": "mkt.improve-search-visibility",
+      "summary": "Claimed in part. Vendor's words: an automation 'Checks and fixes titles, meta descriptions, headings, and canonical tags whenever content changes', each fix a pull request. Enterprise plan. This server can create and trigger it. No before-and-after measurement described. Not measured.",
+      "source": "https://www.mintlify.com/docs/automations/reference",
+      "sources": [
+        "https://www.mintlify.com/docs/optimize/seo",
+        "https://www.mintlify.com/docs/ai/admin-mcp-tools"
+      ]
+    },
+    {
+      "job": "cs.deflect-tier1",
+      "summary": "Claimed in part: how-do-I questions only. Vendor's words: the assistant on a documentation site gives 'answers that cite the pages they come from' and sends what it cannot answer to the team. Pro or Enterprise plan. Not reached through this server. No accuracy given. Not measured.",
+      "source": "https://www.mintlify.com/docs/assistant/index",
+      "sources": [
+        "https://www.mintlify.com/docs/assistant/support-routing"
+      ]
     }
   ],
   "created": "2026-10-07",
-  "updated": "2026-10-09",
-  "version": 2
+  "updated": "2027-01-02",
+  "version": 3
 }
