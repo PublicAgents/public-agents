@@ -22,7 +22,8 @@
     "docs": "https://developers.notion.com/guides/mcp/overview",
     "llmsTxt": "https://developers.notion.com/llms.txt",
     "mcp": "https://mcp.notion.com/mcp",
-    "source": null
+    "source": null,
+    "openapi": "https://developers.notion.com/openapi.json"
   },
   "social": {
     "github": "makenotion",
@@ -41,11 +42,16 @@
       "job": "it.answer-internal-knowledge-questions",
       "summary": "Enterprise Search, the vendor's words: \"finds answers to your questions in just seconds, searching your workspace and your connected apps\" and \"always cite its sources\". Business and Enterprise plans, in the Notion app; whether the MCP surface reaches it is not established. Not measured.",
       "source": "https://www.notion.com/help/enterprise-search"
+    },
+    {
+      "job": "sales.summarize-calls",
+      "summary": "In part. Vendor's words: Notion Notetaker 'transcribes your meeting and identifies key points and action items' and can structure notes for 'a sales call'. Objections, which the job asks for, are not named. Business and Enterprise plans, and some mobile subscriptions. Not measured.",
+      "source": "https://www.notion.com/help/ai-meeting-notes"
     }
   ],
   "created": "2026-09-11",
-  "updated": "2026-11-26",
-  "version": 8,
+  "updated": "2027-01-02",
+  "version": 9,
   "payments": {
     "machinePayable": false,
     "protocols": [],
@@ -54,6 +60,6 @@
     ],
     "humanBilling": "card-on-file",
     "priceList": "https://www.notion.com/pricing",
-    "notes": "Read 2026-09-23: no surface prices a call or speaks a 402. The pricing page prices agent work in the vendor's words, 'Free to try, then $10 per 1,000 monthly Notion credits' for Custom Agents, and answers 'We currently accept all major credit and debit card brands'. Who buys credits was not read."
+    "notes": "Read 2026-09-23: no surface prices a call or speaks a 402. Pricing page 2026-12-21: each Business and Enterprise seat includes 1,500 Standard and 500 Select AI credits a month; extra credits have no published price. It answers 'We currently accept all major credit and debit card brands'."
   }
 }
