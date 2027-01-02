@@ -5,7 +5,7 @@
   "name": "Atlassian",
   "kind": "service",
   "status": "active",
-  "summary": "Jira, Jira Service Management, Confluence, Bitbucket and Compass, with Rovo as the AI layer. JSM documents two distinct AI products: the virtual service agent, which runs conversation flows and escalates by design, and Request Resolver (formerly Rovo Service), whose autonomous mode assigns itself a work item and starts working immediately. For agents, the vendor publishes the Rovo MCP Server at mcp.atlassian.com/v2/mcp, reading and writing across those products plus Loom, Teams, Goals and Projects; OAuth 2.1, or an API token where an admin enables it; measured 401 with no credentials.",
+  "summary": "Jira, Jira Service Management, Confluence, Bitbucket and Compass, with Rovo as the AI layer. In JSM, Request Resolver (formerly Rovo Service) can take a request and start work by itself in its autonomous mode; JSM also groups and routes alerts. Rovo agents review pull requests and triage tickets. For agents, the vendor publishes the Atlassian MCP server at mcp.atlassian.com/v2/mcp, reading and writing across those products plus Loom, Teams, Goals and Projects; OAuth 2.1, or an API token where an admin enables it; measured 401 with no credentials.",
   "vendor": {
     "name": "Atlassian",
     "url": "https://www.atlassian.com/",
@@ -20,10 +20,15 @@
   "payments": {
     "machinePayable": false,
     "protocols": [],
-    "methods": [],
+    "methods": [
+      "card",
+      "bank-transfer",
+      "invoice",
+      "other"
+    ],
     "humanBilling": "card-on-file",
     "priceList": "https://www.atlassian.com/licensing/rovo",
-    "notes": "Read 2026-09-27: no 402 on any listed surface. Customer Agreement (effective 2026-10-01) 10.1(f): the first Order's card may be billed for renewals; pricing FAQ names Visa, MasterCard, Amex, PayPal. Rovo credits: $0.01 each over allowance; enriched MCP calls consume them, connecting does not."
+    "notes": "Read 2026-09-27: no 402 on any listed surface. Customer Agreement 10.1(f): the first Order's card may be billed for renewals. Pricing FAQs name card, PayPal, bank transfer, check; the FAQ and Agreement 5.2 also name invoice. Rovo credits $0.01 each over allowance; pay-as-you-go from 2026-12-03."
   },
   "surfaces": {
     "homepage": "https://www.atlassian.com/",
@@ -49,9 +54,51 @@
       "job": "it.resolve-tier1-it-requests",
       "summary": "Request Resolver in autonomous mode only, the vendor's words: it \"assigns itself to the work item, and starts working immediately\". It pauses for a person on low confidence or irreversible steps. Supervised mode waits for a person and is not this job. Not measured.",
       "source": "https://support.atlassian.com/jira-service-management-cloud/docs/about-execution-modes-in-request-resolver/"
+    },
+    {
+      "job": "it.answer-internal-knowledge-questions",
+      "summary": "Rovo Search, the vendor's words: \"Search will return an answer, along with any relevant sources. Answers will come only from content the current user has access to.\" Covers Confluence, Jira and connected apps, on paid plans. What happens when it has no answer is not stated. Not measured.",
+      "source": "https://support.atlassian.com/rovo/docs/search/",
+      "sources": [
+        "https://support.atlassian.com/rovo/docs/what-is-rovo/"
+      ]
+    },
+    {
+      "job": "it.triage-alerts",
+      "summary": "Vendor's words: a repeat alert with the same alias 'is deduplicated'; related alerts are grouped by rules a team sets (Premium, Enterprise) or by Rovo; routing rules send each to an escalation or on-call schedule. With no matching rule nobody is notified. Not measured.",
+      "source": "https://support.atlassian.com/jira-service-management-cloud/docs/the-alert-notification-flow/",
+      "sources": [
+        "https://support.atlassian.com/jira-service-management-cloud/docs/how-are-alerts-created/",
+        "https://support.atlassian.com/jira-service-management-cloud/docs/configure-alert-grouping/",
+        "https://support.atlassian.com/jira-service-management-cloud/docs/alert-grouping-using-atlassian-intelligence/"
+      ]
+    },
+    {
+      "job": "eng.review-pull-requests",
+      "summary": "Vendor's words: Code Reviewer can 'highlight quality, security, and performance issues in your code' in Bitbucket and GitHub, and check a linked Jira work item's requirements. By default it runs only when the author asks. No page read gives a rate of false alarms. Not measured.",
+      "source": "https://support.atlassian.com/rovo/docs/enable-code-reviews/",
+      "sources": [
+        "https://support.atlassian.com/rovo/docs/trigger-a-code-review/",
+        "https://support.atlassian.com/rovo/docs/how-code-reviewer-uses-rovo-credits/"
+      ]
+    },
+    {
+      "job": "cs.triage-route-tickets",
+      "summary": "Claimed in part. Vendor's words: Request Router 'automatically triages incoming requests'. It suggests a priority and an escalation and sets the request type; the customer builds it into an automation rule. No page read has it choose a queue or a person. Not measured.",
+      "source": "https://support.atlassian.com/rovo/docs/work-with-request-router-agent/"
+    },
+    {
+      "job": "cs.draft-agent-replies",
+      "summary": "Claimed in part. Vendor's words: Request Router 'analyzes details and comments from past similar work items to quickly draft tailored replies', to use as they are or edit. The page does not mention the knowledge base. Not measured.",
+      "source": "https://support.atlassian.com/rovo/docs/work-with-request-router-agent/"
+    },
+    {
+      "job": "cs.summarize-conversations",
+      "summary": "Vendor's words: Request Router writes a summary 'highlighting key work items, actions taken, and resolutions', and a case summary for 'effective resolution and handover'. Whether it lists what is still open is not stated. Not measured.",
+      "source": "https://support.atlassian.com/rovo/docs/work-with-request-router-agent/"
     }
   ],
   "created": "2026-09-11",
-  "updated": "2026-10-13",
-  "version": 6
+  "updated": "2027-01-02",
+  "version": 7
 }
