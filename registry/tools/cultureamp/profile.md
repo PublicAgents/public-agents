@@ -42,4 +42,6 @@ The vendor's articles describe two routes and do not print the address. For Clau
 - **An agent cannot get this output.** The user-setup article says "open-text comments aren't available through this connection yet". Over MCP an agent reads scores, participation, benchmarks and trends, and any prose about them is the connected model's.
 - **Why the cell was empty until 2026-12-25.** This entry knew of the feature and left it unclaimed because it is not on the MCP. That was a stricter rule than the registry uses: the reviewer accepted product-level claims that state the limit ([PR #45](https://github.com/PublicAgents/public-agents/pull/45), 2026-09-12).
 
+- **`hr.answer-policy-questions` is left empty, on the vendor's own words (read 2027-01-02).** Culture Amp has a chat agent, AI Coach, and an admin can give it up to 5,000 characters of [organization context](https://support.cultureamp.com/en/articles/16552986-personalize-coach-with-organization-context). The same article says "It is not a replacement for your intranet or your policy library", "AI Coach cannot look up material and quote it back to your people" and "It does not interpret policy or make legal or compliance determinations."
+
 Nothing else the MCP reaches (engagement reads, review and feedback drafts, goal drafts, and 1-on-1 agenda read/write) matches a registry job.
