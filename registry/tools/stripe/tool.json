@@ -106,10 +106,11 @@
     },
     {
       "job": "fin.collect-overdue-receivables",
-      "summary": "Vendor's words: reminders for unpaid one-off invoices 'before, on, or after the invoice due date', retries of failed cards, and an invoice marked uncollectible at 30, 60 or 90 days past due. No written dispute or payment arrangement is described. Not measured.",
+      "summary": "Vendor's words: reminders 'before, on, or after the invoice due date', retries of failed cards, and uncollectible at 30, 60 or 90 days past due. Payment plans, a preview Stripe must enable, can be added to a finalized invoice. No written dispute is described. Not measured.",
       "source": "https://docs.stripe.com/invoicing/automatic-collection",
       "sources": [
-        "https://docs.stripe.com/billing/revenue-recovery/smart-retries"
+        "https://docs.stripe.com/billing/revenue-recovery/smart-retries",
+        "https://docs.stripe.com/invoicing/payment-plans"
       ]
     }
   ],
