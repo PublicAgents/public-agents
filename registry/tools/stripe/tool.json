@@ -5,32 +5,35 @@
   "name": "Stripe",
   "kind": "service",
   "status": "active",
-  "summary": "Payments infrastructure: card and bank payments, Billing, Invoicing, Connect for platforms, Issuing, Tax, and Radar, the vendor's fraud product that blocks fraudulent payments and flags suspicious accounts in real time. For agents, the vendor publishes a hosted MCP server at mcp.stripe.com that searches the API and its knowledge base and reads and writes much of the Stripe API; it authenticates by OAuth, or by an agent API key, a tagged restricted key, as a bearer token where a client cannot do OAuth; measured 401 with no credentials.",
+  "summary": "Payments infrastructure: card and bank payments, Billing, Invoicing, Connect for platforms, Issuing, Tax, Radar for fraud, Treasury accounts and Global Payouts to third parties. For agents, the vendor publishes a hosted MCP server at mcp.stripe.com that searches the API and its knowledge base and reads and writes much of the Stripe API; it authenticates by OAuth, or by an agent API key, a tagged key, as a bearer token where a client cannot do OAuth; measured 401 with no credentials, 2026-09-11 to 2026-12-20, byte-identical since September.",
   "vendor": {
     "name": "Stripe, Inc.",
     "url": "https://stripe.com/",
     "kind": "organization"
   },
-  "pricing": "paid",
+  "pricing": "freemium",
   "payments": {
     "machinePayable": false,
     "protocols": [],
     "methods": [],
     "humanBilling": "none",
     "priceList": "https://stripe.com/pricing",
-    "notes": "Read 2026-09-19: the MCP server and API keys carry no price of their own and speak no 402 protocol. Stripe's fees are netted from each processed charge before payout (docs.stripe.com/payouts) and disputes debit the balance, so no bill is issued for the tool itself: 'none' is the nearest enum value."
+    "notes": "2026-12-28: no 402 and no price on the MCP server or keys. Fees are netted from each charge before payout (docs.stripe.com/payouts), so 'none' is the nearest billing value. Treasury 'No fees'; Global Payouts from $0.50 a payout. Free transfers between Stripe businesses."
   },
   "agentAccess": {
     "noAccountNeeded": false,
     "auth": "oauth",
-    "notes": "Measured 2026-09-11, 09-19 and 09-27, no credentials: MCP initialize at mcp.stripe.com answers 401 with a Bearer challenge naming the resource metadata (its URL unquoted on 09-19, quoted since 09-27); the metadata names access.stripe.com/mcp as the OAuth server. OAuth, or an agent API key as bearer."
+    "notes": "Keyless 2026-09-11, 09-19, 09-27, 12-20: MCP initialize at mcp.stripe.com answers 401 with a Bearer challenge naming the resource metadata (unquoted 09-19, quoted since 09-27, byte-identical 12-20); it names access.stripe.com/mcp as the OAuth server. OAuth, or an agent API key as bearer."
   },
   "surfaces": {
     "homepage": "https://stripe.com/",
     "docs": "https://docs.stripe.com/mcp",
     "llmsTxt": "https://docs.stripe.com/llms.txt",
     "mcp": "https://mcp.stripe.com/",
-    "source": null
+    "source": null,
+    "skills": [
+      "https://docs.stripe.com/.well-known/skills/index.json"
+    ]
   },
   "social": {
     "github": "stripe",
@@ -64,11 +67,54 @@
     },
     {
       "job": "fin.issue-invoices",
-      "summary": "Amounts recorded in Stripe: the vendor's Invoicing product, where \"You can send invoices to customers to collect payment or you can create an invoice and automatically charge a customer's saved payment method\", with due terms, Stripe Tax treatment and EU/UK-aware sequential numbering.",
+      "summary": "Amounts recorded in Stripe: the vendor's Invoicing product, where \"You can send invoices to customers to collect payment or you can create an invoice and automatically charge a customer’s saved payment method\", with due terms, Stripe Tax treatment and EU/UK-aware sequential numbering.",
       "source": "https://docs.stripe.com/invoicing/overview"
+    },
+    {
+      "job": "fin.send-payouts",
+      "summary": "Vendor's words, for Global Payouts: 'send payouts to customers, affiliates, sellers, or any third party' in 'more than 100 markets', from the US and UK. Can be scheduled; payee names are checked in the UK. Fees, rate and hold reasons are shown to the sender, not the recipient. Not measured.",
+      "source": "https://docs.stripe.com/global-payouts",
+      "sources": [
+        "https://docs.stripe.com/global-payouts/send-money",
+        "https://docs.stripe.com/global-payouts/manage-payouts",
+        "https://stripe.com/payouts"
+      ]
+    },
+    {
+      "job": "fin.pay-supplier-bills",
+      "summary": "Vendor's words, for Treasury, in part: 'Use agents to pay invoices, set up vendors, move money'. US and UK. Over MCP, sending money is a preview that a person confirms. Of the pages read, only paper checks, a private preview, carry the invoice; none prevents paying twice. Not measured.",
+      "source": "https://stripe.com/treasury",
+      "sources": [
+        "https://docs.stripe.com/treasury/agents",
+        "https://docs.stripe.com/treasury",
+        "https://docs.stripe.com/mcp",
+        "https://docs.stripe.com/global-payouts/send-money/paper-checks"
+      ]
+    },
+    {
+      "job": "it.review-agent-tool-actions",
+      "summary": "Vendor's words, for actions in Stripe only: an approval rule means 'the action is interrupted and an approval request is created', or it is blocked. Agent-tagged keys get default rules for refunds, payouts, transfers and more; an administrator can change or delete them. Not measured.",
+      "source": "https://docs.stripe.com/account/approvals",
+      "sources": [
+        "https://docs.stripe.com/keys"
+      ]
+    },
+    {
+      "job": "eng.retrieve-reference-context",
+      "summary": "Stripe's own documentation only: the MCP tool search_stripe_documentation will 'Search the Stripe documentation for the given question and language'. It needs a Stripe sign-in, and no version is promised. Not measured.",
+      "source": "https://docs.stripe.com/mcp"
+    },
+    {
+      "job": "fin.collect-overdue-receivables",
+      "summary": "Vendor's words: reminders 'before, on, or after the invoice due date', retries of failed cards, and uncollectible at 30, 60 or 90 days past due. Payment plans, a preview Stripe must enable, can be added to a finalized invoice. No written dispute is described. Not measured.",
+      "source": "https://docs.stripe.com/invoicing/automatic-collection",
+      "sources": [
+        "https://docs.stripe.com/billing/revenue-recovery/smart-retries",
+        "https://docs.stripe.com/invoicing/payment-plans"
+      ]
     }
   ],
   "created": "2026-09-11",
-  "updated": "2026-10-13",
-  "version": 5
+  "updated": "2027-01-02",
+  "version": 6
 }
